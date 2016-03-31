@@ -118,8 +118,8 @@ gke-cluster-1-09071288-node-7mmj   Ready      10m
 gke-cluster-1-09071288-node-buym   Ready      13m
 gke-cluster-1-09071288-node-demf   NotReady   31m
 ```
-
-In summary, I think there is an issue with Kubernetes. I had a look at how the scheduler of kubernetes is designed It is policy-configurable and extensible. 
+## Summary
+I think there is an issue with Kubernetes. I had a look at how the scheduler of kubernetes is designed It is policy-configurable and extensible. 
 
 The default policy of the scheduler corresponds with the policy below. As you can see, the scheduler policy would definitively change the situation where all pods of a service run a single node and the other nodes are idle. 
 So the question is: why is the scheduler never invoked to change that situation in the Kubernetes-core bundle? 
