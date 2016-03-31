@@ -1,5 +1,3 @@
-# Kubernetes scheduler doesn't support N+1 fault-tolerance
-
 I have an openstack environment with 3 kubernetes units, and a redis service deployed with 4 replicated pods
 
 ```
