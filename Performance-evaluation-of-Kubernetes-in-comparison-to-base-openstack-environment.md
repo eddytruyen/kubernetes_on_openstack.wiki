@@ -1,4 +1,4 @@
-I deployed a set of tomcat 8.32-jre7  servers as a [[kubernetes cluster|How-to-expose-a-kubernetes-cluster-in-Openstack-via-an-external-load-balancer]] using the official docker image for tomcat 8.32-jre7
+I deployed a set of tomcat 8.32-jre7  servers as a [kubernetes cluster](https://github.com/eddytruyen/investigator_kubernetes/wiki/How-to-expose-a-kubernetes-cluster-in-Openstack-via-an-external-load-balancer%3F) using the official docker image for tomcat 8.32-jre7
 
 
 I installed the same tomcat version on an openstack Ubuntu 14.04 instance using these [these instructions](https://www.digitalocean.com/community/tutorials/how-to-install-apache-tomcat-8-on-ubuntu-14-04)
