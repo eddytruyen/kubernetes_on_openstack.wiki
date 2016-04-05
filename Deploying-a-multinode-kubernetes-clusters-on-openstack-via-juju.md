@@ -45,13 +45,11 @@ in the openstack dashboard or the nova command line client, e.g.:
    * Openstack dashboard > Compute > Access and Security > Floating IP > Create Floating IP 
 * If your OpenStack project has multiple networks (see openstack dashboard > Project > Network > Networks), copy the ID of the network that you want to use and add it to  the `network:` entry of the template. 
 * Fill in your password for accessing your openstack cloud
-* Add an `image-metadata-url` field that specifies the URL of the metadata which specifies what image juju should use for provisioning new machines. 
-* Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms 
-* More information about generating the metadata for images and tools can be found at 
-https://jujucharms.com/docs/stable/howtoprivatecloud. An example of this metadata can be found
-at https://people.cs.kuleuven.be/~eddy.truyen/tools/  and https://people.cs.kuleuven.be/~eddy.truyen/images/ 
+* Add an `image-metadata-url` field that specifies the URL of the metadata which specifies what image juju should use for provisioning new machines. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/images/. 
+* Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/tools/ 
+* More information about generating the metadata for images and tools can be found at https://jujucharms.com/docs/stable/howtoprivatecloud. 
 
-**III. Bootstrap juju: **
+**III. Bootstrap juju:**
 
 `$ juju bootstrap`.
 
@@ -59,7 +57,7 @@ This commands reads the `/home/ubuntu/.juju/environments.yaml`file and creates a
 You are now ready to deploy apps and services using juju. See the ‘juju help’ command 
 or look at the homepage of juju: https://jujucharms.com/docs/stable/gettingstarted 
 
-**IV. Deploy Kubernetes using juju: **
+**IV. Deploy Kubernetes using juju:**
 
 `$ juju quickstart u/containers/kubernetes-core/0`
 
@@ -76,6 +74,7 @@ There are also other bundles of kubernetes with more add-on features such as aud
 * Get password of user admin: `grep admin /home/ubuntu/.juju/environments/openstack.jenv` 
 
 **More information:**
+
 See http://kubernetes.io/docs/ for more information about Kubernetes 
 See http://kubernetes.io/docs/gettingstartedguides/juju/ for deploying kubernetes from the 
 github source repository ( https://github.com/kubernetes/kubernetes). 
