@@ -35,7 +35,7 @@ environments:
 
 This template needs to be completed as follows: 
 
-If you want to expose the deployed apps to the public internet you have to set the `usefloatingip:` field to `true`. This also requires that you allocate a number of fixed floating IPs before deploying charms. You can create floatingips 
+* If you want to expose the deployed apps to the public internet you have to set the `usefloatingip:` field to `true`. This also requires that you allocate a number of fixed floating IPs before deploying charms. You can create floatingips 
 in the openstack dashboard or the nova command line client, e.g.: 
    * `nova floatingipcreate <external network id>`
    * Openstack dashboard > Compute > Access and Security > Floating IP > Create Floating IP 
