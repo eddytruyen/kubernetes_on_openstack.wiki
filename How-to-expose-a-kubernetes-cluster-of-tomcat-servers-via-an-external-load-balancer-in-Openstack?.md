@@ -1,6 +1,6 @@
-I used juju to deploy kubernetes on Openstack: [kubernetes-core](https://jujucharms.com/u/containers/kubernetes-core)
+I used juju to deploy kubernetes on Openstack: see [here](https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-multinode-kubernetes-cluster-on-openstack-via-juju).
 
-Normally to expose services to the public Internet you configure the service type as 'loadBalancer'. However, the juju bundle doesn't come with support for integrating with the Openstack Networking service Neutron to setup a load balancer. 
+Normally to expose services to the public Internet you configure the service type as 'loadBalancer'. However, the juju bundle doesn't come with support for integrating with Openstack's networking service to setup a load balancer in automated way. 
 
 So I have to do this manually. The solution is to configure the service type as `nodePort` type. This exposes on each node the service on physical port, in this case `30001`. 
 
@@ -54,5 +54,5 @@ spec:
         - containerPort: 8080
 ```
 
-I created in openstack dashboard a load balancer pool using the above `nodePort`, i.e `30001`.
+I created in the openstack dashboard a load balancer pool using the above `nodePort`, i.e `30001`.
 
