@@ -1,4 +1,4 @@
-The goal of my research is to compare the performance, cost-efficiency and scalability of a kubernetes clusters in comparison to a standard virtualization-based cloud computing environment, in this case, my base environment is an openstack private cloud: https://dnetcloud.cs.kuleuven.be
+The goal of my research is to analyze the performance, cost-efficiency and scalability of a kubernetes clusters in comparison to a standard virtualization-based cloud computing environment. In this case, my base environment is an openstack private cloud: https://www.openstack.org/
 
 I used juju to setup a multi-node kubernetes cluster on a private openstack cloud. See [here](https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-multinode-kubernetes-cluster-on-openstack-via-juju)
 
