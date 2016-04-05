@@ -1,10 +1,14 @@
 This short note explains the steps for orchestrating a multi-node 
-Kubernetes cluster on an openstack private cloud using juju (https://jujucharms.com).  Juju is a powerful orchestration tool for provisioning machines in the cloud and deploying services on top of it. 
-As the base image for openstack instances I used `Ubuntu trusty 14.04`
+Kubernetes cluster on an openstack private cloud using **juju** (https://jujucharms.com).  Juju is a powerful orchestration tool for provisioning machines in the cloud and deploying services on top of it. Juju is developed by the [company behind Ubuntu](www.canonical.com), and therefore you should install juju on an openstack instance with an Ubuntu image.
+As the base image for openstack instances I used `Ubuntu trusty 14.04`.
 
-I. Install juju and juju quickstart on an openstack instance: see step 1 of https://jujucharms.com/getstarted 
+**I. Install juju and juju quickstart on an openstack instance:** 
 
-II. Configure openstack via /home/ubuntu/.juju/environments.yaml file. A template of this environment file, specific for this project, can be downloaded from the  the openstack dashboard homepage. It looks as follows:
+See step 1 of https://jujucharms.com/getstarted 
+
+**II. Configure openstack environment:** 
+
+In order to configure juju for your openstack cloud, you have to fill in a configuration template and store it as  the `/home/ubuntu/.juju/environments.yaml` file. A template of this environment file can be downloaded from the the openstack dashboard homepage. The template looks as follows:
 
 ```
 # To use Juju with your Openstack cloud:
@@ -47,7 +51,7 @@ in the openstack dashboard or the nova command line client, e.g.:
 https://jujucharms.com/docs/stable/howtoprivatecloud. An example of this metadata can be found
 at https://people.cs.kuleuven.be/~eddy.truyen/tools/  and https://people.cs.kuleuven.be/~eddy.truyen/images/ 
 
-III. Bootstrap juju: 
+**III. Bootstrap juju: **
 
 `$ juju bootstrap`.
 
@@ -55,23 +59,23 @@ This commands reads the `/home/ubuntu/.juju/environments.yaml`file and creates a
 You are now ready to deploy apps and services using juju. See the ‘juju help’ command 
 or look at the homepage of juju: https://jujucharms.com/docs/stable/gettingstarted 
 
-IV. Deploy Kubernetes using juju: 
+**IV. Deploy Kubernetes using juju: **
 
 `$ juju quickstart u/containers/kubernetes-core/0`
 
 The latest release of the juju bundle for kubernetes can be found at http://containers.juju.solutions/. 
 There are also other bundles of kubernetes with more add-on features such as audit and logging of kubernetes clusters using Elastisearch and Kibana.
 
-V. Scale kubernetes by adding a unit of kubernetes: 
+**V. Scale kubernetes by adding a unit of kubernetes:** 
 
 `$ juju add-unit kubernetes` 
 
-VI. Watch the juju deployment in the jujugui:
+**VI. Watch the juju deployment in the jujugui:**
  
 * Lookup the public IP address of the juigui service: `$juju status --format=oneline` 
 * Get password of user admin: `grep admin /home/ubuntu/.juju/environments/openstack.jenv` 
 
-7. More information:
+**More information:**
 See http://kubernetes.io/docs/ for more information about Kubernetes 
 See http://kubernetes.io/docs/gettingstartedguides/juju/ for deploying kubernetes from the 
 github source repository ( https://github.com/kubernetes/kubernetes). 
