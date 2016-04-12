@@ -1,4 +1,4 @@
-Mongod installed on Ubuntu 14.04.4 instance:
+## Mongod installed on Ubuntu 14.04.4 instance:
 
 ```
 eddy@dnetcloudssh:~$ ssh -A ubuntu@172.17.13.201
@@ -122,7 +122,7 @@ net:
 #snmp:
 ```
 
-Mongod Kubernetes service on Ubuntu 14.04.4 instance:
+## Mongod Kubernetes service on Ubuntu 14.04.4 instance:
 
 ```
 ubuntu@juju-deployer:~$ juju ssh 2
