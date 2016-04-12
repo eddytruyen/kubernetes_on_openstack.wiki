@@ -17,7 +17,6 @@ Welcome to Ubuntu 14.04.4 LTS (GNU/Linux 3.13.0-85-generic x86_64)
   Get cloud support with Ubuntu Advantage Cloud Guest:
     http://www.ubuntu.com/business/services/cloud
 
-
 Last login: Tue Apr 12 22:18:59 2016 from 172.16.0.8
 ubuntu@mongod:~$ mongo
 MongoDB shell version: 3.2.4
@@ -74,6 +73,53 @@ ting it to 'never'
 iagnostic data capture with directory '/var/lib/mongodb/diagnostic.data'
 2016-04-12T18:43:28.884+0000 I NETWORK  [initandlisten] waiting for connections
 on port 27017
+```
+
+**Configuration file**:
+
+```
+ubuntu@mongod:/etc$ more mongod.conf
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true
+  path: /var/log/mongodb/mongod.log
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+
+#processManagement:
+
+#security:
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
 ```
 
 Mongod Kubernetes service on Ubuntu 14.04.4 instance:
@@ -157,4 +203,56 @@ ubuntu@juju-openstack-machine-5:~$ kubectl logs mongo-controller-citjx
 2016-04-12T22:40:43.621+0000 I NETWORK  [HostnameCanonicalizationWorker] Starting hostname canonicalization worker
 2016-04-12T22:40:43.627+0000 I NETWORK  [initandlisten] waiting for connections on port 27017
 ubuntu@juju-openstack-machine-5:~$
+```
+**Configuration file**:
+```
+Last login: Tue Apr 12 22:48:50 2016 from host-172-17-13-212.openstacklocal
+ubuntu@juju-openstack-machine-5:~$ docker ps | grep mongo
+ba531a809d8a        mongo                                       "/entrypoint.sh mongo"   24 minutes ago      Up 24 minutes                                  k8s mongo.a52a19e0_mongo-controller-citjx_default_23ccd7a2-00ff-11e6-99af-fa163e696631_0f56414e
+d7b3cc86285c        gcr.io/google_containers/pause:0.8.0        "/pause"                 24 minutes ago      Up 24 minutes       0.0.0.0:27017->27017/tcp   k8s_POD.9de0045b_mongo-controller-citjx_default_23ccd7a2-00ff-11e6-99af-fa163e696631_c4e4f715
+ubuntu@juju-openstack-machine-5:~$ docker exec -it ba531a809d8a bash
+root@mongo-controller-citjx:/# cd /etc
+root@mongo-controller-citjx:/etc# more mongod.conf.orig
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true
+  path: /var/log/mongodb/mongod.log
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 127.0.0.1
+
+
+#processManagement:
+
+#security:
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
+root@mongo-controller-citjx:/etc#
 ```
