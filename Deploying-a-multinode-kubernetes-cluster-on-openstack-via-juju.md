@@ -78,6 +78,23 @@ There are also other bundles of kubernetes with more add-on features such as aud
 * Lookup the public IP address of the juigui service: `$juju status --format=oneline` 
 * Get password of user admin: `grep admin /home/ubuntu/.juju/environments/openstack.jenv` 
 
+**VII. Troubleshooting:**
+
+In case juju quickstart fails, you can debug using the following commands:
+
+```
+$ juju status-history kubernetes/0
+
+$ juju debug-log --include=kubernetes/0
+``` 
+`kubernetes\0`is the name of the unit
+
+
+When you can't connect remotely to a Pod: expose it as a service and check the `juju-machine` security group to open the port and protocol of the service.
+
+ 
+
+
 **More information:**
 
 See http://kubernetes.io/docs/ for more information about Kubernetes 
