@@ -4,7 +4,7 @@ As the base image for openstack instances I used `Ubuntu trusty 14.04`, `c1m1`fl
 
 **I. Install juju and juju quickstart on an openstack instance:** 
 
-See step 1 of https://jujucharms.com/getstarted 
+See step 1 of https://jujucharms.com/get-started 
 
 **II. Configure openstack environment:** 
 
