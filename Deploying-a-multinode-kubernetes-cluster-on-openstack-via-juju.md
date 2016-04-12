@@ -29,6 +29,8 @@ environments:
     # network:
     region: RegionOne
     username: eddy
+    # use default security group for juju machines
+    use-default-secgroup: true
     # Please provide the password you use to access the
     # OpenStack cloud.
     password:
@@ -45,7 +47,8 @@ This template needs to be completed as follows:
 in the openstack dashboard or the nova command line client, e.g.: 
    * `nova floatingipcreate <external network id>`
    * Openstack dashboard > Compute > Access and Security > Floating IP > Create Floating IP 
-* If your openstack project has multiple networks (see openstack dashboard > Project > Network > Networks), copy the ID of the network that you want to use and add it to  the `network:` entry of the template. 
+* If your openstack project has multiple networks (see openstack dashboard > Project > Network > Networks), copy the ID of the network that you want to use and add it to  the `network:` entry of the template.
+* It is best to use the `default` Open stack security group. I experienced that if you set this property to false, you cannot make permanent changes to the security group of the juju orchestrated machines: juju resets to its default.
 * Fill in your password for accessing your openstack cloud
 * Add an `image-metadata-url` field that specifies the URL of the metadata which specifies what image juju should use for provisioning new machines. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/images/. 
 * Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/tools/ 
