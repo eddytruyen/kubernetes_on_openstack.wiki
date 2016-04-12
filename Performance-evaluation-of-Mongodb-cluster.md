@@ -1,0 +1,181 @@
+I installed mongodb version 3.2.4 on Ubuntu trusty 14.04 as well a mongodb 3.2.4 Pod in kubernetes
+
+Specific configuration options on baseline version:
+
+```
+eddy@dnetcloudssh:~$ ssh -A ubuntu@172.17.13.201
+Welcome to Ubuntu 14.04.3 LTS (GNU/Linux 3.13.0-62-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com/
+
+  System information as of Tue Apr 12 15:02:04 UTC 2016
+
+  System load:  0.0               Processes:           70
+  Usage of /:   2.9% of 49.18GB   Users logged in:     0
+  Memory usage: 12%               IP address for eth0: 172.17.13.201
+  Swap usage:   0%
+
+  Graph this data and manage this system at:
+    https://landscape.canonical.com/
+
+  Get cloud support with Ubuntu Advantage Cloud Guest:
+    http://www.ubuntu.com/business/services/cloud
+
+
+Last login: Tue Apr 12 15:02:04 2016 from 172.16.0.8
+ubuntu@mongod:~$ more /etc/mongod.conf
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true
+  path: /var/log/mongodb/mongod.log
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+
+#processManagement:
+
+#security:
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
+ubuntu@mongod:~$
+```
+
+The same configuration is used by the mongodb docker container instance:
+
+```
+eddy@dnetcloudssh:~$ ssh -A ubuntu@172.17.13.187
+Welcome to Ubuntu 14.04.3 LTS (GNU/Linux 3.13.0-62-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com/
+
+  System information as of Tue Apr 12 15:18:49 UTC 2016
+
+  System load:  0.0               Processes:             72
+  Usage of /:   3.3% of 49.18GB   Users logged in:       0
+  Memory usage: 11%               IP address for eth0:   172.17.13.187
+  Swap usage:   0%                IP address for lxcbr0: 10.0.3.1
+
+  Graph this data and manage this system at:
+    https://landscape.canonical.com/
+
+  Get cloud support with Ubuntu Advantage Cloud Guest:
+    http://www.ubuntu.com/business/services/cloud
+
+131 packages can be updated.
+65 updates are security updates.
+
+
+Last login: Tue Apr 12 15:18:49 2016 from 172.16.0.8
+ubuntu@juju-deployer:~$ ssh ubuntu@172.17.13.198
+Welcome to Ubuntu 14.04.4 LTS (GNU/Linux 3.13.0-83-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com/
+
+  System information as of Tue Apr 12 15:18:55 UTC 2016
+
+  System load:  1.43               Processes:           85
+  Usage of /:   11.8% of 49.18GB   Users logged in:     0
+  Memory usage: 8%                 IP address for eth0: 172.17.13.198
+  Swap usage:   0%
+
+  Graph this data and manage this system at:
+    https://landscape.canonical.com/
+
+  Get cloud support with Ubuntu Advantage Cloud Guest:
+    http://www.ubuntu.com/business/services/cloud
+
+16 packages can be updated.
+11 updates are security updates.
+
+
+Last login: Tue Apr 12 15:18:57 2016 from host-172-17-13-187.openstacklocal
+ubuntu@juju-openstack-machine-6:~$ kubectl get pods -l name=mongo
+NAME                     READY     STATUS    RESTARTS   AGE
+mongo-controller-lby9k   1/1       Running   1          30m
+ubuntu@juju-openstack-machine-6:~$ kubectl describe pods -l name=mongo | grep Node
+Node:                           172.17.13.198/172.17.13.198
+  29m           29m             4       {scheduler }                           FailedScheduling Failed for reason MatchNodeSelector and possibly others
+  30m           29m             7       {scheduler }                           FailedScheduling Failed for reason MatchNodeSelector and possibly others
+  17m           16m             7       {scheduler }                           FailedScheduling Failed for reason MatchNodeSelector and possibly others
+ubuntu@juju-openstack-machine-6:~$ kubectl describe pods -l name=mongo | grep Node:
+Node:                           172.17.13.198/172.17.13.198
+ubuntu@juju-openstack-machine-6:~$
+ubuntu@juju-openstack-machine-6:~$ docker ps | grep mongo
+µ14cf3328138b        mongo                                       "/entrypoint.sh mongo"   5 minutes ago       Up 5 minutes                                   k8s_mongo.a52a19e0_mongo-controller-lby9k_default_6a1b3519-00be-11e6-bd70-fa163e1bb692_7644f047
+1c8252040981        gcr.io/google_containers/pause:0.8.0        "/pause"                 6 minutes ago       Up 5 minutes        0.0.0.0:27017->27017/tcp   k8s_POD.9de0045b_mongo-controller-lby9k_default_6a1b3519-00be-11e6-bd70-fa163e1bb692_aaa6504d
+ubuntu@juju-openstack-machine-6:~$ docker exec -it µ14cf3328138b bash
+Error response from daemon: No such container: µ14cf3328138b
+ubuntu@juju-openstack-machine-6:~$ docker exec -it 14cf3328138b bash
+root@mongo-controller-lby9k:/# more /etc/mongod.conf.orig
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true
+  path: /var/log/mongodb/mongod.log
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 127.0.0.1
+
+
+#processManagement:
+
+#security:
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
+root@mongo-controller-lby9k:/#
+```
+
