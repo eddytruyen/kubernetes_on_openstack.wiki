@@ -60,7 +60,7 @@ in the openstack dashboard or the nova command line client, e.g.:
 
 This commands reads the `/home/ubuntu/.juju/environments.yaml`file and creates an environment called `openstack`. 
 You are now ready to deploy apps and services using juju. See the ‘juju help’ command 
-or look at the homepage of juju: https://jujucharms.com/docs/stable/gettingstarted 
+or look at the homepage of juju: https://jujucharms.com/docs/stable/getting-started 
 
 **IV. Deploy Kubernetes using juju:**
 
@@ -98,5 +98,5 @@ When you can't connect remotely to a Pod: expose it as a service and check the `
 **More information:**
 
 See http://kubernetes.io/docs/ for more information about Kubernetes 
-See http://kubernetes.io/docs/gettingstartedguides/juju/ for deploying kubernetes from the 
+See http://kubernetes.io/docs/getting-started-guides/juju/ for deploying kubernetes from the 
 github source repository ( https://github.com/kubernetes/kubernetes). 
