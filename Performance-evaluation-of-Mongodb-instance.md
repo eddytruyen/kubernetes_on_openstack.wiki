@@ -179,8 +179,11 @@ net:
 root@mongo-controller-lby9k:/#
 ```
 I noticed three diffences:
+
 1. kubernetes instance runs on ubuntu 14.04.4 while native mongodb runs on 14.04.3. Solution: Perform `sudo apt-get update` and `sudo apt-get dist-upgrade`. Also reboot the instance when this is requested after login
+
 2. There are more processes running on the machine with the kubernetes instance. This is normal because kubernetes is not running on the machine with the native mongodb instance
+
 3. The mongodb docker image was not based on the ubunty:14.04.4 base but on debian:weizy. 
  
 ## Installing resource consumption metrics suite at the machines
