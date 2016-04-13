@@ -1,6 +1,6 @@
 I installed mongodb version 3.2.4 on Ubuntu trusty 14.04 as well a mongodb 3.2.4 Pod in kubernetes
 
-Specific configuration options on baseline version:
+Specific configuration options of baseline version:
 
 ```
 eddy@dnetcloudssh:~$ ssh -A ubuntu@172.17.13.201
@@ -178,6 +178,23 @@ net:
 #snmp:
 root@mongo-controller-lby9k:/#
 ```
+I noticed three diffences:
+1. kubernetes instance runs on ubuntu 14.04.4 while native mongodb runs on 14.04.3. Solution: Perform `sudo apt-get update` and `sudo apt-get dist-upgrade`. Also reboot the instance when this is requested after login
+2. There are more processes running on the machine with the kubernetes instance. This is normal because kubernetes is not running on the machine with the native mongodb instance
+3. The mongodb docker image was not based on the ubunty:14.04.4 base but on debian:weizy. 
+ 
+## Installing resource consumption metrics suite at the machines
+
+This was done using sysstat package:
+
+```
+sudo apt-get install sysstat
+```
+How to configure this package can be found here:   http://sebastien.godard.pagesperso-orange.fr/documentation.html
+
+`sar -r ` and `sar`
+
+## Installing and running the YCSB benchmark
 
 ```
 git clone https://github.com/brianfrankcooper/YCSB.git
@@ -198,4 +215,141 @@ Thus simple test inserts 100K records on both instances  beide instances. Before
 3) use ycsb
 4) db.dropDatabase()
 5) exit
-''' 
+``` 
+
+The performance results were showing a surprisingly high performance overhead for the Kubernetes cluster
+
+### Kubernetes
+
+```
+1str run via floating IP
+[OVERALL], RunTime(ms), 138091.0
+[OVERALL], Throughput(ops/sec), 724.1601552599373
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3855.0
+[CLEANUP], MinLatency(us), 3854.0
+[CLEANUP], MaxLatency(us), 3855.0
+[CLEANUP], 95thPercentileLatency(us), 3855.0
+[CLEANUP], 99thPercentileLatency(us), 3855.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1373.41302
+[INSERT], MinLatency(us), 645.0
+[INSERT], MaxLatency(us), 680447.0
+[INSERT], 95thPercentileLatency(us), 2115.0
+[INSERT], 99thPercentileLatency(us), 11431.0
+[INSERT], Return=OK, 100000
+
+2nd run via dnetcloud IP:
+
+[OVERALL], RunTime(ms), 86749.0
+[OVERALL], Throughput(ops/sec), 1152.751040357814
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3077.0
+[CLEANUP], MinLatency(us), 3076.0
+[CLEANUP], MaxLatency(us), 3077.0
+[CLEANUP], 95thPercentileLatency(us), 3077.0
+[CLEANUP], 99thPercentileLatency(us), 3077.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 860.15053
+[INSERT], MinLatency(us), 489.0
+[INSERT], MaxLatency(us), 350463.0
+[INSERT], 95thPercentileLatency(us), 1422.0
+[INSERT], 99thPercentileLatency(us), 3755.0
+[INSERT], Return=OK, 100000
+
+3rd run via dnetcloudIP
+
+[OVERALL], RunTime(ms), 81820.0
+[OVERALL], Throughput(ops/sec), 1222.195062331948
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4710.0
+[CLEANUP], MinLatency(us), 4708.0
+[CLEANUP], MaxLatency(us), 4711.0
+[CLEANUP], 95thPercentileLatency(us), 4711.0
+[CLEANUP], 99thPercentileLatency(us), 4711.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 810.78707
+[INSERT], MinLatency(us), 487.0
+[INSERT], MaxLatency(us), 111935.0
+[INSERT], 95thPercentileLatency(us), 1419.0
+[INSERT], 99thPercentileLatency(us), 2573.0
+[INSERT], Return=OK, 100000
+
+CPU utilisation
+
+                CPU     %user     %nice   %system   %iowait    %steal     %idle
+
+03:14:01 PM     all      5.56      0.02      4.10      0.07      0.00     90.26
+03:15:01 PM     all      6.48      0.02      4.47      0.13      0.00     88.90
+03:16:01 PM     all      6.07      0.02      4.05      0.29      0.00     89.58
+03:17:02 PM     all      9.74      0.00     13.88      1.82      0.00     74.56
+03:18:01 PM     all     17.73      0.02     52.15      6.08      0.00     24.02
+03:19:01 PM     all     21.96      0.07     36.66      5.99      0.00     35.31
+03:20:01 PM     all      6.42      0.02      6.40      1.11      0.00     86.05
+03:21:01 PM     all      6.08      0.03      3.66      0.20      0.00     90.03
+```
+
+### Mongo Native:
+
+```
+1st run via floating IP
+
+[OVERALL], RunTime(ms), 67641.0
+[OVERALL], Throughput(ops/sec), 1478.3932821809258
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3179.0
+[CLEANUP], MinLatency(us), 3178.0
+[CLEANUP], MaxLatency(us), 3179.0
+[CLEANUP], 95thPercentileLatency(us), 3179.0
+[CLEANUP], 99thPercentileLatency(us), 3179.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 668.92699
+[INSERT], MinLatency(us), 437.0
+[INSERT], MaxLatency(us), 833023.0
+[INSERT], 95thPercentileLatency(us), 877.0
+[INSERT], 99thPercentileLatency(us), 1171.0
+[INSERT], Return=OK, 100000
+
+2nd run via dnetcloud  IP
+
+[OVERALL], RunTime(ms), 23398.0
+[OVERALL], Throughput(ops/sec), 4273.869561500983
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3077.0
+[CLEANUP], MinLatency(us), 3076.0
+[CLEANUP], MaxLatency(us), 3077.0
+[CLEANUP], 95thPercentileLatency(us), 3077.0
+[CLEANUP], 99thPercentileLatency(us), 3077.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 227.39933
+[INSERT], MinLatency(us), 142.0
+[INSERT], MaxLatency(us), 97535.0
+[INSERT], 95thPercentileLatency(us), 457.0
+[INSERT], 99thPercentileLatency(us), 726.0
+[INSERT], Return=OK, 100000
+
+3rd run:
+
+[OVERALL], RunTime(ms), 23482.0
+[OVERALL], Throughput(ops/sec), 4258.581040797207
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3247.0
+[CLEANUP], MinLatency(us), 3246.0
+[CLEANUP], MaxLatency(us), 3247.0
+[CLEANUP], 95thPercentileLatency(us), 3247.0
+[CLEANUP], 99thPercentileLatency(us), 3247.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 228.66076
+[INSERT], MinLatency(us), 141.0
+[INSERT], MaxLatency(us), 222207.0
+[INSERT], 95thPercentileLatency(us), 449.0
+[INSERT], 99thPercentileLatency(us), 733.0
+[INSERT], Return=OK, 100000
+
+03:24:01 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+03:20:01 PM     all      0.52      0.00      0.58      0.13      0.00     98.77
+03:21:01 PM     all      0.53      0.00      0.50      0.08      0.00     98.88
+03:22:01 PM     all      7.22      0.00      4.73      8.52      0.00     79.53
+03:23:01 PM     all      6.91      0.00     13.55      7.36      0.00     72.18
+03:24:01 PM     all      0.50      0.00      0.84      0.18      0.00     98.48
+```
