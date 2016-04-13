@@ -179,3 +179,23 @@ net:
 root@mongo-controller-lby9k:/#
 ```
 
+```
+git clone https://github.com/brianfrankcooper/YCSB.git
+sudo apt-get install default-jre default-jdk
+sudo apt-get install maven
+cd YCSB
+mvn clean install
+# Kubernetes
+./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
+
+# Mongo native
+./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.159:27017/ycsb
+```
+Thus simple test inserts 100K records on both instances  beide instances. Before running the tests, you have to make sure that you wipe the databases, otherwise you will have errors.
+```
+1) mongo -host 192.168.104.109:31745
+2) show dbs
+3) use ycsb
+4) db.dropDatabase()
+5) exit
+''' 
