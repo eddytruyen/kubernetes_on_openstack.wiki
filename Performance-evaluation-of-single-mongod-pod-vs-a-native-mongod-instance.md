@@ -371,20 +371,20 @@ CPU utilisation
 
 4rd run via dnetcloud IP
 
-[OVERALL], RunTime(ms), 96706.0
-[OVERALL], Throughput(ops/sec), 1034.0620023576614
+[OVERALL], RunTime(ms), 75378.0
+[OVERALL], Throughput(ops/sec), 1326.6470322905889
 [CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 4098.0
-[CLEANUP], MinLatency(us), 4096.0
-[CLEANUP], MaxLatency(us), 4099.0
-[CLEANUP], 95thPercentileLatency(us), 4099.0
-[CLEANUP], 99thPercentileLatency(us), 4099.0
+[CLEANUP], AverageLatency(us), 5098.0
+[CLEANUP], MinLatency(us), 5096.0
+[CLEANUP], MaxLatency(us), 5099.0
+[CLEANUP], 95thPercentileLatency(us), 5099.0
+[CLEANUP], 99thPercentileLatency(us), 5099.0
 [INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 959.2099
-[INSERT], MinLatency(us), 545.0
-[INSERT], MaxLatency(us), 203903.0
-[INSERT], 95thPercentileLatency(us), 1521.0
-[INSERT], 99thPercentileLatency(us), 3651.0
+[INSERT], AverageLatency(us), 746.85722
+[INSERT], MinLatency(us), 143.0
+[INSERT], MaxLatency(us), 1131519.0
+[INSERT], 95thPercentileLatency(us), 748.0
+[INSERT], 99thPercentileLatency(us), 9999.0
 [INSERT], Return=OK, 100000
 
 03:24:01 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
