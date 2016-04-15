@@ -298,6 +298,23 @@ The performance results were showing a surprisingly high performance overhead fo
 [INSERT], 99thPercentileLatency(us), 3507.0
 [INSERT], Return=OK, 100000
 
+5ft run
+[OVERALL], RunTime(ms), 108862.0
+[OVERALL], Throughput(ops/sec), 918.5941834616303
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 5158.0
+[CLEANUP], MinLatency(us), 5156.0
+[CLEANUP], MaxLatency(us), 5159.0
+[CLEANUP], 95thPercentileLatency(us), 5159.0
+[CLEANUP], 99thPercentileLatency(us), 5159.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1080.4988
+[INSERT], MinLatency(us), 483.0
+[INSERT], MaxLatency(us), 550399.0
+[INSERT], 95thPercentileLatency(us), 1795.0
+[INSERT], 99thPercentileLatency(us), 5539.0
+[INSERT], Return=OK, 100000
+
 CPU utilisation
 
                 CPU     %user     %nice   %system   %iowait    %steal     %idle
@@ -386,6 +403,25 @@ CPU utilisation
 [INSERT], 95thPercentileLatency(us), 748.0
 [INSERT], 99thPercentileLatency(us), 9999.0
 [INSERT], Return=OK, 100000
+
+5th run
+
+[OVERALL], RunTime(ms), 25159.0
+[OVERALL], Throughput(ops/sec), 3974.7207758654954
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 8484.0
+[CLEANUP], MinLatency(us), 8480.0
+[CLEANUP], MaxLatency(us), 8487.0
+[CLEANUP], 95thPercentileLatency(us), 8487.0
+[CLEANUP], 99thPercentileLatency(us), 8487.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 244.58484
+[INSERT], MinLatency(us), 137.0
+[INSERT], MaxLatency(us), 505087.0
+[INSERT], 95thPercentileLatency(us), 451.0
+[INSERT], 99thPercentileLatency(us), 779.0
+[INSERT], Return=OK, 100000
+
 
 03:24:01 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
 03:20:01 PM     all      0.52      0.00      0.58      0.13      0.00     98.77
