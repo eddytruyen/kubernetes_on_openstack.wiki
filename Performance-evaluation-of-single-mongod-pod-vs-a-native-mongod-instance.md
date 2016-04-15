@@ -351,6 +351,24 @@ CPU utilisation
 [INSERT], 99thPercentileLatency(us), 733.0
 [INSERT], Return=OK, 100000
 
+4rd run via dnetcloud IP
+
+[OVERALL], RunTime(ms), 96706.0
+[OVERALL], Throughput(ops/sec), 1034.0620023576614
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4098.0
+[CLEANUP], MinLatency(us), 4096.0
+[CLEANUP], MaxLatency(us), 4099.0
+[CLEANUP], 95thPercentileLatency(us), 4099.0
+[CLEANUP], 99thPercentileLatency(us), 4099.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 959.2099
+[INSERT], MinLatency(us), 545.0
+[INSERT], MaxLatency(us), 203903.0
+[INSERT], 95thPercentileLatency(us), 1521.0
+[INSERT], 99thPercentileLatency(us), 3651.0
+[INSERT], Return=OK, 100000
+
 03:24:01 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
 03:20:01 PM     all      0.52      0.00      0.58      0.13      0.00     98.77
 03:21:01 PM     all      0.53      0.00      0.50      0.08      0.00     98.88
