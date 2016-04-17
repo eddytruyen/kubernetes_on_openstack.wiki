@@ -648,4 +648,23 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 [INSERT], 99thPercentileLatency(us), 741.0
 [INSERT], Return=OK, 100000
 ```
+3rd run:
 
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.201:27017/ycsb
+[OVERALL], RunTime(ms), 24439.0
+[OVERALL], Throughput(ops/sec), 4091.820450918614
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3221.0
+[CLEANUP], MinLatency(us), 3220.0
+[CLEANUP], MaxLatency(us), 3221.0
+[CLEANUP], 95thPercentileLatency(us), 3221.0
+[CLEANUP], 99thPercentileLatency(us), 3221.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 237.59814
+[INSERT], MinLatency(us), 141.0
+[INSERT], MaxLatency(us), 276735.0
+[INSERT], 95thPercentileLatency(us), 461.0
+[INSERT], 99thPercentileLatency(us), 757.0
+[INSERT], Return=OK, 100000
+```
