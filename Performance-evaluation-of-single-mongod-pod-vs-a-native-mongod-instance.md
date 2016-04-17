@@ -503,7 +503,8 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 [INSERT], MaxLatency(us), 202751.0
 [INSERT], 95thPercentileLatency(us), 1081.0
 [INSERT], 99thPercentileLatency(us), 2016.0
-[INSERT], Return=OK, 100000```
+[INSERT], Return=OK, 100000
+```
 
 ### Machine with docker-engine and idle kubernetes cluster installed 
 
