@@ -430,3 +430,222 @@ CPU utilisation
 03:23:01 PM     all      6.91      0.00     13.55      7.36      0.00     72.18
 03:24:01 PM     all      0.50      0.00      0.84      0.18      0.00     98.48
 ```
+
+# Evaluating Docker without Kubernetes
+
+To determine whether the overhead really comes from Kubernetes I ran the same test with only a docker container instance
+
+I created the mongod docker instance using the following command
+
+```
+sudo docker run -p 27017:27017 --name some-mongo -v /my/own/datadir:/data/db -d mongo:3.2.4 --storageEngine wiredTiger
+```
+
+The results of the test on different ubuntu 14:04.4 configurations
+
+
+### Machine with only docker installed and no kubernetes
+
+1st run:
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.237:27017/ycsb
+[OVERALL], RunTime(ms), 148095.0
+[OVERALL], Throughput(ops/sec), 675.2422431547318
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4494.0
+[CLEANUP], MinLatency(us), 4492.0
+[CLEANUP], MaxLatency(us), 4495.0
+[CLEANUP], 95thPercentileLatency(us), 4495.0
+[CLEANUP], 99thPercentileLatency(us), 4495.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1473.13354
+[INSERT], MinLatency(us), 397.0
+[INSERT], MaxLatency(us), 2787327.0
+[INSERT], 95thPercentileLatency(us), 2331.0
+[INSERT], 99thPercentileLatency(us), 13839.0
+[INSERT], Return=OK, 100000
+```
+2nd run:
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.237:27017/ycsb
+[OVERALL], RunTime(ms), 96821.0
+[OVERALL], Throughput(ops/sec), 1032.8337860588097
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3891.0
+[CLEANUP], MinLatency(us), 3890.0
+[CLEANUP], MaxLatency(us), 3891.0
+[CLEANUP], 95thPercentileLatency(us), 3891.0
+[CLEANUP], 99thPercentileLatency(us), 3891.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 960.39913
+[INSERT], MinLatency(us), 381.0
+[INSERT], MaxLatency(us), 604159.0
+[INSERT], 95thPercentileLatency(us), 1347.0
+[INSERT], 99thPercentileLatency(us), 3173.0
+[INSERT], Return=OK, 100000
+```
+3rd run:
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.237:27017/ycsb
+[OVERALL], RunTime(ms), 95731.0
+[OVERALL], Throughput(ops/sec), 1044.593705278332
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4234.0
+[CLEANUP], MinLatency(us), 4232.0
+[CLEANUP], MaxLatency(us), 4235.0
+[CLEANUP], 95thPercentileLatency(us), 4235.0
+[CLEANUP], 99thPercentileLatency(us), 4235.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 949.491
+[INSERT], MinLatency(us), 392.0
+[INSERT], MaxLatency(us), 294143.0
+[INSERT], 95thPercentileLatency(us), 1354.0
+[INSERT], 99thPercentileLatency(us), 3085.0
+[INSERT], Return=OK, 100000
+```
+
+### Machine with docker-engine and idle kubernetes cluster installed 
+
+1st run:
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:27018/ycsb
+[OVERALL], RunTime(ms), 107335.0
+[OVERALL], Throughput(ops/sec), 931.6625518237295
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 6246.0
+[CLEANUP], MinLatency(us), 6244.0
+[CLEANUP], MaxLatency(us), 6247.0
+[CLEANUP], 95thPercentileLatency(us), 6247.0
+[CLEANUP], 99thPercentileLatency(us), 6247.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1066.21249
+[INSERT], MinLatency(us), 395.0
+[INSERT], MaxLatency(us), 748031.0
+[INSERT], 95thPercentileLatency(us), 1986.0
+[INSERT], 99thPercentileLatency(us), 5383.0
+[INSERT], Return=OK, 100000
+```
+2nd run:
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:27018/ycsb
+[OVERALL], RunTime(ms), 102332.0
+[OVERALL], Throughput(ops/sec), 977.2114294648791
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4142.0
+[CLEANUP], MinLatency(us), 4140.0
+[CLEANUP], MaxLatency(us), 4143.0
+[CLEANUP], 95thPercentileLatency(us), 4143.0
+[CLEANUP], 99thPercentileLatency(us), 4143.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1016.21374
+[INSERT], MinLatency(us), 387.0
+[INSERT], MaxLatency(us), 173695.0
+[INSERT], 95thPercentileLatency(us), 1837.0
+[INSERT], 99thPercentileLatency(us), 4411.0
+[INSERT], Return=OK, 100000
+```
+3rd run:
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:27018/ycsb
+[OVERALL], RunTime(ms), 103143.0
+[OVERALL], Throughput(ops/sec), 969.527743036367
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3541.0
+[CLEANUP], MinLatency(us), 3540.0
+[CLEANUP], MaxLatency(us), 3541.0
+[CLEANUP], 95thPercentileLatency(us), 3541.0
+[CLEANUP], 99thPercentileLatency(us), 3541.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1023.7685
+[INSERT], MinLatency(us), 384.0
+[INSERT], MaxLatency(us), 459263.0
+[INSERT], 95thPercentileLatency(us), 1873.0
+[INSERT], 99thPercentileLatency(us), 4439.0
+[INSERT], Return=OK, 100000
+```
+
+### Base line Comparison with mongod deployed on Kubernetes
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:31111/ycsb
+[OVERALL], RunTime(ms), 149831.0
+[OVERALL], Throughput(ops/sec), 667.4186249841488
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4446.0
+[CLEANUP], MinLatency(us), 4444.0
+[CLEANUP], MaxLatency(us), 4447.0
+[CLEANUP], 95thPercentileLatency(us), 4447.0
+[CLEANUP], 99thPercentileLatency(us), 4447.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1490.92948
+[INSERT], MinLatency(us), 491.0
+[INSERT], MaxLatency(us), 651775.0
+[INSERT], 95thPercentileLatency(us), 3425.0
+[INSERT], 99thPercentileLatency(us), 6931.0
+[INSERT], Return=OK, 100000
+```
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:31111/ycsb
+[OVERALL], RunTime(ms), 137201.0
+[OVERALL], Throughput(ops/sec), 728.8576613873076
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4234.0
+[CLEANUP], MinLatency(us), 4232.0
+[CLEANUP], MaxLatency(us), 4235.0
+[CLEANUP], 95thPercentileLatency(us), 4235.0
+[CLEANUP], 99thPercentileLatency(us), 4235.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1364.74886
+[INSERT], MinLatency(us), 474.0
+[INSERT], MaxLatency(us), 198143.0
+[INSERT], 95thPercentileLatency(us), 2879.0
+[INSERT], 99thPercentileLatency(us), 6367.0
+[INSERT], Return=OK, 100000
+```
+
+### Base line comparison mongodb native
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.201:27017/ycsb
+[OVERALL], RunTime(ms), 27438.0
+[OVERALL], Throughput(ops/sec), 3644.580508783439
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3103.0
+[CLEANUP], MinLatency(us), 3102.0
+[CLEANUP], MaxLatency(us), 3103.0
+[CLEANUP], 95thPercentileLatency(us), 3103.0
+[CLEANUP], 99thPercentileLatency(us), 3103.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 267.51313
+[INSERT], MinLatency(us), 139.0
+[INSERT], MaxLatency(us), 817663.0
+[INSERT], 95thPercentileLatency(us), 455.0
+[INSERT], 99thPercentileLatency(us), 770.0
+[INSERT], Return=OK, 100000
+```
+
+2nd run:
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.201:27017/ycsb
+[OVERALL], RunTime(ms), 23423.0
+[OVERALL], Throughput(ops/sec), 4269.307945182086
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 2781.0
+[CLEANUP], MinLatency(us), 2780.0
+[CLEANUP], MaxLatency(us), 2781.0
+[CLEANUP], 95thPercentileLatency(us), 2781.0
+[CLEANUP], 99thPercentileLatency(us), 2781.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 227.68798
+[INSERT], MinLatency(us), 140.0
+[INSERT], MaxLatency(us), 99263.0
+[INSERT], 95thPercentileLatency(us), 453.0
+[INSERT], 99thPercentileLatency(us), 741.0
+[INSERT], Return=OK, 100000
+```
+
