@@ -483,7 +483,8 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 [INSERT], MaxLatency(us), 202623.0
 [INSERT], 95thPercentileLatency(us), 1155.0
 [INSERT], 99thPercentileLatency(us), 2339.0
-[INSERT], Return=OK, 100000```
+[INSERT], Return=OK, 100000
+```
 
 3rd run:
 ```
