@@ -572,41 +572,41 @@ ubuntu@yscb-machine:~/YCSB$
 
 1st run:
 ```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:27018/ycsb
-[OVERALL], RunTime(ms), 107335.0
-[OVERALL], Throughput(ops/sec), 931.6625518237295
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.249:27018/ycsb
+[OVERALL], RunTime(ms), 77172.0
+[OVERALL], Throughput(ops/sec), 1295.8067692945629
 [CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 6246.0
-[CLEANUP], MinLatency(us), 6244.0
-[CLEANUP], MaxLatency(us), 6247.0
-[CLEANUP], 95thPercentileLatency(us), 6247.0
-[CLEANUP], 99thPercentileLatency(us), 6247.0
+[CLEANUP], AverageLatency(us), 3237.0
+[CLEANUP], MinLatency(us), 3236.0
+[CLEANUP], MaxLatency(us), 3237.0
+[CLEANUP], 95thPercentileLatency(us), 3237.0
+[CLEANUP], 99thPercentileLatency(us), 3237.0
 [INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 1066.21249
-[INSERT], MinLatency(us), 395.0
-[INSERT], MaxLatency(us), 748031.0
-[INSERT], 95thPercentileLatency(us), 1986.0
-[INSERT], 99thPercentileLatency(us), 5383.0
+[INSERT], AverageLatency(us), 764.3117
+[INSERT], MinLatency(us), 377.0
+[INSERT], MaxLatency(us), 89983.0
+[INSERT], 95thPercentileLatency(us), 1294.0
+[INSERT], 99thPercentileLatency(us), 3387.0
 [INSERT], Return=OK, 100000
 ```
 2nd run:
 
 ```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:27018/ycsb
-[OVERALL], RunTime(ms), 102332.0
-[OVERALL], Throughput(ops/sec), 977.2114294648791
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.249:27018/ycsb
+[OVERALL], RunTime(ms), 76892.0
+[OVERALL], Throughput(ops/sec), 1300.5254122665556
 [CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 4142.0
-[CLEANUP], MinLatency(us), 4140.0
-[CLEANUP], MaxLatency(us), 4143.0
-[CLEANUP], 95thPercentileLatency(us), 4143.0
-[CLEANUP], 99thPercentileLatency(us), 4143.0
+[CLEANUP], AverageLatency(us), 3289.0
+[CLEANUP], MinLatency(us), 3288.0
+[CLEANUP], MaxLatency(us), 3289.0
+[CLEANUP], 95thPercentileLatency(us), 3289.0
+[CLEANUP], 99thPercentileLatency(us), 3289.0
 [INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 1016.21374
-[INSERT], MinLatency(us), 387.0
-[INSERT], MaxLatency(us), 173695.0
-[INSERT], 95thPercentileLatency(us), 1837.0
-[INSERT], 99thPercentileLatency(us), 4411.0
+[INSERT], AverageLatency(us), 762.1037
+[INSERT], MinLatency(us), 382.0
+[INSERT], MaxLatency(us), 94143.0
+[INSERT], 95thPercentileLatency(us), 1309.0
+[INSERT], 99thPercentileLatency(us), 3297.0
 [INSERT], Return=OK, 100000
 ```
 3rd run:
