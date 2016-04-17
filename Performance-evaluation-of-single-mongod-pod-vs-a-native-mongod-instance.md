@@ -448,7 +448,7 @@ The results of the test on different ubuntu 14:04.4 configurations
 
 1st run:
 ```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.237:27017/ycsb
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.253:27017/ycsb
 [OVERALL], RunTime(ms), 69753.0
 [OVERALL], Throughput(ops/sec), 1433.6300947629493
 [CLEANUP], Operations, 1.0
@@ -468,7 +468,7 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 2nd run:
 
 ```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.237:27017/ycsb
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.253:27017/ycsb
 [OVERALL], RunTime(ms), 77255.0
 [OVERALL], Throughput(ops/sec), 1294.4146009966992
 [CLEANUP], Operations, 1.0
@@ -487,23 +487,22 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 
 3rd run:
 ```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.237:27017/ycsb
-[OVERALL], RunTime(ms), 95731.0
-[OVERALL], Throughput(ops/sec), 1044.593705278332
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.253:27017/ycsb
+[OVERALL], RunTime(ms), 67639.0
+[OVERALL], Throughput(ops/sec), 1478.436996407398
 [CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 4234.0
-[CLEANUP], MinLatency(us), 4232.0
-[CLEANUP], MaxLatency(us), 4235.0
-[CLEANUP], 95thPercentileLatency(us), 4235.0
-[CLEANUP], 99thPercentileLatency(us), 4235.0
+[CLEANUP], AverageLatency(us), 3287.0
+[CLEANUP], MinLatency(us), 3286.0
+[CLEANUP], MaxLatency(us), 3287.0
+[CLEANUP], 95thPercentileLatency(us), 3287.0
+[CLEANUP], 99thPercentileLatency(us), 3287.0
 [INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 949.491
-[INSERT], MinLatency(us), 392.0
-[INSERT], MaxLatency(us), 294143.0
-[INSERT], 95thPercentileLatency(us), 1354.0
-[INSERT], 99thPercentileLatency(us), 3085.0
-[INSERT], Return=OK, 100000
-```
+[INSERT], AverageLatency(us), 668.64482
+[INSERT], MinLatency(us), 384.0
+[INSERT], MaxLatency(us), 202751.0
+[INSERT], 95thPercentileLatency(us), 1081.0
+[INSERT], 99thPercentileLatency(us), 2016.0
+[INSERT], Return=OK, 100000```
 
 ### Machine with docker-engine and idle kubernetes cluster installed 
 
