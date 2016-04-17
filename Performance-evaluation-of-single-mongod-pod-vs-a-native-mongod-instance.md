@@ -609,26 +609,7 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 [INSERT], 99thPercentileLatency(us), 3297.0
 [INSERT], Return=OK, 100000
 ```
-3rd run:
 
-```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.238:27018/ycsb
-[OVERALL], RunTime(ms), 103143.0
-[OVERALL], Throughput(ops/sec), 969.527743036367
-[CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 3541.0
-[CLEANUP], MinLatency(us), 3540.0
-[CLEANUP], MaxLatency(us), 3541.0
-[CLEANUP], 95thPercentileLatency(us), 3541.0
-[CLEANUP], 99thPercentileLatency(us), 3541.0
-[INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 1023.7685
-[INSERT], MinLatency(us), 384.0
-[INSERT], MaxLatency(us), 459263.0
-[INSERT], 95thPercentileLatency(us), 1873.0
-[INSERT], 99thPercentileLatency(us), 4439.0
-[INSERT], Return=OK, 100000
-```
 
 ### Base line Comparison with mongod deployed on Kubernetes
 
