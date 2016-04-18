@@ -431,7 +431,7 @@ CPU utilisation
 03:24:01 PM     all      0.50      0.00      0.84      0.18      0.00     98.48
 ```
 
-# Evaluating Docker without Kubernetes
+# Evaluating Docker without and with Kubernetes
 
 To determine whether the overhead really comes from Kubernetes I ran the same test with only a docker container instance
 
