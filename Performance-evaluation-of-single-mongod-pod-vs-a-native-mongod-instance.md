@@ -616,65 +616,15 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 ```
 
 
-### Base line Comparison with mongod deployed on Kubernetes
+### Machine with mongod deployed as pod on Kubernetes
 
 **Experiment number 1**
-```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.249:31815/ycsb
-[OVERALL], RunTime(ms), 95557.0
-[OVERALL], Throughput(ops/sec), 1046.4958087842858
-[CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 4406.0
-[CLEANUP], MinLatency(us), 4404.0
-[CLEANUP], MaxLatency(us), 4407.0
-[CLEANUP], 95thPercentileLatency(us), 4407.0
-[CLEANUP], 99thPercentileLatency(us), 4407.0
-[INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 947.69242
-[INSERT], MinLatency(us), 475.0
-[INSERT], MaxLatency(us), 418815.0
-[INSERT], 95thPercentileLatency(us), 1584.0
-[INSERT], 99thPercentileLatency(us), 4507.0
-[INSERT], Return=OK, 100000
-```
 
-```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.249:31815/ycsb
-[OVERALL], RunTime(ms), 94402.0
-[OVERALL], Throughput(ops/sec), 1059.2995911103578
-[CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 6094.0
-[CLEANUP], MinLatency(us), 6092.0
-[CLEANUP], MaxLatency(us), 6095.0
-[CLEANUP], 95thPercentileLatency(us), 6095.0
-[CLEANUP], 99thPercentileLatency(us), 6095.0
-[INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 886.59495
-[INSERT], MinLatency(us), 480.0
-[INSERT], MaxLatency(us), 105343.0
-[INSERT], 95thPercentileLatency(us), 1585.0
-[INSERT], 99thPercentileLatency(us), 4055.0
-[INSERT], Return=OK, 100000
-```
+Data from experiment 1 deviated more than 60 procent from previous measurements of mongodb pods (see top of this page). 
+So there was something wrong with the kubernetes setup. 
 
-```
-ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.249:31815/ycsb
-[OVERALL], RunTime(ms), 91554.0
-[OVERALL], Throughput(ops/sec), 1092.2515673809992
-[CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 2965.0
-[CLEANUP], MinLatency(us), 2964.0
-[CLEANUP], MaxLatency(us), 2965.0
-[CLEANUP], 95thPercentileLatency(us), 2965.0
-[CLEANUP], 99thPercentileLatency(us), 2965.0
-[INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 907.8363
-[INSERT], MinLatency(us), 469.0
-[INSERT], MaxLatency(us), 203135.0
-[INSERT], 95thPercentileLatency(us), 1570.0
-[INSERT], 99thPercentileLatency(us), 3945.0
-[INSERT], Return=OK, 100000
-```
+Experiment 1 aboorted
+
 **Experiment number 2**
 
 ```
