@@ -441,8 +441,7 @@ I created the mongod docker instance using the following command
 sudo docker run -p 27017:27017 --name some-mongo -v /my/own/datadir:/data/db -d mongo:3.2.4 --storageEngine wiredTiger
 ```
 
-The results of the test on different ubuntu 14:04.4 configurations
-
+The results of the test on ubuntu 14:04.4 machines are shown below. We can conclude that the largest part of the overhead comes from the docker container and not from kubernetes. The additional overhead of Kubernetes on runtime is 12% and latency is 14% when compared with a mongodb docker instance running on a machine with an idle kubernetes master process. 
 
 ### Machine with only docker installed and no kubernetes
 
