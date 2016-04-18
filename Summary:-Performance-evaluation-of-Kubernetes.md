@@ -18,6 +18,8 @@ Compared with the setup where a mongodb docker instance is running on a machine 
 
 The absolute overhead of Docker+Kubernetes, when compared to a single mongodb instance is very high: 260% on runtime and throughput and 221% on latency. 
 
+Finally, the jitter on latency can be measured by comparing the 99th percentile latency with the 95th percentile latency.
+The native mongodb instance had a jitter of +/- 60%, while the kubernetes instance has a jitter of +/- 140 % 
 
 ![Data](https://people.cs.kuleuven.be/~eddy.truyen/IMAGES/Data1.PNG)
 
