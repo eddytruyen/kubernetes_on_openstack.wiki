@@ -8,7 +8,7 @@ Kubernetes has detailed guidelines for high availability cluster setups: http://
 
 ### Performance evaluation of a single mongod instance
 
-Setup of experiment: See https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Performance-evaluation-of-single-mongod-pod-vs-a-native-mongod-instance
+Setup of experiment and raw experimental data: See https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Performance-evaluation-of-single-mongod-pod-vs-a-native-mongod-instance
 
 The results of the test on ubuntu 14:04.4 machines are shown below. We can conclude that the largest part of the overhead comes from the docker container and not from kubernetes. 
 
