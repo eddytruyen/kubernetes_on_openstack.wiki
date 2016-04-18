@@ -2,7 +2,9 @@
 
 The setup of the juju provided cluster is not optimal for performance tests. The reason for this is that each node in the kubernetes cluster runs an entire kubernetes master with controller/scheduler components... It is not possible to configure only one node as master and the other nodes only with the essential components kubelet, cadvisor and proxy.
 
-The juju-provided kubernetes project team chose to run all the kubernetes services on each node to increase availability of the master node. Since the cluster runs in the cloud, any instance could be eliminated in theory. The project team designed the kubernetes cluster to survive the loss of any node and still have a master available. 
+The juju-provided kubernetes project team chose to run all the kubernetes services on each node to increase availability of the master instance. Since the cluster runs in the cloud, any master node could be eliminated in theory. The project team designed the kubernetes cluster to survive the loss of any node and still have a master available. 
+
+Kubernetes has detailed guidelines for high availability cluster setups: http://kubernetes.io/docs/admin/high-availability/. 
 
 ### Performance evaluation of a single mongod instance
 
