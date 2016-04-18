@@ -729,3 +729,307 @@ ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -thre
 [INSERT], 99thPercentileLatency(us), 757.0
 [INSERT], Return=OK, 100000
 ```
+
+### Running the YSCB benchmark local to Docker and Mongodb
+
+The huge overhead of the docker container cannot be explained based on existing knowlegde of the state-of-the-art.
+Therefore we conducted some experiments
+
+```
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27018
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27018 -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27018 -load
+Loading workload...
+Starting test.
+Apr 18, 2016 10:11:43 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[localhost:27018], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://localhost:27018
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+Apr 18, 2016 10:11:43 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=localhost:27018, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+Apr 18, 2016 10:11:43 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:2}] to localhost:27018
+Apr 18, 2016 10:11:43 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=localhost:27018, type=STANDALONE, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=null, maxDocumentSize=16777216, roundTripTimeNanos=655700}
+Apr 18, 2016 10:11:43 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:3}] to localhost:27018
+Apr 18, 2016 10:12:12 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:3}] to localhost:27018 because the pool has been closed.
+[OVERALL], RunTime(ms), 28753.0
+[OVERALL], Throughput(ops/sec), 3477.8979584738986
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4049.0
+[CLEANUP], MinLatency(us), 4048.0
+[CLEANUP], MaxLatency(us), 4049.0
+[CLEANUP], 95thPercentileLatency(us), 4049.0
+[CLEANUP], 99thPercentileLatency(us), 4049.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 280.52608
+[INSERT], MinLatency(us), 149.0
+[INSERT], MaxLatency(us), 94335.0
+[INSERT], 95thPercentileLatency(us), 472.0
+[INSERT], 99thPercentileLatency(us), 761.0
+[INSERT], Return=OK, 100000
+ubuntu@yscb-machine:~/YCSB$ sudo service mongod restart
+sudo: unable to resolve host yscb-machine
+mongod: unrecognized service
+ubuntu@yscb-machine:~/YCSB$ sudo service mongo restart
+sudo: unable to resolve host yscb-machine
+mongo: unrecognized service
+ubuntu@yscb-machine:~/YCSB$ sudo service mongodb restart
+sudo: unable to resolve host yscb-machine
+mongodb stop/waiting
+mongodb start/running, process 13361
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017 -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017 -load
+Loading workload...
+Starting test.
+Apr 18, 2016 10:13:14 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[localhost:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://localhost:27017
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+Apr 18, 2016 10:13:14 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Exception in monitor thread while connecting to server localhost:27017
+com.mongodb.MongoSocketOpenException: Exception opening socket
+        at com.mongodb.connection.SocketStream.open(SocketStream.java:63)
+        at com.mongodb.connection.InternalStreamConnection.open(InternalStreamConnection.java:114)
+        at com.mongodb.connection.DefaultServerMonitor$ServerMonitorRunnable.run(DefaultServerMonitor.java:127)
+        at java.lang.Thread.run(Thread.java:745)
+Caused by: java.net.ConnectException: Connection refused
+        at java.net.PlainSocketImpl.socketConnect(Native Method)
+        at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:339)
+        at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:200)
+        at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:182)
+        at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:392)
+        at java.net.Socket.connect(Socket.java:579)
+        at com.mongodb.connection.SocketStreamHelper.initialize(SocketStreamHelper.java:50)
+        at com.mongodb.connection.SocketStream.open(SocketStream.java:58)
+        ... 3 more
+
+Apr 18, 2016 10:13:14 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=localhost:27017, type=UNKNOWN, state=CONNECTING, exception={com.mongodb.MongoSocketOpenException: Exception opening socket}, caused by {java.net.ConnectException: Connection refused}}]}. Waiting for 30000 ms before timing out
+Exception while trying bulk insert with 0
+com.mongodb.MongoTimeoutException: Timed out after 30000 ms while waiting for a server that matches PrimaryServerSelector. Client view of cluster state is {type=UNKNOWN, servers=[{address=localhost:27017, type=UNKNOWN, state=CONNECTING, exception={com.mongodb.MongoSocketOpenException: Exception opening socket}, caused by {java.net.ConnectException: Connection refused}}]
+        at com.mongodb.connection.BaseCluster.createTimeoutException(BaseCluster.java:370)
+        at com.mongodb.connection.BaseCluster.selectServer(BaseCluster.java:101)
+        at com.mongodb.binding.ClusterBinding$ClusterBindingConnectionSource.<init>(ClusterBinding.java:75)
+        at com.mongodb.binding.ClusterBinding$ClusterBindingConnectionSource.<init>(ClusterBinding.java:71)
+        at com.mongodb.binding.ClusterBinding.getWriteConnectionSource(ClusterBinding.java:68)
+        at com.mongodb.operation.OperationHelper.withConnection(OperationHelper.java:175)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:72)
+        at com.mongodb.Mongo.execute(Mongo.java:747)
+        at com.mongodb.Mongo$2.execute(Mongo.java:730)
+        at com.mongodb.MongoCollectionImpl.executeSingleWriteRequest(MongoCollectionImpl.java:482)
+        at com.mongodb.MongoCollectionImpl.insertOne(MongoCollectionImpl.java:277)
+        at com.yahoo.ycsb.db.MongoDbClient.insert(MongoDbClient.java:270)
+        at com.yahoo.ycsb.DBWrapper.insert(DBWrapper.java:208)
+        at com.yahoo.ycsb.workloads.CoreWorkload.doInsert(CoreWorkload.java:579)
+        at com.yahoo.ycsb.ClientThread.run(Client.java:346)
+Error inserting, not retrying any more. number of attempts: 1Insertion Retry Limit: 0
+[OVERALL], RunTime(ms), 30229.0
+[OVERALL], Throughput(ops/sec), 0.0
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 1056.0
+[CLEANUP], MinLatency(us), 1056.0
+[CLEANUP], MaxLatency(us), 1056.0
+[CLEANUP], 95thPercentileLatency(us), 1056.0
+[CLEANUP], 99thPercentileLatency(us), 1056.0
+[INSERT-FAILED], Operations, 1.0
+[INSERT-FAILED], AverageLatency(us), 3.002368E7
+[INSERT-FAILED], MinLatency(us), 3.0015488E7
+[INSERT-FAILED], MaxLatency(us), 3.0031871E7
+[INSERT-FAILED], 95thPercentileLatency(us), 3.0031871E7
+[INSERT-FAILED], 99thPercentileLatency(us), 3.0031871E7
+[INSERT], Operations, 0.0
+[INSERT], AverageLatency(us), NaN
+[INSERT], MinLatency(us), 9.223372036854776E18
+[INSERT], MaxLatency(us), 0.0
+[INSERT], 95thPercentileLatency(us), 0.0
+[INSERT], 99thPercentileLatency(us), 0.0
+[INSERT], Return=ERROR, 1
+ubuntu@yscb-machine:~/YCSB$ ^C
+ubuntu@yscb-machine:~/YCSB$ mongo
+MongoDB shell version: 2.4.9
+connecting to: test
+Mon Apr 18 22:13:47.511 Error: couldn't connect to server 127.0.0.1:27017 at src/mongo/shell/mongo.js:145
+exception: connect failed
+ubuntu@yscb-machine:~/YCSB$ sudo docker ps
+sudo: unable to resolve host yscb-machine
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                      NAMES
+f26fd1ea1d85        mongo:3.2.4         "/entrypoint.sh --sto"   3 minutes ago       Up 3 minutes        0.0.0.0:27018->27017/tcp   some-mongo
+ubuntu@yscb-machine:~/YCSB$ sudo docker stop f26fd1ea1d85
+sudo: unable to resolve host yscb-machine
+f26fd1ea1d85
+ubuntu@yscb-machine:~/YCSB$ sudo docker rm f26fd1ea1d85
+sudo: unable to resolve host yscb-machine
+f26fd1ea1d85
+ubuntu@yscb-machine:~/YCSB$ ps -aux | grep mongodb
+ubuntu   13494  0.0  0.0  10460   940 pts/0    S+   22:15   0:00 grep --color=auto mongodb
+ubuntu@yscb-machine:~/YCSB$ ps -aux | grep mongo
+ubuntu   13496  0.0  0.0  10460   936 pts/0    R+   22:15   0:00 grep --color=auto mongo
+ubuntu@yscb-machine:~/YCSB$ sudo service mongodb restart
+sudo: unable to resolve host yscb-machine
+stop: Unknown instance:
+mongodb start/running, process 13508
+ubuntu@yscb-machine:~/YCSB$ mongo
+MongoDB shell version: 2.4.9
+connecting to: test
+> show dbs
+local   0.078125GB
+> exit
+bye
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017 -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017 -load
+Loading workload...
+Starting test.
+Apr 18, 2016 10:16:42 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[localhost:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://localhost:27017
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+Apr 18, 2016 10:16:42 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=localhost:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+Apr 18, 2016 10:16:42 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:2}] to localhost:27017
+Apr 18, 2016 10:16:42 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, version=ServerVersion{versionList=[2, 4, 9]}, minWireVersion=0, maxWireVersion=0, electionId=null, maxDocumentSize=16777216, roundTripTimeNanos=505482}
+Apr 18, 2016 10:16:42 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:3}] to localhost:27017
+Apr 18, 2016 10:17:01 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:3}] to localhost:27017 because the pool has been closed.
+[OVERALL], RunTime(ms), 19156.0
+[OVERALL], Throughput(ops/sec), 5220.296512841929
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4318.0
+[CLEANUP], MinLatency(us), 4316.0
+[CLEANUP], MaxLatency(us), 4319.0
+[CLEANUP], 95thPercentileLatency(us), 4319.0
+[CLEANUP], 99thPercentileLatency(us), 4319.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 184.56279
+[INSERT], MinLatency(us), 81.0
+[INSERT], MaxLatency(us), 443135.0
+[INSERT], 95thPercentileLatency(us), 267.0
+[INSERT], 99thPercentileLatency(us), 564.0
+[INSERT], Return=OK, 100000
+ubuntu@yscb-machine:~/YCSB$ sudo docker run -p 27018:27017 --name some-mongo -v /my/own/datadir:/data/db -d mongo:3.2.4 --storageEngine wiredTiger
+sudo: unable to resolve host yscb-machine
+07dc5ad78673dd3d0f4a9c877c615a30687d735a558d046aceeedc7a7faca352
+ubuntu@yscb-machine:~/YCSB$ mongo -host localhost:27018
+MongoDB shell version: 2.4.9
+connecting to: localhost:27018/test
+Server has startup warnings:
+2016-04-18T22:17:37.704+0000 I CONTROL  [initandlisten]
+2016-04-18T22:17:37.704+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-04-18T22:17:37.704+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-04-18T22:17:37.704+0000 I CONTROL  [initandlisten]
+2016-04-18T22:17:37.704+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-04-18T22:17:37.705+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-04-18T22:17:37.705+0000 I CONTROL  [initandlisten]
+> show dbs
+local   0.000030517578125GB
+ycsb    0.11359024047851562GB
+> use ycsb
+switched to db ycsb
+> db.dropDatabase()
+{ "dropped" : "ycsb", "ok" : 1 }
+> exit
+bye
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27018
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27018 -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27018 -load
+Loading workload...
+Starting test.
+Apr 18, 2016 10:19:24 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[localhost:27018], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://localhost:27018
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+Apr 18, 2016 10:19:24 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=localhost:27018, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+Apr 18, 2016 10:19:24 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:2}] to localhost:27018
+Apr 18, 2016 10:19:24 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=localhost:27018, type=STANDALONE, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=null, maxDocumentSize=16777216, roundTripTimeNanos=792594}
+Apr 18, 2016 10:19:24 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:3}] to localhost:27018
+Apr 18, 2016 10:19:52 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:3}] to localhost:27018 because the pool has been closed.
+[OVERALL], RunTime(ms), 28361.0
+[OVERALL], Throughput(ops/sec), 3525.9687599167873
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4850.0
+[CLEANUP], MinLatency(us), 4848.0
+[CLEANUP], MaxLatency(us), 4851.0
+[CLEANUP], 95thPercentileLatency(us), 4851.0
+[CLEANUP], 99thPercentileLatency(us), 4851.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 276.69879
+[INSERT], MinLatency(us), 146.0
+[INSERT], MaxLatency(us), 113535.0
+[INSERT], 95thPercentileLatency(us), 456.0
+[INSERT], 99thPercentileLatency(us), 761.0
+[INSERT], Return=OK, 100000
+ubuntu@yscb-machine:~/YCSB$ mongo
+MongoDB shell version: 2.4.9
+connecting to: test
+> show dbs
+local   0.078125GB
+ycsb    0.453125GB
+> use ycsb
+switched to db ycsb
+> db.dropDatabase()
+e{ "dropped" : "ycsb", "ok" : 1 }
+> exit
+bye
+ubuntu@yscb-machine:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017 -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://localhost:27017 -load
+Loading workload...
+Starting test.
+Apr 18, 2016 10:21:11 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[localhost:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://localhost:27017
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+Apr 18, 2016 10:21:11 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=localhost:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+Apr 18, 2016 10:21:11 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:5}] to localhost:27017
+Apr 18, 2016 10:21:11 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, version=ServerVersion{versionList=[2, 4, 9]}, minWireVersion=0, maxWireVersion=0, electionId=null, maxDocumentSize=16777216, roundTripTimeNanos=484265}
+Apr 18, 2016 10:21:11 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:6}] to localhost:27017
+Apr 18, 2016 10:21:30 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:6}] to localhost:27017 because the pool has been closed.
+[OVERALL], RunTime(ms), 18731.0
+[OVERALL], Throughput(ops/sec), 5338.743259836634
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 4514.0
+[CLEANUP], MinLatency(us), 4512.0
+[CLEANUP], MaxLatency(us), 4515.0
+[CLEANUP], 95thPercentileLatency(us), 4515.0
+[CLEANUP], 99thPercentileLatency(us), 4515.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 179.96029
+[INSERT], MinLatency(us), 81.0
+[INSERT], MaxLatency(us), 660991.0
+[INSERT], 95thPercentileLatency(us), 261.0
+[INSERT], 99thPercentileLatency(us), 515.0
+[INSERT], Return=OK, 100000
+```
