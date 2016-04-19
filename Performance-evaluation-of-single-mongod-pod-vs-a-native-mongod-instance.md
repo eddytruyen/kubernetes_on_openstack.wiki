@@ -1033,3 +1033,42 @@ INFO: Closed connection [connectionId{localValue:2, serverValue:6}] to localhost
 [INSERT], 99thPercentileLatency(us), 515.0
 [INSERT], Return=OK, 100000
 ```
+
+
+Docker run --host net 
+```
+[OVERALL], RunTime(ms), 62323.0
+[OVERALL], Throughput(ops/sec), 1604.5440688028498
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 2671.0
+[CLEANUP], MinLatency(us), 2670.0
+[CLEANUP], MaxLatency(us), 2671.0
+[CLEANUP], 95thPercentileLatency(us), 2671.0
+[CLEANUP], 99thPercentileLatency(us), 2671.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 615.95027
+[INSERT], MinLatency(us), 337.0
+[INSERT], MaxLatency(us), 205055.0
+[INSERT], 95thPercentileLatency(us), 937.0
+[INSERT], 99thPercentileLatency(us), 1321.0
+[INSERT], Return=OK, 100000
+```
+docker run -p 27017:27017
+
+```
+[OVERALL], RunTime(ms), 65773.0
+[OVERALL], Throughput(ops/sec), 1520.3807033281134
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3103.0
+[CLEANUP], MinLatency(us), 3102.0
+[CLEANUP], MaxLatency(us), 3103.0
+[CLEANUP], 95thPercentileLatency(us), 3103.0
+[CLEANUP], 99thPercentileLatency(us), 3103.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 650.82507
+[INSERT], MinLatency(us), 363.0
+[INSERT], MaxLatency(us), 205183.0
+[INSERT], 95thPercentileLatency(us), 966.0
+[INSERT], 99thPercentileLatency(us), 1254.0
+[INSERT], Return=OK, 100000
+```
