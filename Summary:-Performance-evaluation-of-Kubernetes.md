@@ -6,9 +6,7 @@ The juju-provided kubernetes project team chose to run all the kubernetes servic
 
 Kubernetes has detailed guidelines for high availability cluster setups: http://kubernetes.io/docs/admin/high-availability/. 
 
-Finally, the benchmark tests are run on the openstack cloud itself. The disadvantage is that benchmark results are erroneous whenever the openstack instance of the benchmark is placed one one of the physical machines where the mongodb instances are placed. 
-
-For example, the following data shows what happens when the benchmark instance and the native mongodb instance are placed on the same machine. It seems the absolute overhead of Kubernetes and docker when compared to a native mongodb instance is very high: 260% on runtime and throughput and 221% on latency. In fact we measured here the difference between a connection between 2 physical machines and a loopback interface within the same physical machine
+Finally, the benchmark tests are run on the openstack cloud itself. The disadvantage is that benchmark results are erroneous whenever the openstack instance of the benchmark is placed on one of the physical machines where the mongodb instances are placed. For example, the following data shows what happens when the benchmark instance and the native mongodb instance are placed on the same physical machine. It seems as if the absolute overhead of Kubernetes and docker when compared to a native mongodb instance is very high: 260% on runtime and throughput and 221% on latency. In fact we measured here the difference between a connection between 2 physical machines and a loopback interface within the same physical machine within our openstack cloud.
 
 ### Performance evaluation of a single mongod instance
 
