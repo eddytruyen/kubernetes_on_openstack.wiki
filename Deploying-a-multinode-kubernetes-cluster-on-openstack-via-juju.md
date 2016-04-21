@@ -37,6 +37,7 @@ environments:
     tenant-name: eddy
     image-metadata-url:
     agent-metadata-url:
+    default-series: trusty
 ```
 
 This template needs to be completed as follows: 
@@ -50,6 +51,7 @@ in the openstack dashboard or the nova command line client, e.g.:
 * If your openstack project has multiple networks (see openstack dashboard > Project > Network > Networks), copy the ID of the network that you want to use and add it to  the `network:` entry of the template.
 * It is best to use the `default` Open stack security group. I experienced that if you set this property to false, you cannot make permanent changes to the security group of the juju orchestrated machines: juju resets to its default.
 * Fill in your password for accessing your openstack cloud
+* I set the default-series field to trusty as I bootstrap juju with ubuntu 14.04 trusty images. Since 21 April 2016, trusty is no longer the default series used by juju-core. Version 16.04 xelian has become the new version. See https://bugs.launchpad.net/juju-core/+bug/1573055 for more information.
 * Add an `image-metadata-url` field that specifies the URL of the metadata which specifies what image juju should use for provisioning new machines. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/images/. 
 * Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/tools/ 
 * More information about generating the metadata for images and tools can be found at https://jujucharms.com/docs/stable/howto-privatecloud. 
