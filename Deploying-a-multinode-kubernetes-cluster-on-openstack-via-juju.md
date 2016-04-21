@@ -52,7 +52,7 @@ in the openstack dashboard or the nova command line client, e.g.:
 * Fill in your password for accessing your openstack cloud
 * Add an `image-metadata-url` field that specifies the URL of the metadata which specifies what image juju should use for provisioning new machines. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/images/. 
 * Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/tools/ 
-* More information about generating the metadata for images and tools can be found at https://jujucharms.com/docs/stable/howtoprivatecloud. 
+* More information about generating the metadata for images and tools can be found at https://jujucharms.com/docs/stable/howto-privatecloud. 
 
 **III. Bootstrap juju:**
 
