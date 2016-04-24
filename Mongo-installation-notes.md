@@ -1,0 +1,1 @@
+http://stackoverflow.com/questions/25879677/mongo-replica-set-rs-add-makes-initial-primary-secondary-and-renders-primary
