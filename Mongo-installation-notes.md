@@ -29,7 +29,7 @@ mongodb-1
 
 Then logout en login to read the /etc/hosts file.
 
-Then modify the configuration file of mongodb `/etc/mongodb.conf` with the following options set of changed:
+Then modify the configuration file of mongodb `/etc/mongodb.conf` with the following options set or changed:
 
 ```
 net.bindIp: 0.0.0.0 
