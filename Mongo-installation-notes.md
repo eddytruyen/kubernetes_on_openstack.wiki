@@ -41,7 +41,7 @@ Finally execute the following commands
 
 ```
 sudo service mongod stop
-sudo rm -r /var/lib/mongodb/
+sudo rm -r /var/lib/mongodb/*
 sudo service mongod start
 ```
 
