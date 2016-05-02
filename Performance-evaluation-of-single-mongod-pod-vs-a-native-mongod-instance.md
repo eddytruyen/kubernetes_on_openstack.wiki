@@ -195,7 +195,7 @@ This was done using sysstat package:
 ```
 sudo apt-get install sysstat
 ```
-How to configure this package can be found here:   http://sebastien.godard.pagesperso-orange.fr/documentation.html
+How to configure this package can be found here: http://www.leonardoborda.com/blog/how-to-configure-sysstatsar-on-ubuntudebian/
 
 `sar -r ` and `sar`
 
