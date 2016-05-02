@@ -105,7 +105,7 @@ Wait for that process to complete, and you should have v1.2.2 of kubernetes runn
 
 **VII. Troubleshooting:**
 
-### Debugging juju in general
+**Debugging juju in general**
 
 In case juju quickstart fails, you can debug using the following commands:
 
@@ -124,9 +124,9 @@ juju-machine-1$ sudo more /var/log/juju/unit-kubernetes-0.log
 ```
 After having resolved the problem on the machine, you can retrying the deployment of the charm by executing the following command: `juju resolved --retry kubernetes/0` 
 
-### Frequently occurring errors
+**Frequently occurring errors**
 
-**1. _lost juju agents_**
+**_1. lost juju agents_**
 
 Because of a bug in the juju-core package, the juju agent frequently dies. This happens both during or after a charm deployment. I use the latest version of the juju-core package (1.25.5). 
  
@@ -187,7 +187,7 @@ And I get the following status (excerpt only) when executing `juju status`
 
 Until this bug will be solved,  you can workaround it by restarting the jujud process on the __state machine__ (this is machine 0 which is created during the juju bootstrap process) and by restarting the failed deployment of charm by executing the command `juju resolved --retry <name of the failed unit>` 
 
-**2. _Openstack firewall and security group issues_**
+**_2. Blocked access to Kubernetes services from the Internet_**
 
 When you can't connect remotely to a Pod: expose it as a service and check the `juju-machine` security group to open the port and protocol of the service. 
 In my test environment I simply the full CIDR range on all ports in the default security group. 
@@ -195,7 +195,7 @@ In my test environment I simply the full CIDR range on all ports in the default 
  
 
 
-**More information:**
+**VIII. More information:**
 
 See http://kubernetes.io/docs/ for more information about Kubernetes 
 See http://kubernetes.io/docs/getting-started-guides/juju/ for deploying kubernetes from the 
