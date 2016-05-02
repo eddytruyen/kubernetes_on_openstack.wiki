@@ -49,11 +49,11 @@ in the openstack dashboard or the nova command line client, e.g.:
    * `nova floatingipcreate <external network id>`
    * Openstack dashboard > Compute > Access and Security > Floating IP > Create Floating IP 
 * If your openstack project has multiple networks (see openstack dashboard > Project > Network > Networks), copy the ID of the network that you want to use and add it to  the `network:` entry of the template.
-* It is best to use the `default` Open stack security group. I experienced that if you set this property to false, you cannot make permanent changes to the security group of the juju orchestrated machines: juju resets to its default.
+* It is best to set the `use-default-secgroup` field to true. I experienced that if you set this property to true, you cannot make permanent changes to the firewall configurations of the juju orchestrated machines.
 * Fill in your password for accessing your openstack cloud
 * I set the `default-series` field to `trusty` as I bootstrap juju with ubuntu 14.04 trusty images. Since 21 April 2016, trusty is no longer the default series. Version 16.04 xelian has become the new default. If you don't set this field to trusty, bootstrap will fail if your image-metadata specifies no Ubuntu 16.04 image. See [here](https://bugs.launchpad.net/juju-core/+bug/1573055) for more information.
 * Add an `image-metadata-url` field that specifies the URL of the metadata which specifies what image juju should use for provisioning new machines. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/images/. 
-* Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms. The metadata which I used can be downloaded from https://people.cs.kuleuven.be/~eddy.truyen/tools/ 
+* Add an `agent- meta-data-url` field that specifies the URL of the metadata which specifies the specific release of the toolset for deploying juju charms. The metadata which I used can be downloaded from https://https://streams.canonical.com/juju/tools/
 * More information about generating the metadata for images and tools can be found at https://jujucharms.com/docs/stable/howto-privatecloud. 
 
 **III. Bootstrap juju:**
@@ -126,12 +126,18 @@ After having resolved the problem on the machine, you can retrying the deploymen
 
 ### Frequently occurring errors
 
-_lost juju agents_
+**1. _lost juju agents_**
 
 Because of a bug in the juju-core package, the juju agent frequently dies. This happens both during or after a charm deployment. I use the latest version of the juju-core package (1.25.5). 
  
+I get the following debug out (excerpt only) when executing `juju debug-log --include=etcd/0`:
 
-I get the following status (excerpt only) when executing `juju status`
+```
+2016-04-28 23:14:51 ERROR juju.worker.uniter.filter filter.go:137 tomb: dying
+2016-04-28 23:14:51 WARNING juju.worker.dependency engine.go:304 failed to start "uniter" manifold worker: dependency not available
+```
+
+And I get the following status (excerpt only) when executing `juju status`
 
   ```
   environment: openstack
@@ -181,7 +187,7 @@ I get the following status (excerpt only) when executing `juju status`
 
 Until this bug will be solved,  you can workaround it by restarting the jujud process on the __state machine__ (this is machine 0 which is created during the juju bootstrap process) and by restarting the failed deployment of charm by executing the command `juju resolved --retry <name of the failed unit>` 
 
-__Openstack firewall and security group issues__
+**2. _Openstack firewall and security group issues_**
 
 When you can't connect remotely to a Pod: expose it as a service and check the `juju-machine` security group to open the port and protocol of the service. 
 In my test environment I simply the full CIDR range on all ports in the default security group. 
