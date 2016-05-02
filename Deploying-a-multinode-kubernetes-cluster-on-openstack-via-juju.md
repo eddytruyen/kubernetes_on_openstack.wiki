@@ -64,12 +64,35 @@ This commands reads the `/home/ubuntu/.juju/environments.yaml`file and creates a
 You are now ready to deploy apps and services using juju. See the ‘juju help’ command 
 or look at the homepage of juju: https://jujucharms.com/docs/stable/getting-started 
 
-**IV. Deploy Kubernetes using juju:**
+**IV.a Deploy Kubernetes version 1.1.7 using juju:**
 
 `$ juju quickstart u/containers/kubernetes-core/0`
 
-The latest release of the juju bundle for kubernetes can be found at http://containers.juju.solutions/. 
-There are also other bundles of kubernetes with more add-on features such as audit and logging of kubernetes clusters using Elastisearch and Kibana.
+The official release of the juju bundle for kubernetes can be found at http://containers.juju.solutions/. This bundle deploys version 1.1.7 of Kubernetes.
+
+**IV.b Deploy latest version of Kubernetes using juju:**
+
+In order to deploy the latest version of Kubernetes (version 2.2.3) you have to pull the github branch of the juju charm for kubernetes and charm build the charm with charm tools 2.1.2. Then change the bundle to use a local:trusty/kubernetes charm rather than cs:trusty/kubernetes (cs stands for the Charm Store).
+
+Start with the Juju docs on [Creating a new Layer](https://jujucharms.com/docs/devel/developer-getting-started#creating-a-new-layer) to ensure you have the right environment variables set.
+
+Then install the charm-tools: `sudo apt-get install charm-tools`. For some reason, juju-core version 2.0 gets installed in the process of installing the charmtools. In juju2, however, almost all commands have changed. Even the command for bootstrapping juju is different. For this reason, you have to use juju version 1.x.x. This version is still available as `juju1` 
+
+In summary, after having set the right environment variables, execute the following commands:
+
+```
+sudo apt-get install charm-tools
+git clone https://github.com/mbruzek/layer-k8s.git
+cd layer-k8s
+git checkout kubernetes-1.2.2-update
+charm build -l DEBUG
+mv $JUJU_REPOSITORY/builds $JUJU_REPOSITORY/trusty
+juju1 deploy cs:trusty/etcd 
+juju1 deploy local:trusty/kubernetes
+juju1 add-relation etcd kubernetes
+```
+Wait for that process to complete, and you should have v1.2.2 of kubernetes running with a single etcd unit
+
 
 **V. Scale kubernetes by adding a unit of kubernetes:** 
 
@@ -82,6 +105,8 @@ There are also other bundles of kubernetes with more add-on features such as aud
 
 **VII. Troubleshooting:**
 
+### Debugging juju in general
+
 In case juju quickstart fails, you can debug using the following commands:
 
 ```
@@ -89,10 +114,77 @@ $ juju status-history kubernetes/0
 
 $ juju debug-log --include=kubernetes/0
 ``` 
-`kubernetes\0`is the name of the unit
+`kubernetes/0`is the name of the unit
 
+You can also inspect the logs on the remote machine where kubernetes/0 is deployed: 
 
-When you can't connect remotely to a Pod: expose it as a service and check the `juju-machine` security group to open the port and protocol of the service.
+``` 
+$ juju ssh 1
+juju-machine-1$ sudo more /var/log/juju/unit-kubernetes-0.log
+```
+After having resolved the problem on the machine, you can retrying the deployment of the charm by executing the following command: `juju resolved --retry kubernetes/0` 
+
+### Frequently occurring errors
+
+_lost juju agents_
+
+Because of a bug in the juju-core package, the juju agent frequently dies. This happens both during or after a charm deployment. I use the latest version of the juju-core package (1.25.5). 
+ 
+
+I get the following status (excerpt only) when executing `juju status`
+
+  ```
+  environment: openstack
+  machines:
+    "2":
+      agent-state: started
+      agent-state-info: (started)
+      agent-version: 1.25.5
+      dns-name: 192.168.104.111
+      instance-id: d1bf99eb-2eed-4d85-885f-f921855780bc
+      instance-state: ACTIVE
+      series: trusty
+      hardware: arch=amd64 cpu-cores=1 mem=1024M root-disk=51200M availability-zone=nova
+  services:
+    etcd:
+      charm: cs:trusty/etcd-6
+      exposed: false
+      service-status:
+        current: active
+        message: Etcd leader running
+        since: 28 Apr 2016 23:08:02Z
+      relations:
+        client:
+        - kubernetes
+        cluster:
+        - etcd
+      units:
+        etcd/0:
+          workload-status:
+            current: unknown
+            message: agent is lost, sorry! See 'juju status-history etcd/0'
+            since: 28 Apr 2016 23:08:02Z
+          agent-status:
+            current: lost
+            message: agent is not communicating with the server
+            since: 28 Apr 2016 23:13:06Z
+            version: 1.25.5
+          agent-state: started
+          agent-version: 1.25.5
+          machine: "2"
+          open-ports:
+          - 4001/tcp
+          public-address: 192.168.104.111
+
+  
+  ```
+
+Until this bug will be solved,  you can workaround it by restarting the jujud process on the __state machine__ (this is machine 0 which is created during the juju bootstrap process) and by restarting the failed deployment of charm by executing the command `juju resolved --retry <name of the failed unit>` 
+
+__Openstack firewall and security group issues__
+
+When you can't connect remotely to a Pod: expose it as a service and check the `juju-machine` security group to open the port and protocol of the service. 
+In my test environment I simply the full CIDR range on all ports in the default security group. 
 
  
 
