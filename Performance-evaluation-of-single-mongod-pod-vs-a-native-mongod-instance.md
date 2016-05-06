@@ -1072,3 +1072,161 @@ docker run -p 27017:27017
 [INSERT], 99thPercentileLatency(us), 1254.0
 [INSERT], Return=OK, 100000
 ```
+
+
+### Effects of increasing cluster size#
+
+```
+NAME            STATUS    AGE
+172.17.13.24    Ready     12h
+172.17.13.240   Ready     5h
+172.17.13.241   Ready     4h
+172.17.13.242   Ready     3h
+172.17.13.243   Ready     1h
+172.17.13.246   Ready     2h
+172.17.13.247   Ready     1h
+172.17.13.249   Ready     3h
+```
+
+Native mongodb test:
+```
+[OVERALL], RunTime(ms), 109258.0
+[OVERALL], Throughput(ops/sec), 915.2647861026195
+[TOTAL_GCS_PS_Scavenge], Count, 43.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 131.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.11989968697944314
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 43.0
+[TOTAL_GC_TIME], Time(ms), 131.0
+[TOTAL_GC_TIME_%], Time(%), 0.11989968697944314
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 9076.0
+[CLEANUP], MinLatency(us), 9072.0
+[CLEANUP], MaxLatency(us), 9079.0
+[CLEANUP], 95thPercentileLatency(us), 9079.0
+[CLEANUP], 99thPercentileLatency(us), 9079.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1079.1023
+[INSERT], MinLatency(us), 438.0
+[INSERT], MaxLatency(us), 288255.0
+[INSERT], 95thPercentileLatency(us), 1624.0
+[INSERT], 99thPercentileLatency(us), 3367.0
+[INSERT], Return=OK, 100000
+``` 
+
+Mongopod test:
+
+```
+ubuntu@ycsb-2:~/YCSB$ mongo -host 172.17.13.247:27017
+MongoDB shell version: 3.2.6
+connecting to: 172.17.13.247:27017/test
+Server has startup warnings:
+2016-05-06T11:37:12.219+0000 I CONTROL  [initandlisten]
+2016-05-06T11:37:12.226+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-06T11:37:12.226+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-06T11:37:12.227+0000 I CONTROL  [initandlisten]
+2016-05-06T11:37:12.227+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-06T11:37:12.228+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-06T11:37:12.228+0000 I CONTROL  [initandlisten]
+> show dbs
+local  0.000GB
+ycsb   0.109GB
+> use ycsb
+switched to db ycsb
+> db.dropDatabase()
+{ "dropped" : "ycsb", "ok" : 1 }
+> exit
+bye
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.247:27017/yscb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.247:27017/yscb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.247:27017/yscb -load
+Loading workload...
+Starting test.
+May 06, 2016 11:52:58 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[172.17.13.247:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://172.17.13.247:27017/yscb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 06, 2016 11:52:58 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=172.17.13.247:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 06, 2016 11:53:02 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:4}] to 172.17.13.247:27017
+May 06, 2016 11:53:02 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=172.17.13.247:27017, type=STANDALONE, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=null, maxDocumentSize=16777216, roundTripTimeNanos=598142193}
+May 06, 2016 11:53:05 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:5}] to 172.17.13.247:27017
+May 06, 2016 11:59:34 AM com.mongodb.diagnostics.logging.JULLogger log
+WARNING: Got socket exception on connection [connectionId{localValue:2, serverValue:5}] to 172.17.13.247:27017. All connections to 172.17.13.247:27017 will be closed.
+May 06, 2016 11:59:34 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:5}] to 172.17.13.247:27017 because there was a socket exception raised on another connection from this pool.
+Exception while trying bulk insert with 0
+com.mongodb.MongoSocketReadException: Prematurely reached end of stream
+        at com.mongodb.connection.SocketStream.read(SocketStream.java:88)
+        at com.mongodb.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:491)
+        at com.mongodb.connection.InternalStreamConnection.receiveMessage(InternalStreamConnection.java:221)
+        at com.mongodb.connection.UsageTrackingInternalConnection.receiveMessage(UsageTrackingInternalConnection.java:102)
+        at com.mongodb.connection.DefaultConnectionPool$PooledConnection.receiveMessage(DefaultConnectionPool.java:420)
+        at com.mongodb.connection.WriteCommandProtocol.receiveMessage(WriteCommandProtocol.java:184)
+        at com.mongodb.connection.WriteCommandProtocol.execute(WriteCommandProtocol.java:76)
+        at com.mongodb.connection.InsertCommandProtocol.execute(InsertCommandProtocol.java:66)
+        at com.mongodb.connection.InsertCommandProtocol.execute(InsertCommandProtocol.java:37)
+        at com.mongodb.connection.DefaultServer$DefaultServerProtocolExecutor.execute(DefaultServer.java:155)
+        at com.mongodb.connection.DefaultServerConnection.executeProtocol(DefaultServerConnection.java:219)
+        at com.mongodb.connection.DefaultServerConnection.insertCommand(DefaultServerConnection.java:108)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run$2.executeWriteCommandProtocol(MixedBulkWriteOperation.java:416)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run$RunExecutor.execute(MixedBulkWriteOperation.java:604)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run.execute(MixedBulkWriteOperation.java:363)
+        at com.mongodb.operation.MixedBulkWriteOperation$1.call(MixedBulkWriteOperation.java:148)
+        at com.mongodb.operation.MixedBulkWriteOperation$1.call(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.OperationHelper.withConnectionSource(OperationHelper.java:186)
+        at com.mongodb.operation.OperationHelper.withConnection(OperationHelper.java:177)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:72)
+        at com.mongodb.Mongo.execute(Mongo.java:747)
+        at com.mongodb.Mongo$2.execute(Mongo.java:730)
+        at com.mongodb.MongoCollectionImpl.executeSingleWriteRequest(MongoCollectionImpl.java:482)
+        at com.mongodb.MongoCollectionImpl.insertOne(MongoCollectionImpl.java:277)
+        at com.yahoo.ycsb.db.MongoDbClient.insert(MongoDbClient.java:270)
+        at com.yahoo.ycsb.DBWrapper.insert(DBWrapper.java:240)
+        at com.yahoo.ycsb.workloads.CoreWorkload.doInsert(CoreWorkload.java:592)
+        at com.yahoo.ycsb.ClientThread.run(Client.java:475)
+        at java.lang.Thread.run(Thread.java:745)
+Error inserting, not retrying any more. number of attempts: 1Insertion Retry Limit: 0
+[OVERALL], RunTime(ms), 396316.0
+[OVERALL], Throughput(ops/sec), 104.85067471411702
+[TOTAL_GCS_PS_Scavenge], Count, 16.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 101.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.025484714217947294
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 16.0
+[TOTAL_GC_TIME], Time(ms), 101.0
+[TOTAL_GC_TIME_%], Time(%), 0.025484714217947294
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 2573.0
+[CLEANUP], MinLatency(us), 2572.0
+[CLEANUP], MaxLatency(us), 2573.0
+[CLEANUP], 95thPercentileLatency(us), 2573.0
+[CLEANUP], 99thPercentileLatency(us), 2573.0
+[INSERT-FAILED], Operations, 1.0
+[INSERT-FAILED], AverageLatency(us), 45360.0
+[INSERT-FAILED], MinLatency(us), 45344.0
+[INSERT-FAILED], MaxLatency(us), 45375.0
+[INSERT-FAILED], 95thPercentileLatency(us), 45375.0
+[INSERT-FAILED], 99thPercentileLatency(us), 45375.0
+[INSERT], Operations, 41554.0
+[INSERT], AverageLatency(us), 9510.066708379458
+[INSERT], MinLatency(us), 706.0
+[INSERT], MaxLatency(us), 1.7711103E7
+[INSERT], 95thPercentileLatency(us), 4787.0
+[INSERT], 99thPercentileLatency(us), 48895.0
+[INSERT], Return=OK, 41554
+[INSERT], Return=ERROR, 1
+```
+
+
