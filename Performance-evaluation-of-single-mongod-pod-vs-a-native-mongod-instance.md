@@ -1076,6 +1076,221 @@ docker run -p 27017:27017
 
 ### Kubernetes 1.2.2 tests and effects of increasing number of masters in cluster#
 
+#### Cluster size: 3 masters
+
+```
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.24:31715/ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.24:31715/ycsb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://172.17.13.24:31715/ycsb -load
+Loading workload...
+Starting test.
+May 08, 2016 5:53:01 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[172.17.13.24:31715], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://172.17.13.24:31715/ycsb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 08, 2016 5:53:01 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=172.17.13.24:31715, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 08, 2016 5:53:01 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:2}] to 172.17.13.24:31715
+May 08, 2016 5:53:01 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=172.17.13.24:31715, type=STANDALONE, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=null, maxDocumentSize=16777216, roundTripTimeNanos=1845555}
+May 08, 2016 5:53:01 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:3}] to 172.17.13.24:31715
+May 08, 2016 6:11:24 PM com.mongodb.diagnostics.logging.JULLogger log
+WARNING: Got socket exception on connection [connectionId{localValue:2, serverValue:3}] to 172.17.13.24:31715. All connections to 172.17.13.24:31715 will be closed.
+May 08, 2016 6:11:24 PM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:3}] to 172.17.13.24:31715 because there was a socket exception raised on another connection from this                         pool.
+Exception while trying bulk insert with 0
+com.mongodb.MongoSocketReadException: Prematurely reached end of stream
+        at com.mongodb.connection.SocketStream.read(SocketStream.java:88)
+        at com.mongodb.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:491)
+        at com.mongodb.connection.InternalStreamConnection.receiveMessage(InternalStreamConnection.java:221)
+        at com.mongodb.connection.UsageTrackingInternalConnection.receiveMessage(UsageTrackingInternalConnection.java:102)
+        at com.mongodb.connection.DefaultConnectionPool$PooledConnection.receiveMessage(DefaultConnectionPool.java:420)
+        at com.mongodb.connection.WriteCommandProtocol.receiveMessage(WriteCommandProtocol.java:184)
+        at com.mongodb.connection.WriteCommandProtocol.execute(WriteCommandProtocol.java:76)
+        at com.mongodb.connection.InsertCommandProtocol.execute(InsertCommandProtocol.java:66)
+        at com.mongodb.connection.InsertCommandProtocol.execute(InsertCommandProtocol.java:37)
+        at com.mongodb.connection.DefaultServer$DefaultServerProtocolExecutor.execute(DefaultServer.java:155)
+        at com.mongodb.connection.DefaultServerConnection.executeProtocol(DefaultServerConnection.java:219)
+        at com.mongodb.connection.DefaultServerConnection.insertCommand(DefaultServerConnection.java:108)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run$2.executeWriteCommandProtocol(MixedBulkWriteOperation.java:416)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run$RunExecutor.execute(MixedBulkWriteOperation.java:604)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run.execute(MixedBulkWriteOperation.java:363)
+        at com.mongodb.operation.MixedBulkWriteOperation$1.call(MixedBulkWriteOperation.java:148)
+        at com.mongodb.operation.MixedBulkWriteOperation$1.call(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.OperationHelper.withConnectionSource(OperationHelper.java:186)
+        at com.mongodb.operation.OperationHelper.withConnection(OperationHelper.java:177)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:72)
+        at com.mongodb.Mongo.execute(Mongo.java:747)
+        at com.mongodb.Mongo$2.execute(Mongo.java:730)
+        at com.mongodb.MongoCollectionImpl.executeSingleWriteRequest(MongoCollectionImpl.java:482)
+        at com.mongodb.MongoCollectionImpl.insertOne(MongoCollectionImpl.java:277)
+        at com.yahoo.ycsb.db.MongoDbClient.insert(MongoDbClient.java:270)
+        at com.yahoo.ycsb.DBWrapper.insert(DBWrapper.java:240)
+        at com.yahoo.ycsb.workloads.CoreWorkload.doInsert(CoreWorkload.java:592)
+        at com.yahoo.ycsb.ClientThread.run(Client.java:475)
+        at java.lang.Thread.run(Thread.java:745)
+Error inserting, not retrying any more. number of attempts: 1Insertion Retry Limit: 0
+[OVERALL], RunTime(ms), 1102866.0
+[OVERALL], Throughput(ops/sec), 88.38154408604491
+[TOTAL_GCS_PS_Scavenge], Count, 42.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 170.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.015414383977745255
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 42.0
+[TOTAL_GC_TIME], Time(ms), 170.0
+[TOTAL_GC_TIME_%], Time(%), 0.015414383977745255
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3821.0
+[CLEANUP], MinLatency(us), 3820.0
+[CLEANUP], MaxLatency(us), 3821.0
+[CLEANUP], 95thPercentileLatency(us), 3821.0
+[CLEANUP], 99thPercentileLatency(us), 3821.0
+[INSERT-FAILED], Operations, 1.0
+[INSERT-FAILED], AverageLatency(us), 41584.0
+[INSERT-FAILED], MinLatency(us), 41568.0
+[INSERT-FAILED], MaxLatency(us), 41599.0
+[INSERT-FAILED], 95thPercentileLatency(us), 41599.0
+[INSERT-FAILED], 99thPercentileLatency(us), 41599.0
+[INSERT], Operations, 97473.0
+[INSERT], AverageLatency(us), 11297.00031803679
+[INSERT], MinLatency(us), 535.0
+[INSERT], MaxLatency(us), 6258687.0
+[INSERT], 95thPercentileLatency(us), 6251.0
+[INSERT], 99thPercentileLatency(us), 68671.0
+[INSERT], Return=OK, 97473
+[INSERT], Return=ERROR, 1
+```
+
+```
+
+05:44:21 PM     all     59.47      0.05     23.90      0.05      0.00     16.52
+05:44:41 PM     all     58.68      0.00     23.20      0.05      0.00     18.07
+05:45:01 PM     all     60.25      0.00     24.33      0.05      0.00     15.37
+05:45:21 PM     all     60.20      0.00     23.59      0.15      0.00     16.05
+05:45:41 PM     all     57.01      0.00     26.14      0.05      0.00     16.80
+05:46:01 PM     all     55.03      0.00     23.74      0.10      0.00     21.13
+05:46:21 PM     all     59.75      0.00     24.80      0.05      0.00     15.40
+05:46:41 PM     all     58.84      0.00     25.00      0.00      0.00     16.16
+05:47:01 PM     all     57.67      0.00     24.94      0.05      0.00     17.35
+05:47:21 PM     all     58.43      0.05     24.81      0.30      0.00     16.41
+05:47:41 PM     all     59.67      0.00     25.60      0.00      0.00     14.73
+05:48:01 PM     all     58.45      0.05     23.39      0.20      0.00     17.91
+05:48:21 PM     all     56.62      0.00     23.96      0.10      0.00     19.31
+05:48:41 PM     all     60.30      0.00     25.05      0.05      0.00     14.60
+05:49:01 PM     all     56.33      0.00     23.99      0.05      0.00     19.64
+05:49:21 PM     all     55.00      0.00     22.19      0.05      0.00     22.75
+05:49:41 PM     all     59.78      0.00     23.31      0.00      0.00     16.91
+05:50:01 PM     all     57.99      0.00     23.66      0.35      0.00     18.00
+05:50:21 PM     all     58.66      0.05     22.96      0.00      0.00     18.33
+05:50:41 PM     all     54.73      0.00     23.09      0.05      0.00     22.13
+
+05:50:41 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+05:51:01 PM     all     56.52      0.05     23.54      0.15      0.00     19.74
+05:51:21 PM     all     57.83      0.00     23.26      0.00      0.00     18.91
+05:51:41 PM     all     58.59      0.00     24.13      0.05      0.00     17.23
+05:52:02 PM     all     60.01      0.00     23.19      0.15      0.00     16.65
+05:52:21 PM     all     59.94      0.00     24.91      0.00      0.00     15.15
+05:52:42 PM     all     58.52      0.00     25.35      0.20      0.00     15.93
+...
+05:53:01 PM     all     59.68      0.00     24.88      0.05      0.00     15.38
+05:53:21 PM     all     61.13      0.00     30.57      1.42      0.00      6.88
+05:53:41 PM     all     63.63      0.00     31.08      0.92      0.00      4.37
+05:54:01 PM     all     63.04      0.00     30.61      1.06      0.00      5.30
+05:54:21 PM     all     61.31      0.00     30.81      1.41      0.00      6.46
+05:54:41 PM     all     63.61      0.00     31.22      0.91      0.00      4.26
+05:55:01 PM     all     59.80      0.00     37.33      1.68      0.00      1.19
+05:55:21 PM     all     64.22      0.05     30.21      1.72      0.00      3.80
+05:55:41 PM     all     62.14      0.00     32.89      1.22      0.00      3.75
+05:56:02 PM     all     57.50      0.05     38.11      2.75      0.00      1.59
+05:56:22 PM     all     40.07      0.00     48.67     11.26      0.00      0.00
+05:56:42 PM     all     15.15      0.00     62.03     22.82      0.00      0.00
+05:57:01 PM     all     10.35      0.00     63.22     26.44      0.00      0.00
+05:57:22 PM     all      5.96      0.05     63.42     30.57      0.00      0.00
+05:57:42 PM     all      7.97      0.00     60.73     31.30      0.00      0.00
+05:58:03 PM     all      7.98      0.00     56.77     35.25      0.00      0.00
+
+05:58:03 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+05:58:23 PM     all     11.61      0.05     52.00     36.34      0.00      0.00
+05:58:43 PM     all      9.77      0.00     49.95     40.29      0.00      0.00
+05:59:02 PM     all      8.14      0.00     51.71     40.15      0.00      0.00
+05:59:25 PM     all      6.53      0.00     64.93     28.53      0.00      0.00
+05:59:42 PM     all      8.13      0.06     64.80     27.00      0.00      0.00
+06:00:04 PM     all      6.56      0.05     68.85     24.55      0.00      0.00
+06:00:26 PM     all      7.62      0.00     84.31      8.07      0.00      0.00
+06:00:44 PM     all      5.91      0.00     71.73     22.36      0.00      0.00
+06:01:04 PM     all      8.46      0.00     61.52     30.03      0.00      0.00
+06:01:23 PM     all     16.13      0.00     72.33     11.54      0.00      0.00
+06:01:43 PM     all     54.49      0.00     42.33      1.01      0.00      2.17
+06:02:02 PM     all     21.73      0.00     50.43     27.79      0.00      0.05
+06:02:23 PM     all      9.67      0.05     58.57     31.71      0.00      0.00
+06:02:43 PM     all      6.28      0.00     54.34     39.38      0.00      0.00
+06:03:03 PM     all     12.85      0.05     56.42     30.68      0.00      0.00
+06:03:24 PM     all      7.27      0.00     61.60     31.13      0.00      0.00
+06:03:44 PM     all      6.87      0.00     64.20     28.93      0.00      0.00
+06:04:04 PM     all      7.87      0.05     52.05     40.03      0.00      0.00
+06:04:24 PM     all      5.54      0.00     67.15     27.31      0.00      0.00
+06:04:43 PM     all      7.37      0.00     49.07     43.56      0.00      0.00
+06:05:02 PM     all     17.68      0.06     51.66     30.61      0.00      0.00
+06:05:23 PM     all     10.29      0.00     57.52     32.19      0.00      0.00
+
+06:05:23 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+06:05:43 PM     all      7.45      0.00     44.60     47.95      0.00      0.00
+06:06:03 PM     all      7.05      0.05     63.67     29.23      0.00      0.00
+06:06:22 PM     all      4.81      0.00     70.45     24.74      0.00      0.00
+06:06:43 PM     all      6.34      0.00     74.60     19.06      0.00      0.00
+06:07:07 PM     all      6.11      0.00     66.91     26.98      0.00      0.00
+06:07:27 PM     all      6.06      0.05     82.51     11.39      0.00      0.00
+06:07:48 PM     all      4.59      0.00     83.03     12.38      0.00      0.00
+06:08:04 PM     all      9.19      0.00     71.93     18.88      0.00      0.00
+06:08:26 PM     all      4.39      0.00     86.23      9.38      0.00      0.00
+06:08:44 PM     all      4.61      0.00     76.93     18.46      0.00      0.00
+06:09:02 PM     all      5.62      0.00     71.49     22.89      0.00      0.00
+06:09:23 PM     all      5.64      0.00     75.01     19.35      0.00      0.00
+06:09:44 PM     all      6.61      0.00     76.63     16.76      0.00      0.00
+06:10:07 PM     all      6.28      0.00     90.40      3.32      0.00      0.00
+06:10:27 PM     all      5.10      0.00     90.79      4.11      0.00      0.00
+06:10:48 PM     all      4.05      0.00     87.26      8.69      0.00      0.00
+06:11:05 PM     all      8.73      0.06     81.60      9.61      0.00      0.00
+06:11:24 PM     all     22.47      0.00     65.25     12.28      0.00      0.00
+06:11:44 PM     all     50.94      0.00     42.49      0.66      0.00      5.92
+06:12:02 PM     all     60.84      0.00     24.76      0.41      0.00     13.98
+06:12:22 PM     all     58.00      0.05     27.11      0.05      0.00     14.79
+06:12:42 PM     all     59.72      0.00     26.67      0.05      0.00     13.56
+
+06:12:42 PM     CPU     %user     %nice   %system   %iowait    %steal     %idle
+06:13:01 PM     all     57.98      0.00     27.17      0.05      0.00     14.80
+06:13:21 PM     all     59.02      0.05     23.86      0.05      0.00     17.02
+06:13:41 PM     all     57.02      0.00     23.45      0.15      0.00     19.38
+06:14:01 PM     all     58.37      0.00     23.68      0.00      0.00     17.95
+06:14:21 PM     all     62.01      0.05     24.33      0.00      0.00     13.61
+06:14:41 PM     all     58.67      0.00     24.28      0.10      0.00     16.94
+06:15:01 PM     all     58.32      0.00     24.44      0.10      0.00     17.14
+06:15:21 PM     all     56.41      0.00     24.27      0.10      0.00     19.22
+06:15:41 PM     all     57.86      0.00     24.10      0.05      0.00     17.99
+06:16:01 PM     all     54.15      0.00     22.78      0.05      0.00     23.03
+06:16:21 PM     all     59.04      0.05     24.05      0.15      0.00     16.71
+06:16:41 PM     all     59.79      0.00     24.08      0.40      0.00     15.73
+06:17:01 PM     all     57.69      0.00     23.36      0.05      0.00     18.90
+06:17:21 PM     all     55.01      0.05     23.31      0.05      0.00     21.59
+06:17:41 PM     all     59.92      0.00     23.12      0.00      0.00     16.96
+06:18:01 PM     all     57.43      0.00     24.48      0.00      0.00     18.09
+06:18:21 PM     all     54.67      0.00     23.52      0.10      0.00     21.71
+06:18:41 PM     all     58.45      0.00     24.09      0.00      0.00     17.46
+06:19:01 PM     all     57.89      0.00     22.82      0.00      0.00     19.28
+06:19:21 PM     all     56.42      0.10     22.77      0.10      0.00     20.60
+06:19:41 PM     all     59.79      0.00     23.61      0.05      0.00     16.55
+06:20:01 PM     all     60.50      0.00     23.01      0.05      0.00     16.44
+```
+
+
 #### Cluster size: 4 masters
 
 ```
