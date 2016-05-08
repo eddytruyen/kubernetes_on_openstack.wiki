@@ -1491,6 +1491,166 @@ Average:        all     42.61      0.01     23.11      5.79      0.00     28.48
 Average:        76195    941513     92.51      5362     78318   2873671    282.37    832401     34487       450
 ```
 
+#### Mongo pod test on another c1m1 instance:
+
+```
+11:44:21 AM     all     55.90      0.00     20.36      0.00      0.00     23.74
+11:44:41 AM     all     56.20      0.05     23.85      0.56      0.00     19.34
+11:45:02 AM     all     56.73      0.00     21.18      1.42      0.00     20.67
+11:45:22 AM     all     55.58      0.00     19.02      0.10      0.00     25.29
+11:45:42 AM     all     56.98      0.00     24.06      2.24      0.00     16.72
+11:46:01 AM     all     61.35      0.00     28.58      1.91      0.00      8.17
+11:46:21 AM     all     63.90      0.00     28.26      1.27      0.00      6.57
+11:46:41 AM     all     62.23      0.00     30.25      1.22      0.00      6.30
+11:47:01 AM     all     58.44      0.05     30.79      1.82      0.00      8.90
+11:47:21 AM     all     61.42      0.00     29.80      1.42      0.00      7.36
+11:47:41 AM     all     62.78      0.00     29.82      1.42      0.00      5.98
+11:48:02 AM     all     60.53      0.00     35.38      1.62      0.00      2.46
+11:48:22 AM     all     63.68      0.00     30.85      3.29      0.00      2.18
+11:48:42 AM     all     57.00      0.00     35.55      4.97      0.00      2.48
+11:49:03 AM     all     32.08      0.05     52.71     15.16      0.00      0.00
+11:49:23 AM     all      8.70      0.05     49.05     42.19      0.00      0.00
+11:49:44 AM     all     10.81      0.05     52.32     36.82      0.00      0.00
+11:50:05 AM     all      7.14      0.00     57.66     35.20      0.00      0.00
+11:50:25 AM     all      6.00      0.00     65.61     28.40      0.00      0.00
+11:50:46 AM     all      7.17      0.00     61.85     30.98      0.00      0.00
+11:51:03 AM     all      7.62      0.00     65.88     26.50      0.00      0.00
+11:51:24 AM     all      7.64      0.05     68.23     24.08      0.00      0.00
+11:51:47 AM     all      5.29      0.00     69.09     25.62      0.00      0.00
+11:52:04 AM     all      5.15      0.00     67.24     27.61      0.00      0.00
+11:52:24 AM     all      6.39      0.05     72.31     21.26      0.00      0.00
+11:52:45 AM     all      5.69      0.00     67.03     27.27      0.00      0.00
+11:53:04 AM     all      7.41      0.00     55.39     37.21      0.00      0.00
+11:53:24 AM     all      7.96      0.00     64.03     28.01      0.00      0.00
+11:53:46 AM     all      8.66      0.00     67.82     23.51      0.00      0.00
+11:54:02 AM     all      4.78      0.00     64.59     30.63      0.00      0.00
+11:54:22 AM     all      6.84      0.00     73.87     19.29      0.00      0.00
+11:54:43 AM     all      5.10      0.05     67.36     27.49      0.00      0.00
+11:55:05 AM     all      5.75      0.00     80.66     13.58      0.00      0.00
+11:55:26 AM     all      5.36      0.00     88.79      5.84      0.00      0.00
+11:55:45 AM     all      8.03      0.00     83.24      8.73      0.00      0.00
+11:56:04 AM     all      8.78      0.00     67.10     24.11      0.00      0.00
+11:56:22 AM     all     21.69      0.06     64.45     13.80      0.00      0.00
+11:56:42 AM     all     49.40      0.00     47.64      1.71      0.00      1.26
+11:57:02 AM     all     59.04      0.00     23.51      1.22      0.00     16.22
+11:57:22 AM     all     55.60      0.00     22.35      0.25      0.00     21.79
+Average:        all     30.24      0.01     50.05     14.76      0.00      4.94
+```
+
+```
+11:44:01 AM kbmemfree kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+11:44:21 AM     72388    945320     92.89      9196    109684   2746028    269.82    800392     58940       468
+11:44:41 AM     86332    931376     91.52      8996     93088   2752700    270.48    796124     49408       508
+11:45:02 AM     85744    931964     91.57      7068     98888   2747152    269.94    792912     53664       564
+11:45:22 AM     84780    932928     91.67      7120    101228   2747072    269.93    792260     55508       364
+11:45:42 AM     72944    944764     92.83      7864    108196   2752128    270.42    798044     61836       440
+11:46:01 AM     72552    945156     92.87      8072     97008   2771364    272.31    803884     56060       568
+11:46:21 AM     62184    955524     93.89      6072     98732   2790796    274.22    813568     56980       460
+11:46:41 AM     72252    945456     92.90      4240     80148   2809312    276.04    820020     40888       340
+11:47:01 AM     70480    947228     93.07      2872     67004   2822572    277.35    829536     32524       472
+11:47:21 AM     65456    952252     93.57      2512     61152   2834844    278.55    837580     29812       280
+11:47:41 AM     60388    957320     94.07      2120     56912   2844140    279.47    840940     32320       528
+11:48:02 AM     68140    949568     93.30      3092     43076   2858480    280.87    849368     24280      1456
+11:48:22 AM     69328    948380     93.19       444     34604   2869672    281.97    852584     20436      1000
+11:48:42 AM     63096    954612     93.80      1416     30208   2878968    282.89    864712     15424       340
+11:49:03 AM     66192    951516     93.50       200     16812   2893144    284.28    863368     13400        16
+11:49:23 AM     67764    949944     93.34       248     14424   2893128    284.28    866400      8860        12
+11:49:44 AM     61884    955824     93.92       204     16976   2895036    284.47    869024     12620       120
+11:50:05 AM     61196    956512     93.99       240     15560   2898736    284.83    868176     13552         0
+11:50:25 AM     58408    959300     94.26       340     15480   2903080    285.26    871580     13264        56
+11:50:46 AM     58240    959468     94.28       100      9716   2943920    289.27    877864      6768         8
+11:51:03 AM     57144    960564     94.39       168      9320   2944880    289.36    878124      7284        16
+11:51:24 AM     53720    963988     94.72       192     13144   2947480    289.62    878520     10588        28
+11:51:47 AM     58292    959416     94.27        76      9164   2953564    290.22    878376      6632         4
+11:52:04 AM     51532    966176     94.94       232     12788   2956912    290.55    882444      7996        40
+11:52:24 AM     59284    958424     94.17        60      7956   2937016    288.59    877632      5700        12
+11:52:45 AM     55060    962648     94.59       212     12996   2944744    289.35    878148     10220        16
+11:53:04 AM     53860    963848     94.71       224     11180   2947420    289.61    879280      9456        12
+11:53:24 AM     56572    961136     94.44       220     11004   2908752    285.81    878980      7064        72
+11:53:46 AM     53740    963968     94.72       212     13024   2938056    288.69    878136     10980         4
+11:54:02 AM     55804    961904     94.52       104      9352   3058612    300.54    879160      7500        52
+11:54:22 AM     55000    962708     94.60       208     11020   2948072    289.68    878712      9384        32
+11:54:43 AM     51040    966668     94.98       364     13892   2956220    290.48    879912     12108        12
+11:55:05 AM     50380    967328     95.05       648     10736   2963076    291.15    881948      9616         4
+11:55:26 AM     49484    968224     95.14       212     11340   2965312    291.37    882984      9732         4
+11:55:45 AM     52688    965020     94.82       144     11036   2946000    289.47    881628      8344         8
+11:56:04 AM     55888    961820     94.51       232     11992   2957860    290.64    876064      9976         8
+11:56:22 AM    101748    915960     90.00      7200     82148   2911012    286.04    771136     69116       532
+11:56:42 AM    182676    835032     82.05      2240     63536   2752268    270.44    712984     47104      1416
+11:57:02 AM    118928    898780     88.31      2892     72488   2755808    270.79    767968     55416       612
+11:57:22 AM    110500    907208     89.14      3472     73812   2759244    271.12    776612     55436       660
+11:57:42 AM    107280    910428     89.46      3896     77380   2757276    270.93    776552     59008       652
+11:58:01 AM    103332    914376     89.85      3976     79696   2757916    270.99    778228     60968       380
+11:58:21 AM    103388    914320     89.84      4024     80136   2759256    271.12    778364     60896       416
+Average:        71560    946148     92.97      2410     43675   2869280    281.94    840470     28071       302
+```
+```
+INFO: Closed connection [connectionId{localValue:2, serverValue:3}] to 172.17.13.24:31715 because there was a socket exception raised on another connection from this pool.
+Exception while trying bulk insert with 0
+com.mongodb.MongoSocketReadException: Prematurely reached end of stream
+        at com.mongodb.connection.SocketStream.read(SocketStream.java:88)
+        at com.mongodb.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:491)
+        at com.mongodb.connection.InternalStreamConnection.receiveMessage(InternalStreamConnection.java:221)
+        at com.mongodb.connection.UsageTrackingInternalConnection.receiveMessage(UsageTrackingInternalConnection.java:102)
+        at com.mongodb.connection.DefaultConnectionPool$PooledConnection.receiveMessage(DefaultConnectionPool.java:420)
+        at com.mongodb.connection.WriteCommandProtocol.receiveMessage(WriteCommandProtocol.java:184)
+        at com.mongodb.connection.WriteCommandProtocol.execute(WriteCommandProtocol.java:76)
+        at com.mongodb.connection.InsertCommandProtocol.execute(InsertCommandProtocol.java:66)
+        at com.mongodb.connection.InsertCommandProtocol.execute(InsertCommandProtocol.java:37)
+        at com.mongodb.connection.DefaultServer$DefaultServerProtocolExecutor.execute(DefaultServer.java:155)
+        at com.mongodb.connection.DefaultServerConnection.executeProtocol(DefaultServerConnection.java:219)
+        at com.mongodb.connection.DefaultServerConnection.insertCommand(DefaultServerConnection.java:108)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run$2.executeWriteCommandProtocol(MixedBulkWriteOperation.java:416)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run$RunExecutor.execute(MixedBulkWriteOperation.java:604)
+        at com.mongodb.operation.MixedBulkWriteOperation$Run.execute(MixedBulkWriteOperation.java:363)
+        at com.mongodb.operation.MixedBulkWriteOperation$1.call(MixedBulkWriteOperation.java:148)
+        at com.mongodb.operation.MixedBulkWriteOperation$1.call(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.OperationHelper.withConnectionSource(OperationHelper.java:186)
+        at com.mongodb.operation.OperationHelper.withConnection(OperationHelper.java:177)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:141)
+        at com.mongodb.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:72)
+        at com.mongodb.Mongo.execute(Mongo.java:747)
+        at com.mongodb.Mongo$2.execute(Mongo.java:730)
+        at com.mongodb.MongoCollectionImpl.executeSingleWriteRequest(MongoCollectionImpl.java:482)
+        at com.mongodb.MongoCollectionImpl.insertOne(MongoCollectionImpl.java:277)
+        at com.yahoo.ycsb.db.MongoDbClient.insert(MongoDbClient.java:270)
+        at com.yahoo.ycsb.DBWrapper.insert(DBWrapper.java:240)
+        at com.yahoo.ycsb.workloads.CoreWorkload.doInsert(CoreWorkload.java:592)
+        at com.yahoo.ycsb.ClientThread.run(Client.java:475)
+        at java.lang.Thread.run(Thread.java:745)
+Error inserting, not retrying any more. number of attempts: 1Insertion Retry Limit: 0
+[OVERALL], RunTime(ms), 653525.0
+[OVERALL], Throughput(ops/sec), 127.7472170154164
+[TOTAL_GCS_PS_Scavenge], Count, 36.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 164.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.02509467885696798
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 36.0
+[TOTAL_GC_TIME], Time(ms), 164.0
+[TOTAL_GC_TIME_%], Time(%), 0.02509467885696798
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 3497.0
+[CLEANUP], MinLatency(us), 3496.0
+[CLEANUP], MaxLatency(us), 3497.0
+[CLEANUP], 95thPercentileLatency(us), 3497.0
+[CLEANUP], 99thPercentileLatency(us), 3497.0
+[INSERT-FAILED], Operations, 1.0
+[INSERT-FAILED], AverageLatency(us), 122080.0
+[INSERT-FAILED], MinLatency(us), 122048.0
+[INSERT-FAILED], MaxLatency(us), 122111.0
+[INSERT-FAILED], 95thPercentileLatency(us), 122111.0
+[INSERT-FAILED], 99thPercentileLatency(us), 122111.0
+[INSERT], Operations, 83486.0
+[INSERT], AverageLatency(us), 7807.821119708694
+[INSERT], MinLatency(us), 502.0
+[INSERT], MaxLatency(us), 5820415.0
+[INSERT], 95thPercentileLatency(us), 5843.0
+[INSERT], 99thPercentileLatency(us), 19919.0
+[INSERT], Return=OK, 83486
+[INSERT], Return=ERROR, 1
+```
 
 
 ##### Mongo Pod deployed on c4m8 instance
