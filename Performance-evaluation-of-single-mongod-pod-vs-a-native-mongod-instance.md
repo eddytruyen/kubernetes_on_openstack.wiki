@@ -1074,7 +1074,176 @@ docker run -p 27017:27017
 ```
 
 
-### Effects of increasing cluster size#
+### Kubernetes 1.2.2 tests#
+
+#### Mongo Pod deployed on c1m1 instance (as all above tests)
+
+
+
+#### Mongo Pod deployed on c4m8 instance
+
+```
+10:46:01 AM     all     18.26      0.01     26.32      0.88      0.00     54.53
+10:46:21 AM     all     19.10      0.00     25.92      0.95      0.00     54.03
+10:46:41 AM     all     17.81      0.04     25.76      0.70      0.00     55.70
+10:47:01 AM     all     18.69      0.00     25.23      0.79      0.00     55.29
+10:47:21 AM     all     17.88      0.00     25.87      1.36      0.00     54.89
+10:47:41 AM     all     17.60      0.01     27.98      0.58      0.00     53.82
+10:48:01 AM     all     19.93      0.00     26.22      1.17      0.00     52.68
+10:48:21 AM     all     20.93      0.00     28.87      3.16      0.00     47.05
+10:48:41 AM     all     22.32      0.01     29.83      3.34      0.00     44.49
+10:49:01 AM     all     22.10      0.01     30.48      4.40      0.00     43.00
+10:49:21 AM     all     22.93      0.00     30.03      4.16      0.00     42.88
+10:49:41 AM     all     23.11      0.00     29.27      2.67      0.00     44.95
+10:50:01 AM     all     22.07      0.00     29.84      3.67      0.00     44.42
+10:50:21 AM     all     23.00      0.01     30.92      3.32      0.00     42.75
+10:50:41 AM     all     21.83      0.00     29.31      3.56      0.00     45.30
+Average:        all     20.06      0.01     27.72      2.14      0.00     50.08
+```
+
+```
+10:45:41 AM   3386360   4790296     58.59    178944   3099840   3851960     47.11   3385316    885000       680
+10:46:01 AM   3381088   4795568     58.65    178944   3100088   3849648     47.08   3390112    885248       564
+10:46:21 AM   3381740   4794916     58.64    178944   3100312   3848656     47.07   3389324    885212       456
+10:46:41 AM   3382828   4793828     58.63    178944   3100540   3847264     47.05   3388984    885028       336
+10:47:01 AM   3384844   4791812     58.60    178944   3100756   3849872     47.08   3387664    885028       616
+10:47:21 AM   3383436   4793220     58.62    178944   3100980   3859588     47.20   3388560    885036       468
+10:47:41 AM   3509368   4667288     57.08    178944   2979600   3850844     47.10   3383220    767184       468
+10:48:01 AM   3503744   4672912     57.15    178944   2980208   3859232     47.20   3387544    767456       264
+10:48:21 AM   3483324   4693332     57.40    178944   3001316   3851424     47.10   3389400    786576       716
+10:48:41 AM   3467712   4708944     57.59    178944   3017284   3851688     47.11   3390540    800452       388
+10:49:01 AM   3452200   4724456     57.78    178944   3034244   3852140     47.11   3390316    815480       524
+10:49:21 AM   3489912   4686744     57.32    178944   2995844   3855764     47.16   3380852    785820      1560
+10:49:41 AM   3471980   4704676     57.54    178944   3011612   3851276     47.10   3386644    799280      1428
+10:50:01 AM   3455412   4721244     57.74    178944   3026504   3855784     47.16   3389588    812388       492
+10:50:21 AM   3397128   4779528     58.45    178948   3086896   3852976     47.12   3388640    870224       484
+10:50:41 AM   3381580   4795076     58.64    178948   3101852   3854752     47.14   3392068    883168       592
+10:51:01 AM   3377012   4799644     58.70    178948   3104912   3841832     46.99   3394692    885900       376
+10:51:21 AM   3358388   4818268     58.93    178948   3126200   3850060     47.09   3391524    905844       648
+10:51:41 AM   3354972   4821684     58.97    178948   3126440   3850532     47.09   3394812    905876       464
+10:52:01 AM   3356016   4820640     58.96    178948   3126664   3846668     47.04   3394308    905868       380
+10:52:21 AM   3356584   4820072     58.95    178948   3126884   3850276     47.09   3393320    905864       568
+10:52:41 AM   3357448   4819208     58.94    178948   3127104   3846372     47.04   3393572    905860       352
+10:53:01 AM   3354612   4822044     58.97    178948   3127344   3849572     47.08   3395600    906104       728
+10:53:21 AM   3353320   4823336     58.99    178948   3127584   3852016     47.11   3397512    905896       508
+10:53:41 AM   3355588   4821068     58.96    178948   3127804   3852324     47.11   3394856    905884       388
+10:54:01 AM   3352528   4824128     59.00    178948   3128020   3846348     47.04   3397236    905884       572
+10:54:21 AM   3350492   4826164     59.02    178948   3128240   3851244     47.10   3399676    905888       388
+10:54:41 AM   3354584   4822072     58.97    178948   3128492   3856948     47.17   3395204    905924       524
+10:55:01 AM   3352572   4824084     59.00    178948   3128708   3851936     47.11   3398176    905912       488
+
+10:55:01 AM kbmemfree kbmemused  %memused kbbuffers  kbcached  kbcommit   %commit  kbactive   kbinact   kbdirty
+10:55:21 AM   3354716   4821940     58.97    178948   3128936   3850064     47.09   3396020    905916       604
+10:55:41 AM   3354108   4822548     58.98    178948   3129172   3846176     47.04   3395760    905932       500
+```
+
+```
+[OVERALL], RunTime(ms), 166019.0
+[OVERALL], Throughput(ops/sec), 602.3406959444401
+[TOTAL_GCS_PS_Scavenge], Count, 43.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 145.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.08733940091194381
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 43.0
+[TOTAL_GC_TIME], Time(ms), 145.0
+[TOTAL_GC_TIME_%], Time(%), 0.08733940091194381
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 10268.0
+[CLEANUP], MinLatency(us), 10264.0
+[CLEANUP], MaxLatency(us), 10271.0
+[CLEANUP], 95thPercentileLatency(us), 10271.0
+[CLEANUP], 99thPercentileLatency(us), 10271.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1644.54112
+[INSERT], MinLatency(us), 540.0
+[INSERT], MaxLatency(us), 478463.0
+[INSERT], 95thPercentileLatency(us), 4115.0
+[INSERT], 99thPercentileLatency(us), 7571.0
+[INSERT], Return=OK, 100000
+```
+
+```
+[OVERALL], RunTime(ms), 165349.0
+[OVERALL], Throughput(ops/sec), 604.781401762333
+[TOTAL_GCS_PS_Scavenge], Count, 43.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 161.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.09736980568373561
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 43.0
+[TOTAL_GC_TIME], Time(ms), 161.0
+[TOTAL_GC_TIME_%], Time(%), 0.09736980568373561
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 10556.0
+[CLEANUP], MinLatency(us), 10552.0
+[CLEANUP], MaxLatency(us), 10559.0
+[CLEANUP], 95thPercentileLatency(us), 10559.0
+[CLEANUP], 99thPercentileLatency(us), 10559.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1638.42195
+[INSERT], MinLatency(us), 496.0
+[INSERT], MaxLatency(us), 579583.0
+[INSERT], 95thPercentileLatency(us), 4111.0
+[INSERT], 99thPercentileLatency(us), 7087.0
+[INSERT], Return=OK, 100000
+```
+
+```
+[OVERALL], RunTime(ms), 164118.0
+[OVERALL], Throughput(ops/sec), 609.3176860551555
+[TOTAL_GCS_PS_Scavenge], Count, 43.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 142.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.08652311141983207
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 43.0
+[TOTAL_GC_TIME], Time(ms), 142.0
+[TOTAL_GC_TIME_%], Time(%), 0.08652311141983207
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 11140.0
+[CLEANUP], MinLatency(us), 11136.0
+[CLEANUP], MaxLatency(us), 11143.0
+[CLEANUP], 95thPercentileLatency(us), 11143.0
+[CLEANUP], 99thPercentileLatency(us), 11143.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1625.64134
+[INSERT], MinLatency(us), 537.0
+[INSERT], MaxLatency(us), 214655.0
+[INSERT], 95thPercentileLatency(us), 4095.0
+[INSERT], 99thPercentileLatency(us), 7607.0
+[INSERT], Return=OK, 100000
+```
+
+```
+[OVERALL], RunTime(ms), 171365.0
+[OVERALL], Throughput(ops/sec), 583.5497330259972
+[TOTAL_GCS_PS_Scavenge], Count, 43.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 143.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.0834476118227176
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 43.0
+[TOTAL_GC_TIME], Time(ms), 143.0
+[TOTAL_GC_TIME_%], Time(%), 0.0834476118227176
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 10180.0
+[CLEANUP], MinLatency(us), 10176.0
+[CLEANUP], MaxLatency(us), 10183.0
+[CLEANUP], 95thPercentileLatency(us), 10183.0
+[CLEANUP], 99thPercentileLatency(us), 10183.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1699.18615
+[INSERT], MinLatency(us), 534.0
+[INSERT], MaxLatency(us), 540671.0
+[INSERT], 95thPercentileLatency(us), 4171.0
+[INSERT], 99thPercentileLatency(us), 7939.0
+[INSERT], Return=OK, 100000
+```
 
 ```
 NAME            STATUS    AGE
