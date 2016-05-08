@@ -1074,13 +1074,24 @@ docker run -p 27017:27017
 ```
 
 
-### Kubernetes 1.2.2 tests#
+### Kubernetes 1.2.2 tests and effects of increasing number of masters in cluster#
 
-#### Mongo Pod deployed on c1m1 instance (as all above tests)
+#### Cluster size: 4 masters
+
+```
+ubuntu@juju-openstack2-machine-6:~$ kubectl get nodes
+NAME            STATUS    AGE
+172.17.13.24    Ready     2d
+172.17.13.240   Ready     2d
+172.17.13.243   Ready     2d
+172.17.13.247   Ready     2d
+```
+
+##### Mongo Pod deployed on c1m1 instance (as all above tests)
 
 
 
-#### Mongo Pod deployed on c4m8 instance
+##### Mongo Pod deployed on c4m8 instance
 
 ```
 10:46:01 AM     all     18.26      0.01     26.32      0.88      0.00     54.53
@@ -1244,6 +1255,7 @@ Average:        all     20.06      0.01     27.72      2.14      0.00     50.08
 [INSERT], 99thPercentileLatency(us), 7939.0
 [INSERT], Return=OK, 100000
 ```
+### Cluster size: 8 masters
 
 ```
 NAME            STATUS    AGE
@@ -1257,35 +1269,8 @@ NAME            STATUS    AGE
 172.17.13.249   Ready     3h
 ```
 
-Native mongodb test:
-```
-[OVERALL], RunTime(ms), 109258.0
-[OVERALL], Throughput(ops/sec), 915.2647861026195
-[TOTAL_GCS_PS_Scavenge], Count, 43.0
-[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 131.0
-[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.11989968697944314
-[TOTAL_GCS_PS_MarkSweep], Count, 0.0
-[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
-[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
-[TOTAL_GCs], Count, 43.0
-[TOTAL_GC_TIME], Time(ms), 131.0
-[TOTAL_GC_TIME_%], Time(%), 0.11989968697944314
-[CLEANUP], Operations, 1.0
-[CLEANUP], AverageLatency(us), 9076.0
-[CLEANUP], MinLatency(us), 9072.0
-[CLEANUP], MaxLatency(us), 9079.0
-[CLEANUP], 95thPercentileLatency(us), 9079.0
-[CLEANUP], 99thPercentileLatency(us), 9079.0
-[INSERT], Operations, 100000.0
-[INSERT], AverageLatency(us), 1079.1023
-[INSERT], MinLatency(us), 438.0
-[INSERT], MaxLatency(us), 288255.0
-[INSERT], 95thPercentileLatency(us), 1624.0
-[INSERT], 99thPercentileLatency(us), 3367.0
-[INSERT], Return=OK, 100000
-``` 
 
-Mongopod test:
+#### Mongopod test on c1m1
 
 ```
 ubuntu@ycsb-2:~/YCSB$ mongo -host 172.17.13.247:27017
@@ -1398,4 +1383,34 @@ Error inserting, not retrying any more. number of attempts: 1Insertion Retry Lim
 [INSERT], Return=ERROR, 1
 ```
 
+### Reference frame
+
+
+Native mongodb test:
+```
+[OVERALL], RunTime(ms), 109258.0
+[OVERALL], Throughput(ops/sec), 915.2647861026195
+[TOTAL_GCS_PS_Scavenge], Count, 43.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 131.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.11989968697944314
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 43.0
+[TOTAL_GC_TIME], Time(ms), 131.0
+[TOTAL_GC_TIME_%], Time(%), 0.11989968697944314
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 9076.0
+[CLEANUP], MinLatency(us), 9072.0
+[CLEANUP], MaxLatency(us), 9079.0
+[CLEANUP], 95thPercentileLatency(us), 9079.0
+[CLEANUP], 99thPercentileLatency(us), 9079.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1079.1023
+[INSERT], MinLatency(us), 438.0
+[INSERT], MaxLatency(us), 288255.0
+[INSERT], 95thPercentileLatency(us), 1624.0
+[INSERT], 99thPercentileLatency(us), 3367.0
+[INSERT], Return=OK, 100000
+``` 
 
