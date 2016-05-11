@@ -158,8 +158,8 @@ Fore example, the cluster IP of the Mongo pod can be obtained via the following 
 
 Package routing towards the cluster IP does not work when the Node IP of the package sender is different from the Node IP of the Mongo pod
 
-**Workaround:**
-The way to solve this is to open one time a telnet connection to the cluster IP of the mongo pod. This will return that the connection is refused by the server. As a side-effect, the cluster IP is from now on reachable. See https://github.com/kubernetes/kubernetes/wiki/Debugging-FAQ  and scroll down to `Cannot connect to the container` for more information.
+**Simple workaround:**
+The way to solve this is to open one time a telnet connection to the cluster IP of a pod. This will return that the connection is refused by the server. As a side-effect, the entire subnet CIDR  to which that cluster IP belongs is from now on reachable. See https://github.com/kubernetes/kubernetes/wiki/Debugging-FAQ  and scroll down to `Cannot connect to the container` for more information.
 
 
 #### Routing issues towards cluster IPs of services
