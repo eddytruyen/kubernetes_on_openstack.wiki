@@ -1,3 +1,5 @@
+Update: This issue has been added as a requirement for a Kubernetes rescheduler: https://github.com/kubernetes/kubernetes/issues/12140
+
 I have an openstack environment with 3 kubernetes units, and a redis service deployed with 4 replicated pods
 
 ```
