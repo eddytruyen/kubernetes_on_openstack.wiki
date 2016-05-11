@@ -149,6 +149,8 @@ Worker done!
 
 ### Issues
 
+There are some very specific issues with this way of deploying a kubernetes cluster
+
 #### Routing issues towards cluster IP of pods
 
 Each pod is assigned a cluster-internal unique IP address and is deployed on a specific Node (i.e. kube-master or kube-worker-1,2,3,4).  
