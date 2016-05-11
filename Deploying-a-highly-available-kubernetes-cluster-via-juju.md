@@ -1,6 +1,10 @@
 This short note explains the steps for orchestrating a multi-node 
-Kubernetes cluster on an openstack private cloud using **juju** (https://jujucharms.com).  Juju is a powerful orchestration tool for provisioning machines in the cloud and deploying services on top of it. Juju is developed by the [company behind Ubuntu](www.canonical.com), and therefore you should install juju on an openstack instance with an Ubuntu image.
-As the base image for openstack instances I used `Ubuntu trusty 14.04`, `c1m1`flavor. 
+Kubernetes cluster on an openstack private cloud using **juju** (https://jujucharms.com).  Juju is a powerful orchestration tool for provisioning machines in the cloud and managing services on top of it. Juju is developed by the [company behind Ubuntu](www.canonical.com), and therefore you should install juju on an openstack instance with an Ubuntu image.
+As the base image for openstack instances I used `Ubuntu trusty 14.04`, `c1m1`flavor.
+
+The advantage of the juju support for kubernetes is that it is possible to deploy each node as master. In this way when a master node fails, another master node can take over without interruption. 
+
+The juju support for kubernetes is also better suited for production environments 
 
 **I. Install juju and juju quickstart on an openstack instance:** 
 
@@ -72,7 +76,7 @@ The official release of the juju bundle for kubernetes can be found at http://co
 
 **IV.b Deploy latest version of Kubernetes using juju:**
 
-In order to deploy the latest version of Kubernetes (version 2.2.3) you have to pull the github branch of the juju charm for kubernetes and charm build the charm with charm tools 2.1.2. Then change the bundle to use a local:trusty/kubernetes charm rather than cs:trusty/kubernetes (cs stands for the Charm Store).
+In order to deploy the latest version of Kubernetes (version 1.2.2) you have to pull the github branch of the juju charm for kubernetes and charm build the charm with charm tools 2.1.2. Then change the bundle to use a local:trusty/kubernetes charm rather than cs:trusty/kubernetes (cs stands for the Charm Store).
 
 Start with the Juju docs on [Creating a new Layer](https://jujucharms.com/docs/devel/developer-getting-started#creating-a-new-layer) to ensure you have the right environment variables set.
 
@@ -93,6 +97,7 @@ juju1 add-relation etcd kubernetes
 ```
 Wait for that process to complete, and you should have v1.2.2 of kubernetes running with a single etcd unit
 
+Note that Kubernetes version 1.2.2 is more heavy-weight than Kubernetes version 1.1.x because of additional functionalities for continuous deployment, rollbacks, canary testing, and resource amd admission control. This also means that installing a master on every node takes to much overhead. Therefore the juju-container team is working on a bundle with one master and multiple workers. 
 
 **V. Scale kubernetes by adding a unit of kubernetes:** 
 
