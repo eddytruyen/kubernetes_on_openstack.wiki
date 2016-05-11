@@ -18,4 +18,4 @@ The data of the native mongod instance can thus be ignored.
 
 The overhead of Kubernetes, compared with the setup where the mongodb is deployed as a docker container, is 14% on runtime and throughput and 27% on latency.
 
-Compared with the setup where a mongodb docker instance is running on a machine with an idle kubernetes master process in the background, the additional overhead of Kubernetes on the runtime and throughput is 12% and on the latency is 14%. Comparing the 14% with the 27%, this means that a component from the kubernetes architecture introduces indirections in the stream of write requests to the docker instance. Why is this necessary?
+In a setup where a mongodb docker instance is running on a machine with an idle kubernetes master process in the background, the additional overhead of Kubernetes on the runtime and throughput is 12% and on the latency is 14%. 
