@@ -195,7 +195,7 @@ Until this bug will be solved,  you can workaround it by restarting the jujud pr
 **_2. Blocked access to Kubernetes services from the Internet_**
 
 When you can't connect remotely to a Pod: expose it as a service and check the `juju-machine` security group to open the port and protocol of the service. 
-In my test environment I simply the full CIDR range on all ports in the default security group. 
+In my test environment I simply open the full CIDR range and all ports in the default security group. 
 
  
 
