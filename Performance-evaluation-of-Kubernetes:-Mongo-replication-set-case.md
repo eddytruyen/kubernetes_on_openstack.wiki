@@ -114,8 +114,34 @@ INFO: Closed connection [connectionId{localValue:2, serverValue:21}] to kube-wor
 [INSERT], 99thPercentileLatency(us), 4099.0
 [INSERT], Return=OK, 100000
 ```
+Replication set via POD IPs
 
-
+```
+[OVERALL], RunTime(ms), 157311.0
+[OVERALL], Throughput(ops/sec), 635.6834550667149
+[TOTAL_GCS_PS_Scavenge], Count, 49.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 170.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.10806618736134155
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 49.0
+[TOTAL_GC_TIME], Time(ms), 170.0
+[TOTAL_GC_TIME_%], Time(%), 0.10806618736134155
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 9228.0
+[CLEANUP], MinLatency(us), 9224.0
+[CLEANUP], MaxLatency(us), 9231.0
+[CLEANUP], 95thPercentileLatency(us), 9231.0
+[CLEANUP], 99thPercentileLatency(us), 9231.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 1558.67683
+[INSERT], MinLatency(us), 809.0
+[INSERT], MaxLatency(us), 261503.0
+[INSERT], 95thPercentileLatency(us), 2473.0
+[INSERT], 99thPercentileLatency(us), 4487.0
+[INSERT], Return=OK, 100000
+```
 
 
 
