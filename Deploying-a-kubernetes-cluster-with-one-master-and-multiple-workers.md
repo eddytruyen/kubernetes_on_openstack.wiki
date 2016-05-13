@@ -11,7 +11,6 @@ A worker node only includes:
 * a kubelet agent
 * a service proxy
 
-Kubernetes is evolving at a quick pace. Comparing version 1.1.7 with the latest release at the time of this writing (version 1.2.3), a lot of additional functionalities have been added. Unfortunately, you also see that a master node needs more cpu resources than a worker node. It is best therefore to keep the worker nodes small (flavor c1m1) and the master node heavier (c8m8).
 
 
 ### Launching openstack machine instances via nova
