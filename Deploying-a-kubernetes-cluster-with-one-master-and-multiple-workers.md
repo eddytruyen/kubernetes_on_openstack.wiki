@@ -238,6 +238,15 @@ OVERALL], RunTime(ms), 101874.0
 ```
 
 
+### Bug in Kubernetes 1.2.3
+
+https://github.com/kubernetes/kubernetes/issues/22911
+The issue is that there are a lot of orphaned volumes that cannot be teared down. The kubelet agent spends a lot of infinite cycles trying to resolve this.
+As my test pod is a mongodb container with a hostpath volume, the problem also appears in worker nodes. 
+
+ umount `cat /proc/mounts`
+
+
  
 
 
