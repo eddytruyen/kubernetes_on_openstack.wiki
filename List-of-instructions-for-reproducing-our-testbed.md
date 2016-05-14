@@ -217,10 +217,7 @@ You can also run a docker container of the YCSB benchmark
 $docker run -it decomads/ycsb
 root464 # cd /root/YCSB
 root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
-
-
-
-
+```
 
 ### Troubleshooting
 
@@ -247,7 +244,7 @@ umount docker/aufs
 rm -r docker
 cd /home/ubuntu/kubernetes_on_openstack
 ./kubernetes-docker-multi-node-install-(master|worker).sh
-
+```
 
 
 
