@@ -91,12 +91,12 @@ cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
 kubect label node <name of worker node> mongodbHost="true"
 kubectl create -f mongo-service.yaml
 kubectl create -f mongodb_hostPathVolume.yaml
-
+```
 
 
 ### Installation of Mongo replication set Mongo 
 
-Only install on worker nodes with a `c2m2` flavor because synchronisation betwen replicas requires more computational power than a `c1m1` machine can offer
+Only install a replication set on worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than a `c1m1` machine can offer
 
 #### Native
 For native mongodb replication setup look at https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
@@ -106,12 +106,13 @@ Execute the following commands
 
 ```
 cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
+for i in `seq 1 3`; do kubectl label node kube-worker-$i mongodbHost-$i="true"; done
 for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
 ```
 
-Copy the content of the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
+Open the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
 
-Then open a mongo shell to one one of the instances from a YSCB benchmark container
+Then open a mongo shell to one one of the instances from a machine with a YSCB benchmark or mongo shell installed. For example you cam use predefined YCSB container
 
 ```
 docker run -it decomads/ycsb
@@ -184,8 +185,46 @@ And copy the content from the rs-initiate command in the command line of the mon
 
 #### Docker only 
 
+#### Installing resource consumption metrics suite at the machines
 
-### After a reboot
+This was done using sysstat package:
+
+```
+sudo apt-get install sysstat
+```
+How to configure this package can be found here: http://www.leonardoborda.com/blog/how-to-configure-sysstatsar-on-ubuntudebian/
+
+Automated scripts for installing and configuring sysstat are available in the code repository.
+First execute `./install_sysstat`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
+execute `./start_sysstat` and `./stop_sysstat`. respectively. 
+ 
+Use `sar -r ` and `sar` for memory and cpu utilisation stats, respectively
+
+## Installing and running the YCSB benchmark
+
+```
+git clone https://github.com/brianfrankcooper/YCSB.git
+sudo apt-get install default-jre default-jdk
+sudo apt-get install maven
+cd YCSB
+mvn clean install
+./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
+```
+
+You can also run a docker container of the YCSB benchmark
+
+```
+$docker run -it decomads/ycsb
+root464 # cd /root/YCSB
+root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
+
+
+
+
+
+### Troubleshooting
+
+#### Surviving reboots
 
 The kubernetes version deployed is setup to restart itself after a reboot. But this does not always happen unfortunately.
 In that case you'll need to clean out all docker containers and other devices and reinstall the master or worker. The list of commands below typically do the job.
