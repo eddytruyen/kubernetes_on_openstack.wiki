@@ -68,7 +68,7 @@ For all the docker instances: execute `~/kubernetes_on_openstack/dockerinstall` 
 
 # The Mongodb case
 
-## Installation of single native mongodb databases
+## Deployment of one mongodb instance
 
 #### Native deployment
 For all the native mongodb instances: execute `kubernetes_on_openstack/mongo_native/mongodb_install`.
@@ -81,46 +81,19 @@ restart the mongodb database
 
 
 #### Deployment in Docker 
-For docker instances: execute the following docker command
+For each docker worker: execute the following docker command
 
 ```
 sudo docker run -p 27017:27017 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
 
-#### Deployment in Kubernetes
-For mongodb pods: execute the following commands
-
-```
-cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
-kubect label node <name of worker node> mongodbHost="true"
-kubectl create -f mongo-service.yaml
-kubectl create -f mongodb_hostPathVolume.yaml
-```
-
-
-## Installation of Mongo replicationset 
-
-Only install a replication set on worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than a `c1m1` machine can offer
-
-#### Native deployment
-For native mongodb replication setup look at https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
-
-#### Kubernetes
-Execute the following commands
-
-```
-cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
-for i in `seq 1 3`; do kubectl label node kube-worker-$i mongodbHost-$i="true"; done
-for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
-```
-
 Open the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
 
-Then open a mongo shell to one one of the instances from a machine on which a mongo shell is installed. For example you cam use a predefined mongodb container
+Then open a mongo shell to one one of the instances from a machine on which a mongo shell is installed. For example you can run a predefined mongodb container
 
 ```
-docker run -it mongo
-root@06fd91ef3dca:~/YCSB# mongo -host <IP of one of the worker nodes>
+docker run -it mongo bash
+root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
 MongoDB shell version: 3.2.4
 connecting to: 172.17.13.44:27017/test
 Server has startup warnings:
@@ -189,7 +162,122 @@ RSO PRIMARY>
 
 ```
 
-#### Docker only 
+
+
+#### Deployment in Kubernetes
+For mongodb pods: execute the following commands
+
+```
+cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
+kubect label node <name of worker node> mongodbHost="true"
+kubectl create -f mongo-service.yaml
+kubectl create -f mongodb_hostPathVolume.yaml
+```
+
+Open the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
+
+Then open a mongo shell to one one of the instances from a machine on which a mongo shell is installed. For example you can run a predefined mongodb container
+
+```
+docker run -it mongo bash
+root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
+MongoDB shell version: 3.2.4
+connecting to: 172.17.13.44:27017/test
+Server has startup warnings:
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+> 
+```
+
+And copy the content from the rs-initiate command in the command line of the mongo shell
+
+```
+>rs.initiate({
+...      "_id" : "rs0",
+...      "version" : 1,
+...      "members" : [
+...           {
+...                "_id" : 0,
+...                "host" : "172.17.13.46",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           },
+...           {
+...                "_id" : 1,
+...                "host" : "172.17.13.44",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...
+...           },
+...           {
+...                "_id" : 2,
+...                "host" : "172.17.13.45",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           }
+...      ],
+...      "settings" : {
+...               "chainingAllowed" : true,
+...               "heartbeatIntervalMillis" : 2000,
+...               "heartbeatTimeoutSecs" : 10,
+...               "electionTimeoutMillis" : 10000
+...         }
+...
+... });
+
+
+RSO PRIMARY>
+
+```
+
+
+
+## Deployment of a mongo replication set 
+
+Only install a replication set on worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than a `c1m1` machine can offer
+
+#### Native deployment
+For native mongodb replication setup look at https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
+
+#### Deployment in Docker
+
+On each worker node run the following command
+
+```
+sudo docker run -p 27017:27017 --name mongo-worker-1 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+```
+
+
+
+
+#### Deployment in Kubernetes
+Execute the following commands
+
+```
+cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
+for i in `seq 1 3`; do kubectl label node kube-worker-$i mongodbHost-$i="true"; done
+for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
+```
+
 
 #### Installing resource consumption metrics suite at the machines
 
