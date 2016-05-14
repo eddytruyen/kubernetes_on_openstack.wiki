@@ -288,6 +288,17 @@ How to configure this package can be found here: http://www.leonardoborda.com/bl
 Automated scripts for installing and configuring sysstat are available in the code repository.
 First execute `./install_sysstat`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
 execute `./start_sysstat` and `./stop_sysstat`. respectively. 
+
+Or:
+
+```
+for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i; ssh -tA ubuntu@172.17.13.$i 'cd kubernetes_on_openstack; ./install_sysstat; sudo su; ./configure_sysstat'; done
+
+for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i; ssh -tA ubuntu@172.17.13.$i 'cd kubernetes_on_openstack; ./start_sysstat'; done
+
+for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i; ssh -tA ubuntu@172.17.13.$i 'cd kubernetes_on_openstack; ./stop_sysstat'; done
+
+```
  
 Use `sar -r ` and `sar` for memory and cpu utilisation stats, respectively
 
