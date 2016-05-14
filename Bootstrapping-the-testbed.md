@@ -44,22 +44,24 @@ export FLANNEL_IPMASQ=false
 export MASTER_IP=IP of Master node.
 ```
 
-Then clone the kubernetes_repository of v1.1.7 in your HOME DIR
+Then clone the kubernetes_repository in your HOME DIR
 
 ```
 git clone https://github.com/kubernetes/kubernetes/
-cd kubernetes
-git checkout e4e6878 
 ```
-First install the master. Execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
+Copy the master.sh and worker.sh scripts in dir ~/kubernetes_on_openstack into dir ~/kubernetes/docs/getting-started-guides/docker-multinode/: `cp master.sh worker.sh ~/kubernetes/docs/getting-started-guides/docker-multinode`
+These scripts are basically from version 1.1.7 which I improved with all the good stuff that comes from v.1.2.4.
 
-To install a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-worker.sh` as root
 
-The latest stable release of kubernetes is 1.2.4, but there are still some important bug in there such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
+Then install the master. Execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
+
+To add a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-worker.sh` as root
+
+The latest stable release of kubernetes is 1.2.4, but there is a serious bug in that version such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
 
 
 ### Installation of only-docker machines
-For all the docker instances: execute `kubernetes_on_openstack/dockerinstall` as root
+For all the docker instances: execute `~/kubernetes_on_openstack/dockerinstall` as root
 
 
 ### Installation of single native mongodb databases
@@ -180,8 +182,33 @@ And copy the content from the rs-initiate command in the command line of the mon
 ... });
 ```
 
-### Only-Docker 
+#### Docker only 
 
-To do
+
+### After a reboot
+
+The kubernetes version deployed is setup to restart itself after a reboot. But this does not always happen unfortunately.
+In that case you'll need to clean out all docker containers and other devices and reinstall the master or worker. The list of commands below typically do the job.
+
+Note that the juju provided cluster https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju is a highly available setup of kubernetes that is designed from the ground up to better support multi-node kubernetes deployments in real distributed systems where nodes come and go.
+
+```
+sudo service docker stop
+sudo su
+cd /var/lib
+rm -r kubelet
+rm -r docker
+umount docker/aufs/mnt/*
+rm -r docker
+sudo reboot
+....
+sudo su
+cd /var/lib
+umount docker/aufs
+rm -r docker
+cd /home/ubuntu/kubernetes_on_openstack
+./kubernetes-docker-multi-node-install-(master|worker).sh
+
+
 
 
