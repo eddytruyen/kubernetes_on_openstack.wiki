@@ -30,7 +30,7 @@ for i in `seq 1 4`; do echo $i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:
 
 Then install git on all these machines and clone the kubernetes_on_openstack project:
 ```
-for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update', 'sudo apt-get install git' 'git clone https://github.com/eddytruyen/kubernetes_on_openstack' 'sudo apt-get dist-upgrade -y' ; done
+for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
 ```
 
 ### Install kubernetes machines
