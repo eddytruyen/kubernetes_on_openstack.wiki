@@ -1,8 +1,32 @@
 ### For all machines
 
-Use nova commands to ensure all your instances run on different physical machines
+It is important that in the topology of each test setup, the different openstack instances run on different physical machines. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark.
 
-Create a number of machines in your cloud use an ubuntu14-04 image
+To ensure that the topology meets this criteria, we have used the following nova commands to ensure that different workers, cluster masters and ycsb benchmark machines run on different hosts. These nova commands require admin rights or the administrator of the openstack cloud needs to associate user rights to these commands.
+
+```
+nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c8m8 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet4 kube-master
+```
+```
+nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c1m1 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet6 kube-worker-1
+```
+
+```
+nova show kube-master | grep OS-EXT-SRV-ATTR:host
+```
+
+```
+nova show ycsb-2 | grep OS-EXT-SRV-ATTR:host
+```
+
+
+
+```
+for i in `seq 1 4`; do echo $i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:host; done
+```
+
+### Bootstrapping from git
+
 
 Then install git on all these machines and clone the kubernetes_on_openstack project:
 ```
@@ -27,11 +51,11 @@ git clone https://github.com/kubernetes/kubernetes/
 cd kubernetes
 git checkout e4e6878 
 ```
-To install the master execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
+First install the master. Execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
 
 To install a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-worker.sh` as root
 
-look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers
+The latest stable release of kubernetes is 1.2.4, but there are still some important bug in there such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
 
 
 ### Installation of only-docker machines
@@ -68,7 +92,9 @@ kubectl create -f mongodb_hostPathVolume.yaml
 
 
 
-### Installation of replication set in Mongo 
+### Installation of Mongo replication set Mongo 
+
+Only install on worker nodes with a `c2m2` flavor because synchronisation betwen replicas requires more computational power than a `c1m1` machine can offer
 
 #### Native
 For native mongodb replication setup look at https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
@@ -81,7 +107,7 @@ cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
 for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
 ```
 
-Copy the content of the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of the openstack instances 
+Copy the content of the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
 
 Then open a mongo shell to one one of the instances from a YSCB benchmark container
 
@@ -154,6 +180,8 @@ And copy the content from the rs-initiate command in the command line of the mon
 ... });
 ```
 
+### Only-Docker 
 
+To do
 
 
