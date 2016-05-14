@@ -197,7 +197,13 @@ sudo apt-get install sysstat
 ```
 How to configure this package can be found here: http://www.leonardoborda.com/blog/how-to-configure-sysstatsar-on-ubuntudebian/
 
-`sar -r ` and `sar`
+Automated scripts for installing and configuring sysstat are available in the code repository.
+First execute `./install_sysstat`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
+execute `./start_sysstat` and `./stop_sysstat`. respectively. 
+ 
+
+
+Use `sar -r ` and `sar` for memory and cpu utilisation views
 
 ## Installing and running the YCSB benchmark
 
