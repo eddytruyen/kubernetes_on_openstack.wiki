@@ -1,4 +1,4 @@
-### For all machines
+# For all machines
 
 It is important that in the topology of each test setup, the different openstack instances run on different physical machines. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark.
 
@@ -25,7 +25,7 @@ nova show ycsb-2 | grep OS-EXT-SRV-ATTR:host
 for i in `seq 1 4`; do echo $i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:host; done
 ```
 
-### Bootstrapping from git
+# Bootstrap from git
 
 
 Then install git on all these machines and clone the kubernetes_on_openstack project:
@@ -33,7 +33,8 @@ Then install git on all these machines and clone the kubernetes_on_openstack pro
 for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
 ```
 
-### Install kubernetes machines
+# Installation of kubernetes machines
+
 For all the kubernetes machines: login as root, add to the .bashrc file in /root  the following environement variables
 
 ```
@@ -60,13 +61,16 @@ To add a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-no
 The latest stable release of kubernetes is 1.2.4, but there is a serious bug in that version such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
 
 
-### Installation of only-docker machines
+# Installation of only-docker machines
+
 For all the docker instances: execute `~/kubernetes_on_openstack/dockerinstall` as root
 
 
-### Installation of single native mongodb databases
+# The Mongodb case
 
-#### Native
+## Installation of single native mongodb databases
+
+#### Native deployment
 For all the native mongodb instances: execute `kubernetes_on_openstack/mongo_native/mongodb_install`.
 
 Adapt the `/etc/mongod.conf` file as indicated at the top page of https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Performance-evaluation-of-Kubernetes:-the-mongodb-case
@@ -76,14 +80,14 @@ restart the mongodb database
 `sudo service mongod restart`
 
 
-#### in Docker 
+#### Deployment in Docker 
 For docker instances: execute the following docker command
 
 ```
 sudo docker run -p 27017:27017 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
 
-#### in Kubernetes
+#### Deployment in Kubernetes
 For mongodb pods: execute the following commands
 
 ```
@@ -94,11 +98,11 @@ kubectl create -f mongodb_hostPathVolume.yaml
 ```
 
 
-### Installation of Mongo replication set Mongo 
+## Installation of Mongo replicationset 
 
 Only install a replication set on worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than a `c1m1` machine can offer
 
-#### Native
+#### Native deployment
 For native mongodb replication setup look at https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
 
 #### Kubernetes
@@ -112,13 +116,11 @@ for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -
 
 Open the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
 
-Then open a mongo shell to one one of the instances from a machine with a YSCB benchmark or mongo shell installed. For example you cam use predefined YCSB container
+Then open a mongo shell to one one of the instances from a machine on which a mongo shell is installed. For example you cam use a predefined mongodb container
 
 ```
-docker run -it decomads/ycsb
-root@06fd91ef3dca:/# cd /root
-root@06fd91ef3dca:~# cd YCSB
-root@06fd91ef3dca:~/YCSB# mongo -host 172.17.13.44
+docker run -it mongo
+root@06fd91ef3dca:~/YCSB# mongo -host <IP of one of the worker nodes>
 MongoDB shell version: 3.2.4
 connecting to: 172.17.13.44:27017/test
 Server has startup warnings:
@@ -181,6 +183,10 @@ And copy the content from the rs-initiate command in the command line of the mon
 ...         }
 ...
 ... });
+
+
+RSO PRIMARY>
+
 ```
 
 #### Docker only 
