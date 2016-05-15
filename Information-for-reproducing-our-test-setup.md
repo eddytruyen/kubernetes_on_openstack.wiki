@@ -224,7 +224,7 @@ Then install the master. Execute `kubernetes_on_openstack/kubernetes-docker-mult
 
 To add a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-worker.sh` as root
 
-The latest stable release of kubernetes is 1.2.4, but there is a serious bug in that version such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
+At the time of writing this, the latest stable release of kubernetes is 1.2.4, but there is a serious bug in the hyperkube binary that we use for setting up the kubernetes cluster.  That's why we test a more stable version of Kubernetes: v1.1.7, which is the last major release of version 1.1 Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers#bug-in-kubernetes-123
 
 To get an overview of the nodes execute the `kubectl get nodes` command:
 ```
