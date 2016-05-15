@@ -1,14 +1,14 @@
 # Overview of our testbed
 
-We have three mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster and as the baseline a natively deployed mongo replication set.
+We have three mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster and as the baseline a natively deployed mongo replication set. 
 We have a benchmark instance that runs various workloads across these different three clusters. 
 
 # Summary of topology requirements
-It is important that in the topology of each cluster, the different openstack instances run on different physical machines. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark. 
+It is important that in the topology of each cluster, the different openstack instances run on different physical machines, called droplets. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark. 
 
-It is also important that differernt clusters are scheduled on the same set of droplets to ensure a fair comparison.
+It is also important that different clusters are scheduled on the same set of droplets to ensure a fair comparison.
 
-To check that the topology meets these criteria, we have used the following nova commands to ensure that different workers, cluster masters and ycsb benchmark machines run on different hosts. These nova commands require admin rights or the administrator of the openstack cloud needs to associate user rights to these commands.
+To check that the topology meets these 2 criteria, we have used the following nova commands to ensure that different workers, and benchmark machines run on different hosts. These nova commands require admin rights or the administrator of the openstack cloud needs to associate user rights to these commands.
 
 ```
 nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c8m8 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet4 kube-master
@@ -26,7 +26,6 @@ nova show ycsb-2 | grep OS-EXT-SRV-ATTR:host
 ```
 
 
-
 ```
 for i in `seq 1 4`; do echo $i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:host; done
 ```
@@ -34,14 +33,14 @@ for i in `seq 1 4`; do echo $i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:
 
 # Overview of the clusters
 
-We have a **Kubernetes** cluster with one master instance and 4 worker instances. These instances are all deployed on differrent physical machines, called droplets, of the underlying openstack cloud (see next section).  These instances are of different flavors.
+## Kubernetes cluster
+
+We have a Kubernetes cluster with one master instance and 4 worker instances. Worker instances run on differrent physical machines, called droplets, of the underlying openstack cloud (see above section).  
+We have chosen to place the cluster master not on an additional separate droplet to ensure a fair comparison with the baseline version that only requires as many droplets as there are mongodb processes in the replication set:  
 
 ```
 $ nova show kube-master | grep OS-EXT-SRV-ATTR:host
 | OS-EXT-SRV-ATTR:host                 | droplet2   
-nova show kube-master | grep flavor
-| flavor                               | c2m4
-
 eddy@durden ~
 $ for i in `seq 1 4`;do echo kube-worker-$i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:host; done
 kube-worker-1
@@ -52,6 +51,37 @@ kube-worker-3
 | OS-EXT-SRV-ATTR:host                 | droplet8                                                                   |
 kube-worker-4
 | OS-EXT-SRV-ATTR:host                 | droplet6 
+``
+
+The kube-master and different kube-workers are of different flavors. Possible flavors are 
+
+```
+$ nova flavor-list
++--------------------------------------+----------+-----------+------+-----------+------+-------+-------------+-----------+
+| ID                                   | Name     | Memory_MB | Disk | Ephemeral | Swap | VCPUs | RXTX_Factor | Is_Public |
++--------------------------------------+----------+-----------+------+-----------+------+-------+-------------+-----------+
+| 0823ef95-10e0-43bf-a1dd-82665adf0f23 | c4m4     | 4096      | 50   | 0         |      | 4     | 1.0         | True      |
+| 268799d5-25c2-411b-9003-164d56b42d44 | c4m2     | 2048      | 50   | 0         |      | 4     | 1.0         | True      |
+| 4f890fbd-f3e3-40d5-becc-b61f2907f398 | c1m0.5   | 512       | 50   | 0         |      | 1     | 1.0         | True      |
+| 821ffeb0-6053-4bce-99f6-34cc1edc798d | c8m8     | 8192      | 50   | 0         |      | 8     | 1.0         | True      |
+| 8bf0abf7-dd05-4977-962a-530fd09362cf | c4m8     | 8192      | 50   | 0         |      | 4     | 1.0         | True      |
+| 9fe510d9-ed80-4fbf-9f01-fd2e8aedf9b5 | c16m8    | 8192      | 50   | 0         |      | 16    | 1.0         | True      |
+| a1d6990c-456b-43ac-8ca0-79724f24aa84 | c16m16   | 16384     | 50   | 0         |      | 16    | 1.0         | True      |
+| a5266331-5df2-4afb-b1cc-d1f9a7de574c | c2m2     | 2048      | 50   | 0         |      | 2     | 1.0         | True      |
+| a9b23cac-7522-40e7-aa72-8d0ca61ea6f9 | c1m1     | 1024      | 50   | 0         |      | 1     | 1.0         | True      |
+| a9ca9d16-ee1e-4dd5-b828-f3a21a75ddeb | c1m0.5d1 | 512       | 1    | 0         |      | 1     | 1.0         | True      |
+| b621a791-234b-4f79-ad57-b335f109777a | c8m16    | 16384     | 50   | 0         |      | 8     | 1.0         | True      |
+| ee1500d0-ee92-4640-9186-308ac46d410f | c2m4     | 4096      | 50   | 0         |      | 2     | 1.0         | True      |
+| fb8f592d-c13c-4f08-b621-bde134d175e5 | c8m32    | 32768     | 50   | 0         |      | 8     | 1.0         | True      |
++--------------------------------------+----------+-----------+------+-----------+------+-------+-------------+-----------+
+```
+
+We have configured flavors for the Kubernetes cluster instances as follows:
+
+```
+nova show kube-master | grep flavor
+| flavor                               | c2m4
+
 
 $ for i in `seq 1 4`;do echo kube-worker-$i; nova show kube-worker-$i | grep flavor;  done    kube-worker-1
 | flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
@@ -63,9 +93,17 @@ kube-worker-4
 | flavor                               | c1m1 (a9b23cac-7522-40e7-aa72-8d0ca61ea6f9) 
 
 ```
-We have a **Docker Swarm** cluster with one master instance and 4 worker instances. To achieve the most fair comparison with the Kubernetes cluster, that the instances are deployed on the same set of physical machines as the Kubernetes instances:
+
+## Docker Swarm cluster
+
+We have a Docker Swarm* cluster with one master instance and 4 worker instances. To achieve the most fair comparison with the Kubernetes cluster, these instances are configured in exactly the same manner as the kubernetes cluster.
+For example, they are deployed on the same set of physical machines as the Kubernetes instances:
 
 ```
+eddy@durden ~
+$ nova show docker-master | grep OS-EXT-SRV-ATTR:host
+| OS-EXT-SRV-ATTR:host                 | droplet2  
+
 eddy@durden ~
 $ for i in `seq 1 4`; do nova show docker-worker-$i | grep OS-EXT-SRV-ATTR:host; done
 | OS-EXT-SRV-ATTR:host                 | droplet5                                                     |
@@ -74,7 +112,10 @@ $ for i in `seq 1 4`; do nova show docker-worker-$i | grep OS-EXT-SRV-ATTR:host;
 | OS-EXT-SRV-ATTR:host                 | droplet6                                                     |
 
 ```
-As a base line we have a replication set of **native mongodb **instances deployed on separate openstack instances. Again they are deployed on the same set of droplets and these instances have the same flavors.
+
+## Native Mongodb cluster
+
+As a base line we have a replication set of **native mongodb **instances deployed on separate openstack instances. Again they are deployed on the same set of droplets as the worker from the other clusters and have the same flavor configuration:
 
 ```
 $ for i in `seq 1 4`; do echo mongodb-$i; nova show mongodb-$i | grep flavor; done
@@ -105,6 +146,8 @@ mongodb-4
 | OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet6.cs.kuleuven.be.                                     |
 | hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04e4b     |
 ```
+
+## Single Docker Instance
 
 We have also an instance with only Docker installed on top of it:
 
@@ -182,6 +225,49 @@ Then install the master. Execute `kubernetes_on_openstack/kubernetes-docker-mult
 To add a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-worker.sh` as root
 
 The latest stable release of kubernetes is 1.2.4, but there is a serious bug in that version such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
+
+To get an overview of the nodes execute the `kubectl get nodes` command:
+```
+ubuntu@kube-master:~$ kubectl get nodes
+NAME            STATUS    AGE
+kube-master     Ready     14h
+kube-worker-1   Ready     14h
+kube-worker-2   Ready     14h
+kube-worker-3   Ready     13h
+kube-worker-4   Ready     13h
+```
+To get all application services deployed, execute `kubectl get services`
+```
+ubuntu@kube-master:~$ kubectl get services -l name=mongo -o yaml
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: 2016-05-14T12:50:28Z
+    labels:
+      name: mongo
+    name: mongo
+    namespace: default
+    resourceVersion: "722"
+    selfLink: /api/v1/namespaces/default/services/mongo
+    uid: 6f852b33-19d2-11e6-97d9-fa163e1fdbb4
+  spec:
+    clusterIP: 10.0.0.27
+    ports:
+    - nodePort: 32109
+      port: 27017
+      protocol: TCP
+      targetPort: 27017
+    selector:
+      name: mongo
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+kind: List
+metadata: {}
+```
 
 ## Installation of docker swarm machines
 
@@ -274,7 +360,7 @@ We distinguish between two experiments. In the first experiment we deploy a sing
 
 
 ## Deployment of one mongodb process
-We use the openstach instances with flavor `c1m1` for running this type of process.
+We use the openstack instances with flavor `c1m1` for running this type of process.
 
 #### Native deployment
 On instance `mongodb-4`, execute `kubernetes_on_openstack/mongo_native/mongodb_install`.
@@ -546,7 +632,7 @@ root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordco
 
 #### Surviving reboots
 
-The kubernetes version deployed is setup to restart itself after a reboot. But this does not always happen unfortunately.
+The kubernetes version deployed is setup to restart itself after a reboot. But this does not always happen correcly unfortunately.
 In that case you'll need to clean out all docker containers and other devices and reinstall the master or worker. The list of commands below typically do the job.
 
 Note that the juju provided cluster https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju is a highly available setup of kubernetes that is designed from the ground up to better support multi-node kubernetes deployments in real distributed systems where nodes come and go.
@@ -571,9 +657,10 @@ cd /home/ubuntu/kubernetes_on_openstack
 
 ### Troubleshooting Docker Swarm
 
-The Docker Swarm scheduler often replies that it cannot find a matching node for a certain container. 
-Also it is more difficult to enforce that a certain mongodb container is deployed on a specfic node. 
-The replication set instances should be deployed on docker-worker-1 to -3 because they have flavor `c2m2`
+The Docker Swarm scheduler often replies that it cannot find a matching node for a certain container even if there are only a few containers deployed with no explicit resource limits or requests.
+Also it is more difficult to enforce that a certain mongodb container is deployed on a specfic node because of the complexity of the filter  mechanism (there are too many filters and filters probably are not completely orthogonal to each other)
+
+For example, the replication set instances should be deployed on docker-worker-1 to -3 because they have flavor `c2m2`
 `
 When you first run the single mongodb container, the scheduler will report that it cannot deploy the third container of the replication set. 
 
