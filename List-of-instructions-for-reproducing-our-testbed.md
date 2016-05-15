@@ -598,7 +598,6 @@ Automated scripts for installing and configuring sysstat are available in direct
 First execute `./install_sysstat`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
 execute `./start_sysstat` and `./stop_sysstat`. respectively. 
 
-```
  
 Usage of sar for analysis of results
 http://bencane.com/2012/07/08/sar-sysstat-linux-performance-statistics-with-ease/
@@ -654,9 +653,9 @@ cd /var/lib
 umount docker/aufs
 rm -r docker
 cd /home/ubuntu/kubernetes_on_openstack
-./kubernetes-docker-multi-node-install-(master|worker).sh
+./dockerinstall
 ```
-A pre- and post-reboot script is provided in the kubernetes_on_openstack dir
+A pre- and post-reboot script is provided for the kubernetes cluster in the kubernetes_on_openstack dir, called `kubernetes-clean-install-pre-reboot.sh` and `kubernetes-clean-install-post-reboot.sh`
 
 ### Troubleshooting Kubernetes
 
