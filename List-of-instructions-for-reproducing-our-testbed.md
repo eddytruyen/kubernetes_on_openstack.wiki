@@ -628,12 +628,14 @@ root464 # cd /root/YCSB
 root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
 ```
 
-## Troubleshooting Kubernetes
+## Troubleshooting
 
-#### Surviving reboots
+### Surviving reboots
 
-The kubernetes version deployed is setup to restart itself after a reboot. But this does not always happen correcly unfortunately.
-In that case you'll need to clean out all docker containers and other devices and reinstall the master or worker. The list of commands below typically do the job.
+The kubernetes and Swarm cluster are setup for performance evaluation. To prevent comparing apples to oranges we have only set up the core version without any production-grade support such as dns services and continuous deployment. 
+
+An unfortunate consequence is that a cluster node does not always restart correctly after failures or reboots of openstack instances
+In that case you'll need to clean out all docker containers and other devices and reinstall the master or worker nodes by meand of a clean install.  The list of commands below typically do the job.
 
 Note that the juju provided cluster https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju is a highly available setup of kubernetes that is designed from the ground up to better support multi-node kubernetes deployments in real distributed systems where nodes come and go.
 
@@ -655,6 +657,10 @@ cd /home/ubuntu/kubernetes_on_openstack
 ./kubernetes-docker-multi-node-install-(master|worker).sh
 ```
 A pre- and post-reboot script is provided in the kubernetes_on_openstack dir
+
+### Troubleshooting Kubernetes
+
+See https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers#issues
 
 ### Troubleshooting Docker Swarm
 
