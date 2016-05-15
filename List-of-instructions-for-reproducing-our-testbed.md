@@ -1,8 +1,14 @@
-# For all machines
+# Overview of our testbed
 
-It is important that in the topology of each test setup, the different openstack instances run on different physical machines. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark.
+We have three mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster and as the baseline a natively deployed mongo replication set.
+We have a benchmark instance that runs various workloads across these different three clusters. 
 
-To ensure that the topology meets this criteria, we have used the following nova commands to ensure that different workers, cluster masters and ycsb benchmark machines run on different hosts. These nova commands require admin rights or the administrator of the openstack cloud needs to associate user rights to these commands.
+# Summary of topology requirements
+It is important that in the topology of each cluster, the different openstack instances run on different physical machines. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark. 
+
+It is also important that differernt clusters are scheduled on the same set of droplets to ensure a fair comparison.
+
+To check that the topology meets these criteria, we have used the following nova commands to ensure that different workers, cluster masters and ycsb benchmark machines run on different hosts. These nova commands require admin rights or the administrator of the openstack cloud needs to associate user rights to these commands.
 
 ```
 nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c8m8 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet4 kube-master
@@ -25,15 +31,132 @@ nova show ycsb-2 | grep OS-EXT-SRV-ATTR:host
 for i in `seq 1 4`; do echo $i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:host; done
 ```
 
-# Bootstrap from git
+
+# Overview of the clusters
+
+We have a **Kubernetes** cluster with one master instance and 4 worker instances. These instances are all deployed on differrent physical machines, called droplets, of the underlying openstack cloud (see next section).  These instances are of different flavors.
+
+```
+$ nova show kube-master | grep OS-EXT-SRV-ATTR:host
+| OS-EXT-SRV-ATTR:host                 | droplet2   
+nova show kube-master | grep flavor
+| flavor                               | c2m4
+
+eddy@durden ~
+$ for i in `seq 1 4`;do echo kube-worker-$i; nova show kube-worker-$i | grep OS-EXT-SRV-ATTR:host; done
+kube-worker-1
+| OS-EXT-SRV-ATTR:host                 | droplet2                                                                   |
+kube-worker-2
+| OS-EXT-SRV-ATTR:host                 | droplet5                                                                   |
+kube-worker-3
+| OS-EXT-SRV-ATTR:host                 | droplet8                                                                   |
+kube-worker-4
+| OS-EXT-SRV-ATTR:host                 | droplet6 
+
+$ for i in `seq 1 4`;do echo kube-worker-$i; nova show kube-worker-$i | grep flavor;  done    kube-worker-1
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
+kube-worker-2
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
+kube-worker-3
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
+kube-worker-4
+| flavor                               | c1m1 (a9b23cac-7522-40e7-aa72-8d0ca61ea6f9) 
+
+```
+We have a **Docker Swarm** cluster with one master instance and 4 worker instances. To achieve the most fair comparison with the Kubernetes cluster, that the instances are deployed on the same set of physical machines as the Kubernetes instances:
+
+```
+eddy@durden ~
+$ for i in `seq 1 4`; do nova show docker-worker-$i | grep OS-EXT-SRV-ATTR:host; done
+| OS-EXT-SRV-ATTR:host                 | droplet5                                                     |
+| OS-EXT-SRV-ATTR:host                 | droplet8                                                     |
+| OS-EXT-SRV-ATTR:host                 | droplet2                                                     |
+| OS-EXT-SRV-ATTR:host                 | droplet6                                                     |
+
+```
+As a base line we have a replication set of **native mongodb **instances deployed on separate openstack instances. Again they are deployed on the same set of droplets and these instances have the same flavors.
+
+```
+$ for i in `seq 1 4`; do echo mongodb-$i; nova show mongodb-$i | grep flavor; done
+mongodb-1
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
+mongodb-2
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
+mongodb-3
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
+mongodb-4
+| flavor                               | c1m1 (a9b23cac-7522-40e7-aa72-8d0ca61ea6f9)  
+
+$ for i in `seq 1 4`; do echo mongodb-$i; nova show mongodb-$i | grep host; done
+mongodb-1
+| OS-EXT-SRV-ATTR:host                 | droplet5                                                     |
+| OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet5.cs.kuleuven.be.                                     |
+| hostId                               | 961bec4d02d40f816c87e2e3d0956bbae7c51420dfaef3e53fb9e320     |
+mongodb-2
+| OS-EXT-SRV-ATTR:host                 | droplet8                                                     |
+| OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet8.cs.kuleuven.be.                                     |
+| hostId                               | fcf27cb656f6b1276d16f12c09f0107eaa55abb75efeeae7c67093d7     |
+mongodb-3
+| OS-EXT-SRV-ATTR:host                 | droplet2                                                     |
+| OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet2.cs.kuleuven.be.                                     |
+| hostId                               | 29ed2d8018847da1c7e60dfbee0ca64c7b5960e40960bccd2ab53a74     |
+mongodb-4
+| OS-EXT-SRV-ATTR:host                 | droplet6                                                     |
+| OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet6.cs.kuleuven.be.                                     |
+| hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04e4b     |
+```
+
+We have also an instance with only Docker installed on top of it:
+
+```
+eddy@durden ~
+$ nova show mongodb-docker | grep host
+| OS-EXT-SRV-ATTR:host                 | droplet6                                                     |
+| OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet6.cs.kuleuven.be.                                     |
+| hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04
+```
 
 
-Then install git on all these machines and clone the kubernetes_on_openstack project:
+## Summary of all instances:
+
+```
+$ nova list
++--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
+| ID                                   | Name            | Status | Task State | Power State | Networks                                |
++--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
+| 12dea1d7-357e-4912-b9be-b64c92c24025 | YCSB-2          | ACTIVE | -          | Running     | eddy_lab=172.17.13.212, 192.168.104.119 |
+| 11fdd56b-317e-4852-a4be-45e402c14bbb | docker-master   | ACTIVE | -          | Running     | eddy_lab=172.17.13.55                   |
+| 3d064832-209c-4b21-9e45-4eb4cb084f82 | docker-worker-1 | ACTIVE | -          | Running     | eddy_lab=172.17.13.49                   |
+| 7ab20626-d05c-4e6e-9370-ce86d67ede71 | docker-worker-2 | ACTIVE | -          | Running     | eddy_lab=172.17.13.50                   |
+| d61a609e-4698-452b-9039-0f1ed99e7147 | docker-worker-3 | ACTIVE | -          | Running     | eddy_lab=172.17.13.51                   |
+| 9e4247f4-a845-457f-8efe-67b866140bc9 | docker-worker-4 | ACTIVE | -          | Running     | eddy_lab=172.17.13.54                   |
+| a36ddb8d-3e6f-49d5-89a4-b975b026368f | kube-master     | ACTIVE | -          | Running     | eddy_lab=172.17.13.43                   |
+| c818bcee-d805-4b93-b6fd-47df521019ee | kube-worker-1   | ACTIVE | -          | Running     | eddy_lab=172.17.13.46                   |
+| b09f1f45-d75f-4e67-b43a-4776221281ca | kube-worker-2   | ACTIVE | -          | Running     | eddy_lab=172.17.13.44                   |
+| b17e1f7a-d755-440c-adbd-d4365e161d14 | kube-worker-3   | ACTIVE | -          | Running     | eddy_lab=172.17.13.45                   |
+| f5d7f4ef-155f-4fe6-ad29-07645531c2ad | kube-worker-4   | ACTIVE | -          | Running     | eddy_lab=172.17.13.47                   |
+| b4367482-15b4-4301-8e85-0c06e176311a | mongodb-1       | ACTIVE | -          | Running     | eddy_lab=172.17.13.172, 192.168.104.159 |
+| d58ed49b-0214-48ae-bd87-fb434683999e | mongodb-2       | ACTIVE | -          | Running     | eddy_lab=172.17.13.173, 192.168.104.108 |
+| bf78e461-b16c-45c9-abc6-883ed9daf876 | mongodb-3       | ACTIVE | -          | Running     | eddy_lab=172.17.13.48                   |
+| fc850854-f426-4785-9ff4-b68d38992798 | mongodb-4       | ACTIVE | -          | Running     | eddy_lab=172.17.13.52                   |
+| f0de6781-86f6-40f9-bdf6-a758570e3ae9 | mongodb-docker  | ACTIVE | -          | Running     | eddy_lab=172.17.13.53                   |
++--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
+```
+
+# Installation procedure of Clusters
+
+## Prerequisite actions on all machines
+
+Install git on all these machines and clone the kubernetes_on_openstack project:
 ```
 for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
 ```
 
-# Installation of kubernetes machines
+## Installation of kubernetes machines
+
+We have followed the procedure as explained in http://kubernetes.io/docs/getting-started-guides/docker-multinode/.
+
+To automate the procedure, we have provided some scripts in the kubernetes_on_openstack directory
 
 For all the kubernetes machines: login as root, add to the .bashrc file in /root  the following environement variables
 
@@ -60,139 +183,148 @@ To add a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-no
 
 The latest stable release of kubernetes is 1.2.4, but there is a serious bug in that version such that cpu utilization is always 100% procent. That's why we test a more stable version of Kubernetes: v1.1.7. Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers.
 
+## Installation of docker swarm machines
 
-# Installation of only-docker machines
+A good tutorial to setup docker Swarm is the following: https://www.upcloud.com/support/how-to-configure-docker-swarm/
 
-For all the docker instances: execute `~/kubernetes_on_openstack/dockerinstall` as root
+On the master node, export an environment variable of MASTER_IP in .bashrc. This variable is the IP address of the master
+Then to install the master (called Swarm manager), first install docker-engine: `~/kubernetes_on_openstack/dockerinstaller`. Then execute `~/kubernetes_on_openstack/swarm-installmanager.sh`
+
+Then to install the worker instances, login in each instance. Export the environment variable MASTER_IP pointing to the master address. Also export the environment variable CONSUL_IP pointing to the same pointer address
+First install docker-engine `~/kubernetes_on_openstack/dockerinstaller`. Then execute `~/kubernetes_on_openstack/swarm-installworker.sh` 
+
+Run the `docker info` command to get an overview of the swarm nodes:
+
+```
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 info
+Containers: 8
+ Running: 4
+ Paused: 0
+ Stopped: 4
+Images: 4
+Server Version: swarm/1.2.2
+Role: primary
+Strategy: spread
+Filters: constraint
+Nodes: 4
+ docker-worker-1: 172.17.13.49:2375
+  └ ID: GACJ:Y6DF:AFTQ:3ZQP:IY5N:ZGMF:7FKQ:2JNJ:KNGS:GS43:4YHJ:VO3V
+  └ Status: Healthy
+  └ Containers: 2
+  └ Reserved CPUs: 0 / 2
+  └ Reserved Memory: 0 B / 2.053 GiB
+  └ Labels: NodeIP=172.17.13.49, executiondriver=, kernelversion=3.13.0-86-generic, operatingsystem=Ubuntu 14.04.4 LTS, storagedriver=aufs
+  └ Error: (none)
+  └ UpdatedAt: 2016-05-14T23:46:35Z
+  └ ServerVersion: 1.11.1
+ docker-worker-2: 172.17.13.50:2375
+  └ ID: A3NH:N4ZN:FD3T:FDVE:MN5Q:SBNY:4DTM:3S7E:YVVO:UZZQ:4POW:OCLI
+  └ Status: Healthy
+  └ Containers: 2
+  └ Reserved CPUs: 0 / 2
+  └ Reserved Memory: 0 B / 2.053 GiB
+  └ Labels: NodeIP=172.17.13.50, executiondriver=, kernelversion=3.13.0-86-generic, operatingsystem=Ubuntu 14.04.4 LTS, storagedriver=aufs
+  └ Error: (none)
+  └ UpdatedAt: 2016-05-14T23:46:17Z
+  └ ServerVersion: 1.11.1
+ docker-worker-3: 172.17.13.51:2375
+  └ ID: RD46:INYA:5GVJ:VIGP:AH6M:ARZL:VHVM:TX5J:LFQU:WFIK:MVKH:2VHK
+  └ Status: Healthy
+  └ Containers: 2
+  └ Reserved CPUs: 0 / 2
+  └ Reserved Memory: 0 B / 2.053 GiB
+  └ Labels: NodeIP=172.17.13.51, executiondriver=, kernelversion=3.13.0-86-generic, operatingsystem=Ubuntu 14.04.4 LTS, storagedriver=aufs
+  └ Error: (none)
+  └ UpdatedAt: 2016-05-14T23:45:44Z
+  └ ServerVersion: 1.11.1
+ docker-worker-4: 172.17.13.54:2375
+  └ ID: IF23:72UR:6GVE:AFKO:X2SD:UU2P:YCVE:LU5V:3NE3:AJ5T:TA3Z:3DDJ
+  └ Status: Healthy
+  └ Containers: 2
+  └ Reserved CPUs: 0 / 1
+  └ Reserved Memory: 0 B / 1.019 GiB
+  └ Labels: NodeIP=172.17.13.54, executiondriver=, kernelversion=3.13.0-86-generic, operatingsystem=Ubuntu 14.04.4 LTS, storagedriver=aufs
+  └ Error: (none)
+  └ UpdatedAt: 2016-05-14T23:46:27Z
+  └ ServerVersion: 1.11.1
+Plugins:
+ Volume:
+ Network:
+Kernel Version: 3.13.0-86-generic
+Operating System: linux
+Architecture: amd64
+CPUs: 7
+Total Memory: 7.177 GiB
+Name: 9d3f413b0ddd
+Docker Root Dir:
+Debug mode (client): false
+Debug mode (server): false
+WARNING: No kernel memory limit support 
+```
+
+
+## Installation of only-docker machines
+
+For all the docker instances: execute `~/kubernetes_on_openstack/dockerinstall`.
 
 
 # The Mongodb case
 
-## Deployment of one mongodb instance
+We distinguish between two experiments. In the first experiment we deploy a single mongodb process without replication  on a single node within each of the three different clusters. We also deploy a mongodb process on the `mongodb-docker` instance.  In the second experiment we deploy a replication set in the three cluster setups.
+
+
+## Deployment of one mongodb process
+We use the openstach instances with flavor `c1m1` for running this type of process.
 
 #### Native deployment
-For all the native mongodb instances: execute `kubernetes_on_openstack/mongo_native/mongodb_install`.
+On instance `mongodb-4`, execute `kubernetes_on_openstack/mongo_native/mongodb_install`.
 
 Adapt the `/etc/mongod.conf` file as indicated at the top page of https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Performance-evaluation-of-Kubernetes:-the-mongodb-case
 
-restart the mongodb database
-
-`sudo service mongod restart`
+Restart the mongodb database: `sudo service mongod restart`
 
 
 #### Deployment in Docker 
-For each docker worker: execute the following docker command
+On instance `mongodb-docker`, execute the following docker command
 
 ```
 sudo docker run -p 27017:27017 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
 
 
-
 #### Deployment in Kubernetes
-For mongodb pods: execute the following commands
+On instance `kube-master`, execute the following commands
 
 ```
 cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
-kubect label node <name of worker node> mongodbHost="true"
+kubect label node kube-worker-4 mongodbHost="true"
 kubectl create -f mongo-service.yaml
 kubectl create -f mongodb_hostPathVolume.yaml
 ```
+#### Deployment in Docker Swarm
+On instance `docker-master` execute the following commands
 
+```
+ docker -H ${MASTER_IP}:4000 run -p 27017:27017  --cpu-shares=1 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4  --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+```
 
 ## Deployment of a mongo replication set 
 
-Only install a replication set on worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than a `c1m1` machine can offer
+We install a replication set on three worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than three `c1m1` machine could offer
 
 #### Native deployment
-For native mongodb replication setup look at https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
+For the native mongodb replication setup, instructions are provided here: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
 
-#### Deployment in Docker
-
-On each worker node run the following command
-
-```
-sudo docker run -p 27017:27017 --name mongo-worker-1 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
-```
-Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
-
-Then open a mongo shell to one one of the instances from a machine on which a mongo shell is installed. For example you can run a predefined mongodb container
-
-```
-docker run -it mongo bash
-root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
-MongoDB shell version: 3.2.4
-connecting to: 172.17.13.44:27017/test
-Server has startup warnings:
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
-> 
-```
-
-And copy the content from the rs-initiate command in the command line of the mongo shell
-
-```
->rs.initiate({
-...      "_id" : "rs0",
-...      "version" : 1,
-...      "members" : [
-...           {
-...                "_id" : 0,
-...                "host" : "172.17.13.46",
-...                "priority" : 1,
-...                "arbiterOnly" : false,
-...                "buildIndexes" : true,
-...                "hidden" : false,
-...                "slaveDelay" : NumberLong(0),
-...                "votes" : 1
-...           },
-...           {
-...                "_id" : 1,
-...                "host" : "172.17.13.44",
-...                "priority" : 1,
-...                "arbiterOnly" : false,
-...                "buildIndexes" : true,
-...                "hidden" : false,
-...                "slaveDelay" : NumberLong(0),
-...                "votes" : 1
-...
-...           },
-...           {
-...                "_id" : 2,
-...                "host" : "172.17.13.45",
-...                "priority" : 1,
-...                "arbiterOnly" : false,
-...                "buildIndexes" : true,
-...                "hidden" : false,
-...                "slaveDelay" : NumberLong(0),
-...                "votes" : 1
-...           }
-...      ],
-...      "settings" : {
-...               "chainingAllowed" : true,
-...               "heartbeatIntervalMillis" : 2000,
-...               "heartbeatTimeoutSecs" : 10,
-...               "electionTimeoutMillis" : 10000
-...         }
-...
-... });
-
-
-RSO PRIMARY>
-
-```
+Deploy these three mongodb process on `mongodb-1`, `mongodb-3` and `mongodb-3` 
 
 
 
 #### Deployment in Kubernetes
-Execute the following commands
+The replication set will be deployed on instances `kube-worker-1`, 
+kube-worker-2`and `kube-worker-3`. 
+
+
+To do this, execute the following commands on instance `kube-master`:
 
 ```
 cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
@@ -201,9 +333,9 @@ for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -
 ```
 
 
-Open the file `rs-initiate-command-Containerport` and modify the host fields to the IP addresses of your worker nodes. 
+Open the file `rs-initiate-command-Containerport` in that directory and modify the host fields to the IP addresses of your worker nodes. 
 
-Then open a mongo shell to one one of the instances from a machine on which a mongo shell is installed. For example you can run a predefined mongodb container
+Then open a mongo shell to one one of the instances 
 
 ```
 docker run -it mongo bash
@@ -275,6 +407,96 @@ And copy the content from the rs-initiate command in the command line of the mon
 RSO PRIMARY>
 
 ```
+
+#### Deployment in Swarm
+
+The replication set will be deployed on instances `docker-worker-1`, `docker-worker-2` and `docker-worker 3`.
+
+To do this run on `docker-master` the following commands.
+```
+docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worker-1 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+
+docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worker-2 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+
+docker -H ${MASTER_IP}:4000 run -p 27017:27017 --c --name mongo-worker-3 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+
+```
+Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-worker-1`, `docker-worker-2` and `docker-worker-3`
+
+Then open a mongo shell:
+
+```
+docker run -it mongo bash
+root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
+MongoDB shell version: 3.2.4
+connecting to: 172.17.13.44:27017/test
+Server has startup warnings:
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+> 
+```
+
+And copy the content from the rs-initiate command in the command line of the mongo shell
+
+```
+>rs.initiate({
+...      "_id" : "rs0",
+...      "version" : 1,
+...      "members" : [
+...           {
+...                "_id" : 0,
+...                "host" : "172.17.13.49",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           },
+...           {
+...                "_id" : 1,
+...                "host" : "172.17.13.50",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...
+...           },
+...           {
+...                "_id" : 2,
+...                "host" : "172.17.13.51",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           }
+...      ],
+...      "settings" : {
+...               "chainingAllowed" : true,
+...               "heartbeatIntervalMillis" : 2000,
+...               "heartbeatTimeoutSecs" : 10,
+...               "electionTimeoutMillis" : 10000
+...         }
+...
+... });
+
+
+RSO PRIMARY>
+
+```
+
+
 
 #### Installing resource consumption metrics suite at the machines
 
@@ -286,18 +508,9 @@ sudo apt-get install sysstat
 How to configure this package can be found here: http://www.leonardoborda.com/blog/how-to-configure-sysstatsar-on-ubuntudebian/
 
 
-Automated scripts for installing and configuring sysstat are available in the code repository.
+Automated scripts for installing and configuring sysstat are available in directory kubernetes_on_openstack 
 First execute `./install_sysstat`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
 execute `./start_sysstat` and `./stop_sysstat`. respectively. 
-
-Or:
-
-```
-for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i; ssh -tA ubuntu@172.17.13.$i 'cd kubernetes_on_openstack; ./install_sysstat; sudo su; ./configure_sysstat'; done
-
-for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i; ssh -tA ubuntu@172.17.13.$i 'cd kubernetes_on_openstack; ./start_sysstat'; done
-
-for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i; ssh -tA ubuntu@172.17.13.$i 'cd kubernetes_on_openstack; ./stop_sysstat'; done
 
 ```
  
@@ -307,6 +520,10 @@ http://bencane.com/2012/07/08/sar-sysstat-linux-performance-statistics-with-ease
 Use `sar -r ` and `sar` for memory and cpu utilisation stats, respectively
 
 ## Installing and running the YCSB benchmark
+
+On instance YCSB-2 you can install the YCSB java source code, or you can deploy a docker container.
+
+Java source code: 
 
 ```
 git clone https://github.com/brianfrankcooper/YCSB.git
@@ -325,7 +542,7 @@ root464 # cd /root/YCSB
 root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
 ```
 
-### Troubleshooting
+### Troubleshooting Kubernetes
 
 #### Surviving reboots
 
@@ -351,6 +568,61 @@ rm -r docker
 cd /home/ubuntu/kubernetes_on_openstack
 ./kubernetes-docker-multi-node-install-(master|worker).sh
 ```
+
+### Troubleshooting Docker Swarm
+
+The Docker Swarm scheduler often replies that it cannot find a matching node for a certain container. 
+Also it is more difficult to enforce that a certain mongodb container is deployed on a specfic node. 
+The replication set instances should be deployed on docker-worker-1 to -3 because they have flavor `c2m2`
+`
+When you first run the single mongodb container, the scheduler will report that it cannot deploy the third container of the replication set. 
+
+```
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worker-3 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+docker: Error response from daemon: no resources available to schedule container.
+```
+
+To resolve this, you have to stop the single mongodb container. 
+
+```
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS              PORTS                           NAMES
+5fbc3c4067bc        mongo:3.2.4         "/entrypoint.sh --rep"   57 seconds ago       Up 56 seconds       172.17.13.51:27017->27017/tcp   docker-worker-3/mongo-worker-2
+ae6a895d9bd5        mongo:3.2.4         "/entrypoint.sh --rep"   About a minute ago   Up About a minute   172.17.13.49:27017->27017/tcp   docker-worker-1/mongo-worker-1
+292a7aeaba63        mongo:3.2.4         "/entrypoint.sh --log"   3 minutes ago        Up 3 minutes        172.17.13.50:27017->27017/tcp   docker-worker-2/some-mongo
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 stop 292a7aeaba63
+292a7aeaba63
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 rm 292a7aeaba63
+292a7aeaba63
+```
+
+Then run the third container. 
+
+```
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worker-3 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+7de438a24010e86c92d6ab72d523f324340d3ba6b3cd351fac01e4cdc1592761
+
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                           NAMES
+7de438a24010        mongo:3.2.4         "/entrypoint.sh --rep"   10 seconds ago      Up 9 seconds        172.17.13.50:27017->27017/tcp   docker-worker-2/mongo-worker-3
+5fbc3c4067bc        mongo:3.2.4         "/entrypoint.sh --rep"   2 minutes ago       Up 2 minutes        172.17.13.51:27017->27017/tcp   docker-worker-3/mongo-worker-2
+ae6a895d9bd5        mongo:3.2.4         "/entrypoint.sh --rep"   2 minutes ago       Up 2 minutes        172.17.13.49:27017->27017/tcp   docker-worker-1/mongo-worker-1
+```
+
+Finally run again the single mongodb container.
+
+```
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 run -p 27017:27017  --name some-mongo -v /data/db:/data/db -d mongo:3.2.4  --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+91776fc474e74802e5da7d8ff849d749d641bca76b784c2fdf17d540ead95917
+ubuntu@docker-master:~$ docker -H ${MASTER_IP}:4000 ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS              PORTS                           NAMES
+91776fc474e7        mongo:3.2.4         "/entrypoint.sh --log"   6 seconds ago        Up 5 seconds        172.17.13.54:27017->27017/tcp   docker-worker-4/some-mongo
+7de438a24010        mongo:3.2.4         "/entrypoint.sh --rep"   About a minute ago   Up About a minute   172.17.13.50:27017->27017/tcp   docker-worker-2/mongo-worker-3
+5fbc3c4067bc        mongo:3.2.4         "/entrypoint.sh --rep"   3 minutes ago        Up 3 minutes        172.17.13.51:27017->27017/tcp   docker-worker-3/mongo-worker-2
+ae6a895d9bd5        mongo:3.2.4         "/entrypoint.sh --rep"   3 minutes ago        Up 3 minutes        172.17.13.49:27017->27017/tcp   docker-worker-1/mongo-worker-1
+```
+
+
 
 
 
