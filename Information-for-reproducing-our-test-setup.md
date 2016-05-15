@@ -147,42 +147,17 @@ mongodb-4
 | hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04e4b     |
 ```
 
-## Replication set of three Docker-only instances of flavor x2m2 and one Docker-only instance of flavor c1m1
+## Replication set of three Docker-only instances of flavor c2m2 and one Docker-only instance of flavor c1m1
 
-```
-eddy@durden ~
-$ nova show mongodb-docker | grep host
-| OS-EXT-SRV-ATTR:host                 | droplet6                                                     |
-| OS-EXT-SRV-ATTR:hypervisor_hostname  | droplet6.cs.kuleuven.be.                                     |
-| hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04
-```
+To do 
+
+## Juju-provided kubernetes cluster
+
+To do
 
 
 ## Summary of all instances:
-
-```
-$ nova list
-+--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
-| ID                                   | Name            | Status | Task State | Power State | Networks                                |
-+--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
-| 12dea1d7-357e-4912-b9be-b64c92c24025 | YCSB-2          | ACTIVE | -          | Running     | eddy_lab=172.17.13.212, 192.168.104.119 |
-| 11fdd56b-317e-4852-a4be-45e402c14bbb | docker-master   | ACTIVE | -          | Running     | eddy_lab=172.17.13.55                   |
-| 3d064832-209c-4b21-9e45-4eb4cb084f82 | docker-worker-1 | ACTIVE | -          | Running     | eddy_lab=172.17.13.49                   |
-| 7ab20626-d05c-4e6e-9370-ce86d67ede71 | docker-worker-2 | ACTIVE | -          | Running     | eddy_lab=172.17.13.50                   |
-| d61a609e-4698-452b-9039-0f1ed99e7147 | docker-worker-3 | ACTIVE | -          | Running     | eddy_lab=172.17.13.51                   |
-| 9e4247f4-a845-457f-8efe-67b866140bc9 | docker-worker-4 | ACTIVE | -          | Running     | eddy_lab=172.17.13.54                   |
-| a36ddb8d-3e6f-49d5-89a4-b975b026368f | kube-master     | ACTIVE | -          | Running     | eddy_lab=172.17.13.43                   |
-| c818bcee-d805-4b93-b6fd-47df521019ee | kube-worker-1   | ACTIVE | -          | Running     | eddy_lab=172.17.13.46                   |
-| b09f1f45-d75f-4e67-b43a-4776221281ca | kube-worker-2   | ACTIVE | -          | Running     | eddy_lab=172.17.13.44                   |
-| b17e1f7a-d755-440c-adbd-d4365e161d14 | kube-worker-3   | ACTIVE | -          | Running     | eddy_lab=172.17.13.45                   |
-| f5d7f4ef-155f-4fe6-ad29-07645531c2ad | kube-worker-4   | ACTIVE | -          | Running     | eddy_lab=172.17.13.47                   |
-| b4367482-15b4-4301-8e85-0c06e176311a | mongodb-1       | ACTIVE | -          | Running     | eddy_lab=172.17.13.172, 192.168.104.159 |
-| d58ed49b-0214-48ae-bd87-fb434683999e | mongodb-2       | ACTIVE | -          | Running     | eddy_lab=172.17.13.173, 192.168.104.108 |
-| bf78e461-b16c-45c9-abc6-883ed9daf876 | mongodb-3       | ACTIVE | -          | Running     | eddy_lab=172.17.13.48                   |
-| fc850854-f426-4785-9ff4-b68d38992798 | mongodb-4       | ACTIVE | -          | Running     | eddy_lab=172.17.13.52                   |
-| f0de6781-86f6-40f9-bdf6-a758570e3ae9 | mongodb-docker  | ACTIVE | -          | Running     | eddy_lab=172.17.13.53                   |
-+--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
-```
+To do
 
 # Installation procedure of clusters
 
