@@ -147,9 +147,7 @@ mongodb-4
 | hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04e4b     |
 ```
 
-## Single Docker Instance
-
-We have also an instance with only Docker installed on top of it:
+## Replication set of three Docker-only instances of c2m2 and one Docker-only instance of c1m1
 
 ```
 eddy@durden ~
@@ -269,7 +267,7 @@ kind: List
 metadata: {}
 ```
 
-## Installation of docker swarm machines
+## Installation of Docker Swarm cluster
 
 A good tutorial to setup docker Swarm is the following: https://www.upcloud.com/support/how-to-configure-docker-swarm/
 
@@ -424,7 +422,7 @@ Deploy these three mongodb process on `mongodb-1`, `mongodb-3` and `mongodb-3`
 
 #### Deployment in Kubernetes
 The replication set will be deployed on instances `kube-worker-1`, 
-kube-worker-2`and `kube-worker-3`. 
+`kube-worker-2`and `kube-worker-3`. 
 
 To do this, execute the following commands on instance `kube-master`:
 
@@ -435,7 +433,7 @@ for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -
 ```
 
 
-Open the file `rs-initiate-command-Containerport` in that directory and modify the host fields to the IP addresses of your worker nodes. 
+Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `kube-worker-1`, `kube-worker-2` and `kube-worker-3`
 
 Then open a mongo shell to one one of the instances 
 
@@ -518,80 +516,9 @@ for i in `seq 1 3`; do export j=`expr $i + 2`; kubectl label node juju-worker-$j
 for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
 ```
 
-Open the file `rs-initiate-command-Containerport` in that directory and modify the host fields to the IP addresses of your worker nodes. 
+Also open the file `rs-initiate-command-Containerport` in directory kubernetes_on_openstack\kube-yaml=files=of-services\mongo\replicationset` and modify the host fields to the IP addresses of your worker nodes. 
 
-Then open a mongo shell to one one of the instances 
-
-```
-docker run -it mongo bash
-root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
-MongoDB shell version: 3.2.4
-connecting to: 172.17.13.44:27017/test
-Server has startup warnings:
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
-2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
-2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
-> 
-```
-
-And copy the content from the rs-initiate command in the command line of the mongo shell
-
-```
->rs.initiate({
-...      "_id" : "rs0",
-...      "version" : 1,
-...      "members" : [
-...           {
-...                "_id" : 0,
-...                "host" : "172.17.13.60",
-...                "priority" : 1,
-...                "arbiterOnly" : false,
-...                "buildIndexes" : true,
-...                "hidden" : false,
-...                "slaveDelay" : NumberLong(0),
-...                "votes" : 1
-...           },
-...           {
-...                "_id" : 1,
-...                "host" : "172.17.13.61",
-...                "priority" : 1,
-...                "arbiterOnly" : false,
-...                "buildIndexes" : true,
-...                "hidden" : false,
-...                "slaveDelay" : NumberLong(0),
-...                "votes" : 1
-...
-...           },
-...           {
-...                "_id" : 2,
-...                "host" : "172.17.13.62",
-...                "priority" : 1,
-...                "arbiterOnly" : false,
-...                "buildIndexes" : true,
-...                "hidden" : false,
-...                "slaveDelay" : NumberLong(0),
-...                "votes" : 1
-...           }
-...      ],
-...      "settings" : {
-...               "chainingAllowed" : true,
-...               "heartbeatIntervalMillis" : 2000,
-...               "heartbeatTimeoutSecs" : 10,
-...               "electionTimeoutMillis" : 10000
-...         }
-...
-... });
-
-
-RSO PRIMARY>
-
-```
+Then open a mongo shell to one one of the instances and copy and paste the rs-initiate-command there in the same way as above
 
 
 #### Deployment in Swarm
