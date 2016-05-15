@@ -1,7 +1,7 @@
 # Overview of our test setup
 
 We have five mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster, a replication set based on separate mongodb containers, a highly-available and highly automated kubernetes cluster, and as the baseline a natively deployed mongo replication set. 
-We have a benchmark instance that runs various workloads across these different three clusters. 
+We have a benchmark instance that runs various workloads across these different five clusters. 
 
 # Summary of topology requirements
 It is important that in the topology of each cluster, the different openstack instances run on different physical machines, called droplets. These instances include the various nodes of the system under test as well as the node(s) that run the YCSB benchmark. 
@@ -147,7 +147,7 @@ mongodb-4
 | hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04e4b     |
 ```
 
-## Replication set of three Docker-only instances of c2m2 and one Docker-only instance of c1m1
+## Replication set of three Docker-only instances of flavor x2m2 and one Docker-only instance of flavor c1m1
 
 ```
 eddy@durden ~
@@ -397,7 +397,7 @@ In the highly available and automated Kubernetes cluster, a very similar procedu
 
 ```
 cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
-kubect label node <IP address if juju machine 6> mongodbHost="true"
+kubect label node <IP address of juju-machine-6> mongodbHost="true"
 kubectl create -f mongo-service.yaml
 kubectl create -f mongodb_hostPathVolume.yaml
 ```
