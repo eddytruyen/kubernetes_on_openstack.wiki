@@ -1,6 +1,6 @@
 # Overview of our test setup
 
-We have three mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster and as the baseline a natively deployed mongo replication set. 
+We have five mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster, a replication set based on separate mongodb containers, a highly-available and highly automated kubernetes cluster, and as the baseline a natively deployed mongo replication set. 
 We have a benchmark instance that runs various workloads across these different three clusters. 
 
 # Summary of topology requirements
@@ -195,7 +195,7 @@ Install git on all these machines and clone the kubernetes_on_openstack project:
 for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
 ```
 
-## Installation of kubernetes machines
+## Installation of kubernetes cluster
 
 We have followed the procedure as explained in http://kubernetes.io/docs/getting-started-guides/docker-multinode/.
 
@@ -354,6 +354,12 @@ WARNING: No kernel memory limit support
 For all the docker instances: execute `~/kubernetes_on_openstack/dockerinstall`.
 
 
+## Installation of highly available and automated kubernetes cluster.
+
+See: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju.
+
+We deploy the 1.1.7 version of the juju cluster for the test-setup
+
 # The Mongodb case
 
 We distinguish between two experiments. In the first experiment we deploy a single mongodb process without replication  on a single node within each of the three different clusters. We also deploy a mongodb process on the `mongodb-docker` instance.  In the second experiment we deploy a replication set in the three cluster setups.
@@ -370,16 +376,8 @@ Adapt the `/etc/mongod.conf` file as indicated at the top page of https://github
 Restart the mongodb database: `sudo service mongod restart`
 
 
-#### Deployment in Docker 
-On instance `mongodb-docker`, execute the following docker command
-
-```
-sudo docker run -p 27017:27017 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
-```
-
-
 #### Deployment in Kubernetes
-On instance `kube-master`, execute the following commands
+On instance `kube-master`, execute the following commands for deploying a single mongodb container on `kube-worker-4`.
 
 ```
 cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
@@ -387,12 +385,31 @@ kubect label node kube-worker-4 mongodbHost="true"
 kubectl create -f mongo-service.yaml
 kubectl create -f mongodb_hostPathVolume.yaml
 ```
+
+In the highly available and automated Kubernetes cluster, a very similar procedure is followed: On a random node of the kubernetes cluster, execute the following commands for deploying a single mongodb container on `juju-machine-6'
+
+```
+cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo
+kubect label node <IP address if juju machine 6> mongodbHost="true"
+kubectl create -f mongo-service.yaml
+kubectl create -f mongodb_hostPathVolume.yaml
+```
+
+
 #### Deployment in Docker Swarm
 On instance `docker-master` execute the following commands
 
 ```
  docker -H ${MASTER_IP}:4000 run -p 27017:27017  --cpu-shares=1 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4  --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
+
+#### Deployment in Docker-only machines 
+On instance `mongodb-docker-4`, execute the following docker command
+
+```
+sudo docker run -p 27017:27017 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+```
+
 
 ## Deployment of a mongo replication set 
 
@@ -408,7 +425,6 @@ Deploy these three mongodb process on `mongodb-1`, `mongodb-3` and `mongodb-3`
 #### Deployment in Kubernetes
 The replication set will be deployed on instances `kube-worker-1`, 
 kube-worker-2`and `kube-worker-3`. 
-
 
 To do this, execute the following commands on instance `kube-master`:
 
@@ -493,6 +509,90 @@ And copy the content from the rs-initiate command in the command line of the mon
 RSO PRIMARY>
 
 ```
+
+On the highly available and automated kubernetes cluster, a very similar procedure is followed. The replication set will be deployed on instances `juju-machine-3', `juju-machine-4`, `juju-machine-5'. To do this, execute on the a random node of the kubernetes cluster the following commands:
+
+```
+cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
+for i in `seq 1 3`; do export j=`expr $i + 2`; kubectl label node juju-worker-$j mongodbHost-$i="true"; done
+for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
+```
+
+Open the file `rs-initiate-command-Containerport` in that directory and modify the host fields to the IP addresses of your worker nodes. 
+
+Then open a mongo shell to one one of the instances 
+
+```
+docker run -it mongo bash
+root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
+MongoDB shell version: 3.2.4
+connecting to: 172.17.13.44:27017/test
+Server has startup warnings:
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+> 
+```
+
+And copy the content from the rs-initiate command in the command line of the mongo shell
+
+```
+>rs.initiate({
+...      "_id" : "rs0",
+...      "version" : 1,
+...      "members" : [
+...           {
+...                "_id" : 0,
+...                "host" : "172.17.13.60",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           },
+...           {
+...                "_id" : 1,
+...                "host" : "172.17.13.61",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...
+...           },
+...           {
+...                "_id" : 2,
+...                "host" : "172.17.13.62",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           }
+...      ],
+...      "settings" : {
+...               "chainingAllowed" : true,
+...               "heartbeatIntervalMillis" : 2000,
+...               "heartbeatTimeoutSecs" : 10,
+...               "electionTimeoutMillis" : 10000
+...         }
+...
+... });
+
+
+RSO PRIMARY>
+
+```
+
 
 #### Deployment in Swarm
 
@@ -581,6 +681,87 @@ And copy the content from the rs-initiate command in the command line of the mon
 RSO PRIMARY>
 
 ```
+
+#### Deployment in Docker-only machines 
+On three instances `mongodb-docker-1` to `mongodb-docker-3`, execute the following docker command
+
+```
+docker run -p 27017:27017 --name mongo-worker-1 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+```
+
+Then open a mongo shell to one one of the instances 
+
+```
+docker run -it mongo bash
+root@06fd91ef3dca: #~ mongo -host <IP of one of the worker nodes>
+MongoDB shell version: 3.2.4
+connecting to: 172.17.13.44:27017/test
+Server has startup warnings:
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-14T12:43:23.137+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T12:43:23.138+0000 I CONTROL  [initandlisten]
+> 
+```
+
+And copy the content from the rs-initiate command in the command line of the mongo shell
+
+```
+>rs.initiate({
+...      "_id" : "rs0",
+...      "version" : 1,
+...      "members" : [
+...           {
+...                "_id" : 0,
+...                "host" : "172.17.13.46",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           },
+...           {
+...                "_id" : 1,
+...                "host" : "172.17.13.44",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...
+...           },
+...           {
+...                "_id" : 2,
+...                "host" : "172.17.13.45",
+...                "priority" : 1,
+...                "arbiterOnly" : false,
+...                "buildIndexes" : true,
+...                "hidden" : false,
+...                "slaveDelay" : NumberLong(0),
+...                "votes" : 1
+...           }
+...      ],
+...      "settings" : {
+...               "chainingAllowed" : true,
+...               "heartbeatIntervalMillis" : 2000,
+...               "heartbeatTimeoutSecs" : 10,
+...               "electionTimeoutMillis" : 10000
+...         }
+...
+... });
+
+
+RSO PRIMARY>
+
+```
+
 
 
 
