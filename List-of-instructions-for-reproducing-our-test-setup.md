@@ -1,4 +1,4 @@
-# Overview of our testbed
+# Overview of our test setup
 
 We have three mongodb replication sets deployed, each of which are running as different kind of clusters: A kubernetes cluster, a docker swarm cluster and as the baseline a natively deployed mongo replication set. 
 We have a benchmark instance that runs various workloads across these different three clusters. 
@@ -641,6 +641,7 @@ Note that the juju provided cluster https://github.com/eddytruyen/kubernetes_on_
 ```
 sudo service docker stop
 sudo su
+umount `cat /proc/mounts`
 cd /var/lib
 rm -r kubelet
 rm -r docker
