@@ -184,16 +184,19 @@ $ nova list
 +--------------------------------------+-----------------+--------+------------+-------------+-----------------------------------------+
 ```
 
-# Installation procedure of Clusters
+# Installation procedure of clusters
 
 ## Prerequisite actions on all machines
 
 Install git on all these machines and clone the kubernetes_on_openstack project:
 ```
-for i in 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
+for i in 56 57 58 59 60 61 62 63 64 65 66 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
 ```
 
-## Installation of kubernetes cluster
+## Installation of Kubernetes cluster
+
+At the time of writing this, the latest stable release of kubernetes is 1.2.4, but there is a serious bug in the hyperkube binary that we use for setting up the kubernetes cluster.  That's why we test a more stable version of Kubernetes: v1.1.7, which is the last major release of version 1.1 Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers#bug-in-kubernetes-123
+
 
 We have followed the procedure as explained in http://kubernetes.io/docs/getting-started-guides/docker-multinode/.
 
@@ -214,17 +217,23 @@ Then clone the kubernetes_repository in your HOME DIR
 ```
 git clone https://github.com/kubernetes/kubernetes/
 ```
-Copy the master.sh and worker.sh scripts in dir ~/kubernetes_on_openstack into dir ~/kubernetes/docs/getting-started-guides/docker-multinode/: `cp master.sh worker.sh ~/kubernetes/docs/getting-started-guides/docker-multinode`
-These scripts are basically from version 1.1.7 which I improved with all the good stuff that comes from v.1.2.4.
+Copy the master.sh and worker.sh scripts from directory ~/kubernetes_on_openstack into directory ~/kubernetes/docs/getting-started-guides/docker-multinode/: `cp master.sh worker.sh ~/kubernetes/docs/getting-started-guides/docker-multinode`
+These scripts are basically the scripts from version 1.1.7, changed with all the improvements of the same scripts from the latest stable version 1.2.4.
 
 
-Then install the master. Execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
+Then install the master as follows: execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
 
 To add a worker node execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-worker.sh` as root
 
-At the time of writing this, the latest stable release of kubernetes is 1.2.4, but there is a serious bug in the hyperkube binary that we use for setting up the kubernetes cluster.  That's why we test a more stable version of Kubernetes: v1.1.7, which is the last major release of version 1.1 Look here for more details: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-kubernetes-cluster-with-one-master-and-multiple-workers#bug-in-kubernetes-123
+Download the kubectl commandlinetool of Kubernetes:
 
-To get an overview of the nodes execute the `kubectl get nodes` command:
+```
+$ wget http://storage.googleapis.com/kubernetes-release/release/v${K8S_VERSION}/bin/linux/amd64/kubectl
+$ chmod 755 kubectl
+$ PATH=$PATH:`pwd`
+```
+
+You can now get an overview of the nodes in the kubernetes cluster by executing the `kubectl get nodes` command:
 ```
 ubuntu@kube-master:~$ kubectl get nodes
 NAME            STATUS    AGE
@@ -234,7 +243,7 @@ kube-worker-2   Ready     14h
 kube-worker-3   Ready     13h
 kube-worker-4   Ready     13h
 ```
-To get all application services deployed, execute `kubectl get services`
+To get information on some of the application services deployed, execute `kubectl get services`
 ```
 ubuntu@kube-master:~$ kubectl get services -l name=mongo -o yaml
 apiVersion: v1
