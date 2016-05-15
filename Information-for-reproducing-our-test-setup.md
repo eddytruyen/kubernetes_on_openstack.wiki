@@ -746,14 +746,12 @@ root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordco
 
 ## Troubleshooting
 
-### Surviving reboots
+### Clean Reinstall after failure or reboots
 
-The kubernetes and Swarm cluster are setup for performance evaluation. To prevent comparing apples to oranges we have only set up the core version without any production-grade support such as dns services and continuous deployment. 
+The kubernetes-docker-multi-node and Swarm clusters are set up for performance evaluation. To prevent comparing apples to oranges we have only set up the core version without any production-grade support such as dns services and continuous deployment. 
 
-An unfortunate consequence is that a cluster node does not always restart correctly after failures or reboots of openstack instances
-In that case you'll need to clean out all docker containers and other devices and reinstall the master or worker nodes by meand of a clean install.  The list of commands below typically do the job.
-
-Note that the juju provided cluster https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju is a highly available setup of kubernetes that is designed from the ground up to better support multi-node kubernetes deployments in real distributed systems where nodes come and go.
+An unfortunate consequence is that a cluster node does not always restart correctly after failures or VM reboots.
+In that case you'll need stop the docker daemon, unmount existing devices and volumes in /var/lib/docker and reinstall the master or worker nodes by means of a clean install.  The list of commands below typically do the job.
 
 ```
 sudo service docker stop
@@ -773,7 +771,14 @@ rm -r docker
 cd /home/ubuntu/kubernetes_on_openstack
 ./dockerinstall
 ```
-A pre- and post-reboot script is provided for the kubernetes cluster in the kubernetes_on_openstack dir, called `kubernetes-clean-install-pre-reboot.sh` and `kubernetes-clean-install-post-reboot.sh`
+
+We have included these actions in the install scripts of the Docker, Swarm and Kubernetes. 
+First execute the corresponding `xxxx_pre_reboot.sh` script for cleaning up the old installation. Then after login back in execute the normal install scripts for docker, kubernetes and swarm. Remember the install scripts for kubernetes must be executed as root.
+
+
+Note that **the juju provided cluster** (https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju) is a highly available setup of kubernetes which is designed from the ground up to better support multi-node kubernetes deployments in real distributed systems where nodes come and go.
+The juju provided Kubernetes cluster thus already manages failures of nodes and planned VM reboots. 
+
 
 ### Troubleshooting Kubernetes
 
