@@ -51,7 +51,7 @@ kube-worker-3
 | OS-EXT-SRV-ATTR:host                 | droplet8                                                                   |
 kube-worker-4
 | OS-EXT-SRV-ATTR:host                 | droplet6 
-``
+```
 
 The kube-master and different kube-workers are of different flavors. Possible flavors are 
 
@@ -584,7 +584,7 @@ RSO PRIMARY>
 
 
 
-#### Installing resource consumption metrics suite at the machines
+## Installing resource consumption metrics suite at the machines
 
 This was done using sysstat package:
 
@@ -628,7 +628,7 @@ root464 # cd /root/YCSB
 root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
 ```
 
-### Troubleshooting Kubernetes
+## Troubleshooting Kubernetes
 
 #### Surviving reboots
 
@@ -646,7 +646,7 @@ rm -r docker
 umount docker/aufs/mnt/*
 rm -r docker
 sudo reboot
-....
+...waiting for reboot....
 sudo su
 cd /var/lib
 umount docker/aufs
@@ -654,6 +654,7 @@ rm -r docker
 cd /home/ubuntu/kubernetes_on_openstack
 ./kubernetes-docker-multi-node-install-(master|worker).sh
 ```
+A pre- and post-reboot script is provided in the kubernetes_on_openstack dir
 
 ### Troubleshooting Docker Swarm
 
