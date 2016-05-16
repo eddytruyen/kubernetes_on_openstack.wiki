@@ -602,6 +602,8 @@ On three instances `mongodb-docker-1` to `mongodb-docker-3`, execute the followi
 docker run -p 27017:27017 --name mongo-worker-1 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
 
+Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-mongodb-1`, `docker-mongodb-2` and `docker-mongodb-3`
+
 Then open a mongo shell to one one of the instances 
 
 ```
@@ -814,7 +816,6 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 5fbc3c4067bc        mongo:3.2.4         "/entrypoint.sh --rep"   3 minutes ago        Up 3 minutes        172.17.13.51:27017->27017/tcp   docker-worker-3/mongo-worker-2
 ae6a895d9bd5        mongo:3.2.4         "/entrypoint.sh --rep"   3 minutes ago        Up 3 minutes        172.17.13.49:27017->27017/tcp   docker-worker-1/mongo-worker-1
 ```
-
 
 
 
