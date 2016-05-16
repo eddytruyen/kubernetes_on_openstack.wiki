@@ -163,11 +163,11 @@ To do
 
 ## Prerequisite actions on all machines
 
-Install git on all these machines and clone the kubernetes_on_openstack project:
-```
-for i in 56 57 58 59 60 61 62 63 64 65 66 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git -y; git clone https://github.com/eddytruyen/kubernetes_on_openstack`;  done
+Install git on all these machines, clone the kubernetes_on_openstack project, and upgrade ubuntu trusty to the latest version:
 
-for i in 56 57 58 59 60 61 62 63 64 65 66 55 54 53 52 51 50 49 48 47 46 45 44 43 173 172; do echo $i;  ssh -tA ubuntu@172.17.13.$i 'sudo apt-get dist-upgrade -y; sudo reboot'; done
+Run concurrently for all machines i :  
+```
+ssh -tA ubuntu@172.17.13.$i 'sudo apt-get update; sudo apt-get install git -y; git clone https://github.com/eddytruyen/kubernetes_on_openstack; sudo apt-get dist-upgrade -y; sudo reboot'; done
 ```
 
 ## Installation of Kubernetes cluster
@@ -814,7 +814,6 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 5fbc3c4067bc        mongo:3.2.4         "/entrypoint.sh --rep"   3 minutes ago        Up 3 minutes        172.17.13.51:27017->27017/tcp   docker-worker-3/mongo-worker-2
 ae6a895d9bd5        mongo:3.2.4         "/entrypoint.sh --rep"   3 minutes ago        Up 3 minutes        172.17.13.49:27017->27017/tcp   docker-worker-1/mongo-worker-1
 ```
-
 
 
 
