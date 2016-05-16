@@ -413,13 +413,13 @@ The replication set will be deployed on instances `kube-worker-1`,
 To do this, execute the following commands on instance `kube-master`:
 
 ```
-cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
+cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicaset
 for i in `seq 1 3`; do kubectl label node kube-worker-$i mongodbHost-$i="true"; done
 for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
 ```
 
 
-Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `kube-worker-1`, `kube-worker-2` and `kube-worker-3`
+Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicaset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `kube-worker-1`, `kube-worker-2` and `kube-worker-3`
 
 Then open a mongo shell to one one of the instances 
 
@@ -497,12 +497,16 @@ RSO PRIMARY>
 On the highly available and automated kubernetes cluster, a very similar procedure is followed. The replication set will be deployed on instances `juju-machine-3', `juju-machine-4`, `juju-machine-5'. To do this, execute on the a random node of the kubernetes cluster the following commands:
 
 ```
-cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset
-for i in `seq 1 3`; do export j=`expr $i + 2`; kubectl label node juju-worker-$j mongodbHost-$i="true"; done
+cd kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicaset
+kubectl get nodes
+kubectl label node <Node name of juju-worker-1> mongodbHost-1="true"
+kubectl label node <Node name of juju-worker-2> mongodbHost-2="true"
+kubectl label node <Node name of juju-worker-3> mongodbHost-3="true"
+
 for i in `seq 1 3`; do kubectl create -f mongo-service-$i.yaml; kubectl create -f mongo-controller-$i.yaml; done
 ```
 
-Also open the file `rs-initiate-command-Containerport` in directory kubernetes_on_openstack\kube-yaml=files=of-services\mongo\replicationset` and modify the host fields to the IP addresses of your worker nodes. 
+Also open the file `rs-initiate-command-Containerport` in directory kubernetes_on_openstack\kube-yaml=files=of-services\mongo\replicaset` and modify the host fields to the IP addresses of your worker nodes. 
 
 Then open a mongo shell to one one of the instances and copy and paste the rs-initiate-command there in the same way as above
 
@@ -520,7 +524,7 @@ docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worke
 docker -H ${MASTER_IP}:4000 run -p 27017:27017 --c --name mongo-worker-3 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 
 ```
-Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-worker-1`, `docker-worker-2` and `docker-worker-3`
+Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicaset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-worker-1`, `docker-worker-2` and `docker-worker-3`
 
 Then open a mongo shell:
 
@@ -602,7 +606,7 @@ On three instances `mongodb-docker-1` to `mongodb-docker-3`, execute the followi
 docker run -p 27017:27017 --name mongo-worker-1 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
 
-Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicationset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-mongodb-1`, `docker-mongodb-2` and `docker-mongodb-3`
+Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicaset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-mongodb-1`, `docker-mongodb-2` and `docker-mongodb-3`
 
 Then open a mongo shell to one one of the instances 
 
