@@ -689,7 +689,7 @@ How to configure this package can be found here: http://www.leonardoborda.com/bl
 
 
 Automated scripts for installing and configuring sysstat are available in directory kubernetes_on_openstack 
-First execute `./install_sysstat`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
+First execute `./sysstat_install`, then execute `sudo su`, then execute `./configure_sysstat`. To start or stop sysstat
 execute `./start_sysstat` and `./stop_sysstat`. respectively. 
 
  
