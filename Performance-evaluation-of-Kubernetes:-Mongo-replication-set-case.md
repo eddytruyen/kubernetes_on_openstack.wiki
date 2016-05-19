@@ -142,6 +142,340 @@ Replication set via POD IPs
 [INSERT], 99thPercentileLatency(us), 4487.0
 [INSERT], Return=OK, 100000
 ```
+```
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-2/ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-2/ycsb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-2/ycsb -load
+Loading workload...
+Starting test.
+May 19, 2016 12:19:23 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[kube-worker-2:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://kube-worker-2/ycsb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 19, 2016 12:19:23 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=kube-worker-2:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 19, 2016 12:19:23 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:23}] to kube-worker-2:27017
+May 19, 2016 12:19:23 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=kube-worker-2:27017, type=REPLICA_SET_PRIMARY, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=7fffffff0000000000000001, maxDocumentSize=16777216, roundTripTimeNanos=2812633, setName='rs0', canonicalAddress=172.17.13.44:27017, hosts=[172.17.13.45:27017, 172.17.13.44:27017, 172.17.13.46:27017], passives=[], arbiters=[], primary='172.17.13.44:27017', tagSet=TagSet{[]}}
+May 19, 2016 12:19:23 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:24}] to kube-worker-2:27017
+^CTraceback (most recent call last):
+  File "./bin/ycsb", line 294, in <module>
+    sys.exit(main())
+  File "./bin/ycsb", line 285, in main
+    return subprocess.call(ycsb_command)
+  File "/usr/lib/python2.7/subprocess.py", line 522, in call
+    return Popen(*popenargs, **kwargs).wait()
+  File "/usr/lib/python2.7/subprocess.py", line 1376, in wait
+    pid, sts = _eintr_retry_call(os.waitpid, self.pid, 0)
+  File "/usr/lib/python2.7/subprocess.py", line 476, in _eintr_retry_call
+    return func(*args)
+KeyboardInterrupt
+ubuntu@ycsb-2:~/YCSB$
+ubuntu@ycsb-2:~/YCSB$
+ubuntu@ycsb-2:~/YCSB$ mongo -host kube-worker-2                                 MongoDB shell version: 3.2.6
+connecting to: kube-worker-2:27017/test
+2016-05-19T00:20:25.571+0000 W NETWORK  [thread1] Failed to connect to 172.17.13.44:27017, reason: errno:111 Connection refused
+2016-05-19T00:20:25.571+0000 E QUERY    [thread1] Error: couldn't connect to server kube-worker-2:27017, connection attempt failed :
+connect@src/mongo/shell/mongo.js:231:14
+@(connect):1:6
+
+exception: connect failed
+ubuntu@ycsb-2:~/YCSB$ mongo -host kube-worker-3
+MongoDB shell version: 3.2.6
+connecting to: kube-worker-3:27017/test
+Server has startup warnings:
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+rs0:PRIMARY>
+rs0:PRIMARY>
+rs0:PRIMARY> exit
+bye
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-3ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+^CTraceback (most recent call last):
+  File "./bin/ycsb", line 294, in <module>
+    sys.exit(main())
+  File "./bin/ycsb", line 267, in main
+    maven_says = get_classpath_from_maven(project)
+  File "./bin/ycsb", line 202, in get_classpath_from_maven
+    "-Dmdep.outputFilterFile=true"])
+  File "./bin/ycsb", line 152, in check_output
+    output, unused_err = process.communicate()
+  File "/usr/lib/python2.7/subprocess.py", line 791, in communicate
+    stdout = _eintr_retry_call(self.stdout.read)
+  File "/usr/lib/python2.7/subprocess.py", line 476, in _eintr_retry_call
+    return func(*args)
+KeyboardInterrupt
+ubuntu@ycsb-2:~/YCSB$ mongo -host kube-worker-3                                 MongoDB shell version: 3.2.6
+connecting to: kube-worker-3:27017/test
+Server has startup warnings:
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-19T00:11:58.832+0000 I CONTROL  [initandlisten]
+rs0:PRIMARY> show dbs
+local  0.113GB
+ycsb   0.009GB
+rs0:PRIMARY> use ycsb
+switched to db ycsb
+rs0:PRIMARY> db.dropDatabase()
+{ "dropped" : "ycsb", "ok" : 1 }
+rs0:PRIMARY> exit
+bye
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-3/ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-3/ycsb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://kube-worker-3/ycsb -load
+Loading workload...
+Starting test.
+May 19, 2016 12:23:04 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[kube-worker-3:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://kube-worker-3/ycsb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 19, 2016 12:23:04 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=kube-worker-3:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 19, 2016 12:23:04 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:20}] to kube-worker-3:27017
+May 19, 2016 12:23:04 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=kube-worker-3:27017, type=REPLICA_SET_PRIMARY, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=7fffffff0000000000000002, maxDocumentSize=16777216, roundTripTimeNanos=2311199, setName='rs0', canonicalAddress=172.17.13.45:27017, hosts=[172.17.13.45:27017, 172.17.13.44:27017, 172.17.13.46:27017], passives=[], arbiters=[], primary='172.17.13.45:27017', tagSet=TagSet{[]}}
+May 19, 2016 12:23:04 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:21}] to kube-worker-3:27017
+May 19, 2016 12:24:31 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:21}] to kube-worker-3:27017 because the pool has been closed.
+[OVERALL], RunTime(ms), 87316.0
+[OVERALL], Throughput(ops/sec), 1145.265472536534
+[TOTAL_GCS_PS_Scavenge], Count, 48.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 147.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.16835402446287048
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 48.0
+[TOTAL_GC_TIME], Time(ms), 147.0
+[TOTAL_GC_TIME_%], Time(%), 0.16835402446287048
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 10124.0
+[CLEANUP], MinLatency(us), 10120.0
+[CLEANUP], MaxLatency(us), 10127.0
+[CLEANUP], 95thPercentileLatency(us), 10127.0
+[CLEANUP], 99thPercentileLatency(us), 10127.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 858.59908
+[INSERT], MinLatency(us), 447.0
+[INSERT], MaxLatency(us), 3727359.0
+[INSERT], 95thPercentileLatency(us), 1187.0
+[INSERT], 99thPercentileLatency(us), 1881.0
+[INSERT], Return=OK, 100000
+ubuntu@ycsb-2:~/YCSB$ mongo -host mongodb-2
+MongoDB shell version: 3.2.6
+connecting to: mongodb-2:27017/test
+Server has startup warnings:
+2016-05-14T00:14:42.378+0000 I CONTROL  [initandlisten] ** WARNING: You are running this process as the root user, which is not recommended.
+2016-05-14T00:14:42.378+0000 I CONTROL  [initandlisten]
+2016-05-14T00:14:42.378+0000 I CONTROL  [initandlisten]
+2016-05-14T00:14:42.379+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-14T00:14:42.379+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T00:14:42.379+0000 I CONTROL  [initandlisten]
+2016-05-14T00:14:42.379+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-14T00:14:42.379+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-14T00:14:42.379+0000 I CONTROL  [initandlisten]
+rs0:PRIMARY> show dbs
+local  1.880GB
+ycsb   0.114GB
+rs0:PRIMARY> use ycsb
+switched to db ycsb
+rs0:PRIMARY> db.dropDatabase()
+{ "dropped" : "ycsb", "ok" : 1 }
+rs0:PRIMARY> exit
+bye
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-2/ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-2/ycsb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-2/ycsb -load
+Loading workload...
+Starting test.
+May 19, 2016 12:25:39 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[mongodb-2:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://mongodb-2/ycsb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 19, 2016 12:25:39 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=mongodb-2:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 19, 2016 12:25:39 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:94}] to mongodb-2:27017
+May 19, 2016 12:25:39 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=mongodb-2:27017, type=REPLICA_SET_PRIMARY, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=7fffffff000000000000000c, maxDocumentSize=16777216, roundTripTimeNanos=2223219, setName='rs0', canonicalAddress=mongodb-2:27017, hosts=[mongodb-2:27017, mongodb-3:27017, mongodb-1:27017], passives=[], arbiters=[], primary='mongodb-2:27017', tagSet=TagSet{[]}}
+May 19, 2016 12:25:39 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:95}] to mongodb-2:27017
+May 19, 2016 12:26:57 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:95}] to mongodb-2:27017 because the pool has been closed.
+[OVERALL], RunTime(ms), 78921.0
+[OVERALL], Throughput(ops/sec), 1267.0898746848113
+[TOTAL_GCS_PS_Scavenge], Count, 48.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 160.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.20273437994956983
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 48.0
+[TOTAL_GC_TIME], Time(ms), 160.0
+[TOTAL_GC_TIME_%], Time(%), 0.20273437994956983
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 9196.0
+[CLEANUP], MinLatency(us), 9192.0
+[CLEANUP], MaxLatency(us), 9199.0
+[CLEANUP], 95thPercentileLatency(us), 9199.0
+[CLEANUP], 99thPercentileLatency(us), 9199.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 774.97134
+[INSERT], MinLatency(us), 412.0
+[INSERT], MaxLatency(us), 1495039.0
+[INSERT], 95thPercentileLatency(us), 1091.0
+[INSERT], 99thPercentileLatency(us), 1836.0
+[INSERT], Return=OK, 100000
+ubuntu@ycsb-2:~/YCSB$ ^C
+ubuntu@ycsb-2:~/YCSB$ mongo -host docker-worker-2
+MongoDB shell version: 3.2.6
+connecting to: docker-worker-2:27017/test
+Server has startup warnings:
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten]
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten]
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2016-05-15T00:04:37.472+0000 I CONTROL  [initandlisten]
+rs0:PRIMARY> show dbs
+local  1.042GB
+ycsb   0.116GB
+rs0:PRIMARY> use ycsb
+switched to db ycsb
+rs0:PRIMARY> db.dropDatabase()
+{ "dropped" : "ycsb", "ok" : 1 }
+rs0:PRIMARY> exit
+bye
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://docker-worker-2/ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://docker-worker-2/ycsb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://docker-worker-2/ycsb -load
+Loading workload...
+Starting test.
+May 19, 2016 12:47:17 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[docker-worker-2:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://docker-worker-2/ycsb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 19, 2016 12:47:17 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=docker-worker-2:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 19, 2016 12:47:17 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:57}] to docker-worker-2:27017
+May 19, 2016 12:47:17 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=docker-worker-2:27017, type=REPLICA_SET_PRIMARY, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=7fffffff0000000000000006, maxDocumentSize=16777216, roundTripTimeNanos=2238457, setName='rs0', canonicalAddress=172.17.13.50:27017, hosts=[172.17.13.49:27017, 172.17.13.51:27017, 172.17.13.50:27017], passives=[], arbiters=[], primary='172.17.13.50:27017', tagSet=TagSet{[]}}
+May 19, 2016 12:47:17 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:58}] to docker-worker-2:27017
+May 19, 2016 12:48:43 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:58}] to docker-worker-2:27017 because the pool has been closed.
+[OVERALL], RunTime(ms), 86178.0
+[OVERALL], Throughput(ops/sec), 1160.38896238019
+[TOTAL_GCS_PS_Scavenge], Count, 49.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 139.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.16129406577084637
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 49.0
+[TOTAL_GC_TIME], Time(ms), 139.0
+[TOTAL_GC_TIME_%], Time(%), 0.16129406577084637
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 9268.0
+[CLEANUP], MinLatency(us), 9264.0
+[CLEANUP], MaxLatency(us), 9271.0
+[CLEANUP], 95thPercentileLatency(us), 9271.0
+[CLEANUP], 99thPercentileLatency(us), 9271.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 848.05981
+[INSERT], MinLatency(us), 451.0
+[INSERT], MaxLatency(us), 293631.0
+[INSERT], 95thPercentileLatency(us), 1164.0
+[INSERT], 99thPercentileLatency(us), 1981.0
+[INSERT], Return=OK, 100000
+
+ubuntu@ycsb-2:~$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-docker-1/ycsb
+-bash: ./bin/ycsb: No such file or directory
+ubuntu@ycsb-2:~$ cd YCSB/
+ubuntu@ycsb-2:~/YCSB$ ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-docker-1/ycsb
+[WARN]  Running against a source checkout. In order to get our runtime dependencies we'll have to invoke Maven. Depending on the state of your system, this may take ~30-45 seconds
+[DEBUG]  Running 'mvn -pl com.yahoo.ycsb:mongodb-binding -am package -DskipTests dependency:build-classpath -DincludeScope=compile -Dmdep.outputFilterFile=true'
+java -cp /home/ubuntu/YCSB/mongodb/conf:/home/ubuntu/YCSB/mongodb/target/mongodb-binding-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/com/allanbank/mongodb-async-driver/2.0.1/mongodb-async-driver-2.0.1.jar:/home/ubuntu/.m2/repository/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-core-asl/1.9.4/jackson-core-asl-1.9.4.jar:/home/ubuntu/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.4/HdrHistogram-2.1.4.jar:/home/ubuntu/YCSB/core/target/core-0.9.0-SNAPSHOT.jar:/home/ubuntu/.m2/repository/org/mongodb/mongo-java-driver/3.0.3/mongo-java-driver-3.0.3.jar:/home/ubuntu/.m2/repository/org/codehaus/jackson/jackson-mapper-asl/1.9.4/jackson-mapper-asl-1.9.4.jar com.yahoo.ycsb.Client -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-docker-1/ycsb -load
+YCSB Client 0.9.0-SNAPSHOT
+Command line: -db com.yahoo.ycsb.db.MongoDbClient -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://mongodb-docker-1/ycsb -load
+Loading workload...
+Starting test.
+May 19, 2016 12:53:57 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Cluster created with settings {hosts=[mongodb-docker-1:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms', maxWaitQueueSize=500}
+mongo client connection created with mongodb://mongodb-docker-1/ycsb
+DBWrapper: report latency for each error is false and specific error codes to track for latency are: []
+May 19, 2016 12:53:57 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: No server chosen by PrimaryServerSelector from cluster description ClusterDescription{type=UNKNOWN, connectionMode=SINGLE, all=[ServerDescription{address=mongodb-docker-1:27017, type=UNKNOWN, state=CONNECTING}]}. Waiting for 30000 ms before timing out
+May 19, 2016 12:53:57 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:1, serverValue:46}] to mongodb-docker-1:27017
+May 19, 2016 12:53:57 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Monitor thread successfully connected to server with description ServerDescription{address=mongodb-docker-1:27017, type=REPLICA_SET_PRIMARY, state=CONNECTED, ok=true, version=ServerVersion{versionList=[3, 2, 4]}, minWireVersion=0, maxWireVersion=4, electionId=7fffffff0000000000000008, maxDocumentSize=16777216, roundTripTimeNanos=2291943, setName='rs0', canonicalAddress=172.17.13.122:27017, hosts=[172.17.13.123:27017, 172.17.13.11:27017, 172.17.13.122:27017], passives=[], arbiters=[], primary='172.17.13.122:27017', tagSet=TagSet{[]}}
+May 19, 2016 12:53:57 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Opened connection [connectionId{localValue:2, serverValue:47}] to mongodb-docker-1:27017
+May 19, 2016 12:55:20 AM com.mongodb.diagnostics.logging.JULLogger log
+INFO: Closed connection [connectionId{localValue:2, serverValue:47}] to mongodb-docker-1:27017 because the pool has been closed.
+[OVERALL], RunTime(ms), 83384.0
+[OVERALL], Throughput(ops/sec), 1199.2708433272571
+[TOTAL_GCS_PS_Scavenge], Count, 48.0
+[TOTAL_GC_TIME_PS_Scavenge], Time(ms), 139.0
+[TOTAL_GC_TIME_%_PS_Scavenge], Time(%), 0.16669864722248873
+[TOTAL_GCS_PS_MarkSweep], Count, 0.0
+[TOTAL_GC_TIME_PS_MarkSweep], Time(ms), 0.0
+[TOTAL_GC_TIME_%_PS_MarkSweep], Time(%), 0.0
+[TOTAL_GCs], Count, 48.0
+[TOTAL_GC_TIME], Time(ms), 139.0
+[TOTAL_GC_TIME_%], Time(%), 0.16669864722248873
+[CLEANUP], Operations, 1.0
+[CLEANUP], AverageLatency(us), 9852.0
+[CLEANUP], MinLatency(us), 9848.0
+[CLEANUP], MaxLatency(us), 9855.0
+[CLEANUP], 95thPercentileLatency(us), 9855.0
+[CLEANUP], 99thPercentileLatency(us), 9855.0
+[INSERT], Operations, 100000.0
+[INSERT], AverageLatency(us), 820.15572
+[INSERT], MinLatency(us), 424.0
+[INSERT], MaxLatency(us), 262911.0
+[INSERT], 95thPercentileLatency(us), 1141.0
+[INSERT], 99thPercentileLatency(us), 1810.0
+[INSERT], Return=OK, 100000
+ubuntu@ycsb-2:~/YCSB$
+
+
+```
+
 
 ```
 ck for latency are: []
