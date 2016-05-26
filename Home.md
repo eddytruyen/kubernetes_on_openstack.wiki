@@ -8,7 +8,7 @@ The primary goal of this wiki is to write down some of the experiences with Kube
 
 Specific pages of this wiki are dedicated to providing information to fellow researchs so they can reproduce my experimental environment setup using automated deployment via [Juju](http://jujucharms.org). 
 
-I used Juju to automatically provision and deploy a multi-node kubernetes cluster on a private openstack cloud. See [here](https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-multinode-kubernetes-cluster-on-openstack-via-juju) for more details.
+I used Juju to automatically provision and deploy a multi-node kubernetes cluster on a private openstack cloud. See [here](https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-highly-available-kubernetes-cluster-via-juju) for more details.
 
 
 
