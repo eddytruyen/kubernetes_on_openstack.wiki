@@ -11,10 +11,10 @@ It is also important that different clusters are scheduled on the same set of dr
 To check that the topology meets these 2 criteria, we have used the following nova commands to ensure that different workers, and benchmark machines run on different hosts. These nova commands require admin rights or the administrator of the openstack cloud needs to associate user rights to these commands.
 
 ```
-nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c8m8 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet4 kube-master
+nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c2m2 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet4 kube-master
 ```
 ```
-nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c1m1 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet6 kube-worker-1
+nova boot --image 18315266-7077-424e-a1fd-341d4f5fbafd --flavor c2m2 --nic net-id=ebf4fe25-7da3-4cc9-ba3c-50e270061c38 --key-name eddysputykeyathome --availability-zone nova:droplet6 kube-worker-1
 ```
 
 ```
@@ -76,11 +76,11 @@ $ nova flavor-list
 +--------------------------------------+----------+-----------+------+-----------+------+-------+-------------+-----------+
 ```
 
-We have configured flavors for the Kubernetes cluster instances as follows:
+We have configured flavors for the Kubernetes cluster instances as c2m2
 
 ```
 nova show kube-master | grep flavor
-| flavor                               | c2m4
+| flavor                               | c2m2
 
 
 $ for i in `seq 1 4`;do echo kube-worker-$i; nova show kube-worker-$i | grep flavor;  done    kube-worker-1
@@ -90,7 +90,7 @@ kube-worker-2
 kube-worker-3
 | flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
 kube-worker-4
-| flavor                               | c1m1 (a9b23cac-7522-40e7-aa72-8d0ca61ea6f9) 
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c) 
 
 ```
 
@@ -126,7 +126,7 @@ mongodb-2
 mongodb-3
 | flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)                  |
 mongodb-4
-| flavor                               | c1m1 (a9b23cac-7522-40e7-aa72-8d0ca61ea6f9)  
+| flavor                               | c2m2 (a5266331-5df2-4afb-b1cc-d1f9a7de574c)
 
 $ for i in `seq 1 4`; do echo mongodb-$i; nova show mongodb-$i | grep host; done
 mongodb-1
@@ -147,7 +147,7 @@ mongodb-4
 | hostId                               | 25a0efb4b1ee3d4aaed5daebbb819d92c033929ff9ff694328d04e4b     |
 ```
 
-## Replication set of three Docker-only instances of flavor c2m2 and one Docker-only instance of flavor c1m1
+## Replication set of three Docker-only instances of flavor c2m2 and one Docker-only instance of flavor c2m2
 
 ```
 $ for i in `seq 1 4`; do echo $i; nova show mongodb-docker-$i | grep OS-EXT-SRV-ATTR:host; done
@@ -408,7 +408,7 @@ We distinguish between two experiments. In the first experiment we deploy a sing
 
 
 ## Deployment of one mongodb process
-We use the openstack instances with flavor `c1m1` for running this type of process.
+We use the openstack instances with flavor `c2m2` for running this type of process.
 
 #### Native deployment
 On instance `mongodb-4`, execute `kubernetes_on_openstack/mongo_native/mongodb_install`.
@@ -455,7 +455,7 @@ sudo docker run -p 27017:27017 --name some-mongo -v /data/db:/data/db -d mongo:3
 
 ## Deployment of a mongo replication set 
 
-We install a replication set on three worker nodes with a `c2m2` flavor because synchronisation between replicas requires more computational power than three `c1m1` machine could offer
+We install a replication set on three worker nodes with a `c2m2` flavor 
 
 #### Native deployment
 For the native mongodb replication setup, instructions are provided here: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Native-mongodb-installation-notes
