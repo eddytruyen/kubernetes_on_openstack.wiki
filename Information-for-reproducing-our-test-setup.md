@@ -316,10 +316,10 @@ metadata: {}
 A good tutorial to setup docker Swarm is the following: https://www.upcloud.com/support/how-to-configure-docker-swarm/
 
 On the master node, export an environment variable of MASTER_IP in .bashrc. This variable is the IP address of the master
-Then to install the master (called Swarm manager), first install docker-engine: `~/kubernetes_on_openstack/dockerinstaller`. Then execute `~/kubernetes_on_openstack/swarm-installmanager.sh`
+Then to install the master (called Swarm manager), first install docker-engine: `~/kubernetes_on_openstack/dockerinstall`. Then execute `~/kubernetes_on_openstack/swarm-installmanager.sh`
 
 Then to install the worker instances, login in each instance. Export the environment variable MASTER_IP pointing to the master address. Also export the environment variable CONSUL_IP pointing to the same pointer address
-First install docker-engine `~/kubernetes_on_openstack/dockerinstaller`. Then execute `~/kubernetes_on_openstack/swarm-installworker.sh` 
+First install docker-engine `~/kubernetes_on_openstack/dockerinstall`. Then execute `~/kubernetes_on_openstack/swarm-installworker.sh` 
 
 Run the `docker info` command to get an overview of the swarm nodes:
 
