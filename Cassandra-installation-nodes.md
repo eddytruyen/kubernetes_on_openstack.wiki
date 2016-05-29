@@ -1,0 +1,50 @@
+Resource errors reported: cassandra runs in degraded mode
+
+Most helpful file: 
+http://docs.datastax.com/en/cassandra/2.0/cassandra/troubleshooting/trblshootInsufficientResources_r.html
+http://stackoverflow.com/questions/9361816/maximum-number-of-processes-in-linux
+
+
+First I changed `/etc/security/limits.d/cassandra` as follows
+```
+cassandra  -  memlock  unlimited
+cassandra  -  nofile   100000
+cassandra  -  as       unlimited
+cassandra  -  nproc    32768
+```
+
+Didn't work
+
+Then I copied these lines also in /etc/security/limits.conf
+
+I also added 
+```
+cassandra  -  memlock  unlimited
+cassandra  -  nofile   100000
+cassandra  -  as       unlimited
+cassandra  -  nproc    32768
+```
+
+When I looked up the limits of the cassandra process it showed that the nproc was overridden by another limit:
+
+```
+$ sudo more /proc/<PiD of cassandra>limits
+....
+number of open processes 31743
+
+```
+This limit was set by ulimit
+
+$ ulimit -u
+31743
+```
+
+I tried setting the limit to 32768 but this operation was not permitted. `sudo ulimit -u 32768` didn't work. So I `sudo su`ed and than was able to set the limit sucessfully: `ulimit -u 32768`
+
+The degraded mode error disappeared.
+
+The question appeared if I could solve this problem more permanently because when I log out of the root session the ulimit limit is reset to 31748
+Also can I solve it without running cassandra as root
+
+
+
