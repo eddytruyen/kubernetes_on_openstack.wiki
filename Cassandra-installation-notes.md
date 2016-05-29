@@ -26,6 +26,11 @@ root  -  nofile   100000
 root  -  as       unlimited
 root  -  nproc    32768
 ```
+Didn't work
+
+I also added a line to /etc/sysctl.conf: `vm.max_map_count = 131072`
+
+Didn't work
 
 When I looked up the limits of the cassandra process it showed that the nproc was overridden by another limit:
 
@@ -46,8 +51,12 @@ I tried setting the limit to 32768 but this operation was not permitted. `sudo u
 
 The degraded mode error disappeared.
 
-The question appeared if I could solve this problem more permanently because when I log out of the root session the ulimit limit is reset to 31748
-Also can I solve it without running cassandra as root
+Can I solve this problem more permanently because when I log out of the root session the ulimit limit is reset to 31748. Also can I solve it without running cassandra as root?
+
+I tried to add `kernel.pid_max = 32768` to /etc/sysctl.conf as described by http://stackoverflow.com/questions/9361816/maximum-number-of-processes-in-linux.
+But this didn't work
+
+
 
 
 
