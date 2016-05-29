@@ -1,7 +1,8 @@
 Resource errors reported: cassandra runs in degraded mode
 
-Most helpful file: 
+Most helpful links: 
 http://docs.datastax.com/en/cassandra/2.0/cassandra/troubleshooting/trblshootInsufficientResources_r.html
+
 http://stackoverflow.com/questions/9361816/maximum-number-of-processes-in-linux
 
 
@@ -19,10 +20,10 @@ Then I copied these lines also in /etc/security/limits.conf
 
 I also added 
 ```
-cassandra  -  memlock  unlimited
-cassandra  -  nofile   100000
-cassandra  -  as       unlimited
-cassandra  -  nproc    32768
+root  -  memlock  unlimited
+root  -  nofile   100000
+root  -  as       unlimited
+root  -  nproc    32768
 ```
 
 When I looked up the limits of the cassandra process it showed that the nproc was overridden by another limit:
@@ -35,6 +36,7 @@ number of open processes 31743
 ```
 This limit was set by ulimit
 
+```
 $ ulimit -u
 31743
 ```
