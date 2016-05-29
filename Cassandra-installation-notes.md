@@ -1,4 +1,5 @@
-Resource errors reported: cassandra runs in degraded mode
+## Cassandra native
+### Resource errors reported: cassandra runs in degraded mode
 
 Most helpful links: 
 http://docs.datastax.com/en/cassandra/2.0/cassandra/troubleshooting/trblshootInsufficientResources_r.html
