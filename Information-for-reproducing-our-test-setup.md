@@ -442,7 +442,7 @@ kubectl create -f mongodb_hostPathVolume.yaml
 On instance `docker-master` execute the following commands
 
 ```
- docker -H ${MASTER_IP}:4000 run -p 27017:27017  --cpu-shares=1 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4  --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+ docker -H ${MASTER_IP}:4000 run -p 27017:27017  --cpu-shares=2 --name some-mongo -v /data/db:/data/db -d mongo:3.2.4  --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 ```
 
 #### Deployment in Docker-only machines 
@@ -579,7 +579,7 @@ docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worke
 
 docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worker-2 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 
-docker -H ${MASTER_IP}:4000 run -p 27017:27017 --c --name mongo-worker-3 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
+docker -H ${MASTER_IP}:4000 run -p 27017:27017 --cpu-shares=2 --name mongo-worker-3 -v /data/db:/data/db -d mongo:3.2.4 --replSet rs0 --storageEngine wiredTiger --logappend --logpath /var/log/mongodb/mongod.log --bind_ip 0.0.0.0
 
 ```
 Open the file `~/kubernetes_on_openstack/kube-yaml-files-of-services/mongo/replicaset/rs-initiate-command-Containerport` and modify the host fields to the IP addresses of `docker-worker-1`, `docker-worker-2` and `docker-worker-3`
