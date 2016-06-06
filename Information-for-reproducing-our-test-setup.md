@@ -247,12 +247,12 @@ export FLANNEL_IPMASQ=false
 export MASTER_IP=IP of Master node.
 ```
 
-Then clone the kubernetes_repository in your HOME DIR
+Then clone the kube-deploy repository in your HOME DIR
 
 ```
-git clone https://github.com/kubernetes/kubernetes/
+git clone https://github.com/kubernetes/kube-deploy/
 ```
-Copy the master.sh and worker.sh scripts from directory ~/kubernetes_on_openstack into directory ~/kubernetes/docs/getting-started-guides/docker-multinode/: `cp master.sh worker.sh ~/kubernetes/docs/getting-started-guides/docker-multinode`
+Copy the master.sh and worker.sh scripts from directory ~/kubernetes_on_openstack into directory ~/kube-deploy/docker-multinode/: `cp master.sh worker.sh ~/kube-deploy/docker-multinode`
 These scripts are basically the scripts from version 1.1.7, changed with all the improvements of the same scripts from the latest stable version 1.2.4.
 
 
