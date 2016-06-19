@@ -1,6 +1,6 @@
 ## without the option
 
-Run 1
+### Run 1
 
 ```
 [OVERALL], RunTime(ms), 36038.0
