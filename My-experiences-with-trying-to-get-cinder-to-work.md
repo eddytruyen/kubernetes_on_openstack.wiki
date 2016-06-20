@@ -6,7 +6,7 @@ The cloud_config file can be found in here: https://github.com/eddytruyen/kubern
 
 To get the cloud_config file in hyperkybe I decided to try to add the file into the image. Steps to do that
 
-1. First build the appropriate version of the kubernetes project
+* First build the appropriate version of the kubernetes project
 ```
 git clone https://github.com/kubernetes/kubernetes
 cd kubernetes
@@ -15,15 +15,9 @@ build/run.sh hack/build-go
 ```
 The last command actually runs the entire build process in a Docker container.
 
-2. Then edit 2 files in directory kubernetes/cluster/images/hyperkube.
+* Then edit 2 files in directory kubernetes/cluster/images/hyperkube.
 
 Edit the Makefile to ensure that the VERSION variable is set to v1.1.7 and that a Docker image is being build and pushed for your own registry.  Also edit the Dockerfile to ensure that your cloud_config file is copied into the Dockerfile. 
-
-3. Copy all files of hyperkube into the kubernetes project
-
-```
-cd ~/kubernetes_on_openstack/hyperkube
-cp * ~/kubernetes/cluster/images/hyperkube
 
 4. Run make
 Depending on the version of Kubernetes run `make` or `make push`
@@ -49,11 +43,7 @@ mount -t ext4 /dev/sdb1 /my/own/datadir
 As file system type typically ext4 is choosen, hence the ext4 extensions of mkfs and the -t option in mount
 
 
-Finally unmount the volume again.
-```
-umount /my/own/datadir
-```
-and deattach the volume from the openstack instance using the dashboard.
+Finally unmount the volume again and deattach the volume from the openstack instance using the dashboard.
 
 ### Run Kubernetes with the modified hyperkube container 
 
