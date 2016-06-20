@@ -1,4 +1,4 @@
-## Creating an hyperkube container with an appropriate openstack configuration 
+### Creating an hyperkube container with an appropriate openstack configuration 
 
 First of all, you need to start the hyperkube container with 2 options `cloud-provider=openstack` and `cloud-config=`file that is located inside the hyperkube container or on a mounted host path`.
 
@@ -28,42 +28,45 @@ cp * ~/kubernetes/cluster/images/hyperkube
 4. Run make
 Depending on the version of Kubernetes run `make` or `make push`
 
-## Creating a cinder volume
+### Creating a cinder volume
 
 Attaching a volume to an openstack instance via the dashboard is easy and self-explaining.
-
 In Linux this volume is available as a device under /dev/sdb for example.
+
+To make the volume available for kubernetes, it is recommended to create a filesystem on it, mount it once and then unmount it again
  
 First you have to create a disk partition for this device using fdisk:
 `fdisk /dev/sdb`
 Then you get a menu where you can add a partition and then write the partition to the disk. The name of the partition is sdb1 (partition 1 on disk b).
 
-Second you make a filesystem on the disk using mkfs: `mkfs /dev/sdb1`
+Second you make a filesystem on the disk using mkfs: `mkfs.ext4 /dev/sdb1`
 
 Finally you mount the filesystem into the directory tree of /: 
 ```
 mkdir /my/own/datadir
 mount -t ext4 /dev/sdb1 /my/own/datadir
 ```
-As file system type typically ext4 is choosen.
+As file system type typically ext4 is choosen, hence the ext4 extensions of mkfs and the -t option in mount
+
 
 Finally unmount the volume again.
 ```
 umount /my/own/datadir
 ```
-and deattach the volume.
+and deattach the volume from the openstack instance using the dashboard.
 
-### Run Kubernetes with the modified hyperkube container and add the 2 above options for initializing kubernetes with openstack as cloud provider
+### Run Kubernetes with the modified hyperkube container 
 
+Add the 2 above options for initializing kubernetes with openstack as cloud provider
 See `master.sh` and `worker.sh` in the code repository. Don't forget to copy these 2 files to the `~/kube-deploy/docker-multinode/` directory.
 
-## Moment of truth.
+### Moment of truth.
 
 See kube-yaml-files-of-services/kube-mongo in code repository.
 A cinder volume is referenced in the pv.yaml file. The persistent volume is bound to an application via a claim.
 A mongodb pod mounts its data/db dir to the claimed directory.
 
-## Nope
+### Nope :(
 
 Unfortunately, the Cinder plugin of Kubernetes fails to mount the volume into the container. I have tried  get cinder to work in the latest version, starting up kubernetes using openstack-heat as KUBERNETES_PROVIDER. Nope. it didn't work. 
 
