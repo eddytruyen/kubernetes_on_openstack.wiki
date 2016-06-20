@@ -2,7 +2,7 @@
 
 First of all, you need to start the hyperkube container with 2 options `cloud-provider=openstack` and `cloud-config=`file that is located inside the hyperkube container or on a mounted host path`.
 
-The cloud_config file can be found in here: https://github.com/eddytruyen/containers_on_openstack/tree/master/hyperkube
+The cloud_config file can be found in here: https://github.com/eddytruyen/kubernetes_on_openstack/tree/master/hyperkube
 
 To get the cloud_config file in hyperkybe I decided to try to add the file into the image. Steps to do that
 1. First build the appropriate version of the kubernetes project
@@ -19,7 +19,7 @@ Edit the Makefile to ensure that the VERSION variable is set to v1.1.7 and that 
 3. Copy all files of hyperkube into the kubernetes project
 
 ```
-cd ~/containers_on_openstack/hyperkube
+cd ~/kubernetes_on_openstack/hyperkube
 cp * ~/kubernetes/cluster/images/hyperkube
 
 4. Run make
