@@ -5,6 +5,7 @@ First of all, you need to start the hyperkube container with 2 options `cloud-pr
 The cloud_config file can be found in here: https://github.com/eddytruyen/kubernetes_on_openstack/tree/master/hyperkube
 
 To get the cloud_config file in hyperkybe I decided to try to add the file into the image. Steps to do that
+
 1. First build the appropriate version of the kubernetes project
 ```
 git clone https://github.com/kubernetes/kubernetes
@@ -12,6 +13,8 @@ cd kubernetes
 git checkout v1.1.7 
 build/run.sh hack/build-go
 ```
+The last command actually runs the entire build process in a Docker container.
+
 2. Then edit 2 files in directory kubernetes/cluster/images/hyperkube.
 
 Edit the Makefile to ensure that the VERSION variable is set to v1.1.7 and that a Docker image is being build and pushed for your own registry.  Also edit the Dockerfile to ensure that your cloud_config file is copied into the Dockerfile. 
