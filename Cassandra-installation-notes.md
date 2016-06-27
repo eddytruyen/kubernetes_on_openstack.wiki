@@ -45,7 +45,7 @@ I ran into a number of warnings here:
 1) Apparently the official Cassandra docker image uses OpenJDK instead of Oracle JDK. I modified the Cassandra:3.5 image as follows: 
 
 ```
-apt-get remove openjdk-8-jre-headless:amd64 -y
+apt-get remove openjdk-8-jre-headless:amd64 -y 
 apt-get update
 apt-get install wget -y
 wget https://blog.anantshri.info/content/uploads/2010/09/add-apt-repository.sh.txt
@@ -56,6 +56,21 @@ apt-get install oracle-java8-set-default
 apt-get update
 apt-get install cassandra -y
 ```
+
+2) There was a reoccurring warning that the JVM could not lock enough memory:
+
+`WARN 09:32:14 Unable to lock JVM memory (ENOMEM). This can result in part of e JVM being swapped out, especially with mmapped I/O enabled. Increase RLIMIT_MLOCK or run Cassandra as root.`
+
+The way to resolve this is to add the memorylock limit in the Upstart configuration of docker. Upstart is the system software used in Debian to start services automatically during bootstrap.
+
+So: add the following lines to /etc/init/docker.conf
+
+```
+limit memlock unlimited unlimited
+```
+
+
+
 
 
 
