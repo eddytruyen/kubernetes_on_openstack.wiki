@@ -60,3 +60,12 @@ A mongodb pod mounts its data/db dir to the claimed directory.
 
 Unfortunately, the Cinder plugin of Kubernetes fails to mount the volume into the container. I have tried  get cinder to work in the latest version, starting up kubernetes using openstack-heat as KUBERNETES_PROVIDER. Nope. it didn't work. 
 
+# Flocker to the rescue?
+
+I followed instructions from https://docs.clusterhq.com/en/latest/kubernetes-integration/manual-install.html
+
+There was some ambgiuty in Section configuring authentication (https://docs.clusterhq.com/en/latest/kubernetes-integration/configuring-authentication.html)
+It is the idea that you generate node certificates for each openstack instance to which volumes should be attached. You have to generate these node certificates from the openstack instance where the flockercli package is installed, and in the directory where the cluster.crt certificate is stored. Then scp to each openstack instance a pair of certificate and private key to /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each openstack instance.  Also restart any running agent service.
+
+Secondly, also install the flockerctl command at the control-service node. https://docs.clusterhq.com/en/latest/flocker-features/flockerctl.html
+
