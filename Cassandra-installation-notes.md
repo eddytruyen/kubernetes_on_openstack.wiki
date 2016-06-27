@@ -33,6 +33,31 @@ Now when i restart the cassandra service the requested limits are applied.
 
 However these limits are not applied to the service after a reboot. This is because during a boot the initscript for cassandra is executed and then the limits set by the linux kernel in fork.c apply. Generally the number of processes is computed in the source as `total ram/128`. It is defined in the source as `RLIMIT_PROC`.
 
-So the best way to solve this problem is to run cassandra on a server with enough ram.
+So one way to solve this problem is to run cassandra on a server with enough ram. 
+
+I than came across this posts: https://coderwall.com/p/myodcq/setting-max-file-descriptors-and-other-limits-with-upstart-on-debian-ubuntu
+
+
+## Cassandra docker
+
+I ran into a number of warnings here:
+
+1) Apparently the official Cassandra docker image uses OpenJDK instead of Oracle JDK. I modified the Cassandra:3.5 image as follows: 
+
+```
+apt-get remove openjdk-8-jre-headless:amd64 -y
+apt-get update
+apt-get install wget -y
+wget https://blog.anantshri.info/content/uploads/2010/09/add-apt-repository.sh.txt
+mv add-apt-repository.sh.txt add-apt-repository.sh
+chmod 755 add-apt-repository.sh
+./add-apt-repository.sh ppa:webupd8team/java
+apt-get install oracle-java8-set-default
+apt-get update
+apt-get install cassandra -y
+```
+
+
+
 
 
