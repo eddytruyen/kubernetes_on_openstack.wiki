@@ -406,6 +406,12 @@ We deploy the 1.1.7 version of the juju cluster for the test-setup
 
 ## Deployment of one cassandra process
 
+#### Deployment in Docker swarm
+
+```
+ docker -H ${MASTER_IP}:4000 run  --cpu-shares=2 --memory=4g -v /data/db/:/var/lib/cassandra -d -P --net=host cassandra:2.0
+```
+
 #### Deployment in Docker-only machines 
 On instance `mongodb-docker-4`, execute the following docker command
 
