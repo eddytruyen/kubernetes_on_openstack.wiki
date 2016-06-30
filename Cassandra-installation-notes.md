@@ -1,4 +1,9 @@
 ## Cassandra native
+
+### Connection refused
+
+In cassandra.yaml you need to set the rpc address to 0.0.0.0
+
 ### Resource errors reported: cassandra runs in degraded mode
 
 Most helpful links: 
