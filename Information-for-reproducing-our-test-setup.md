@@ -402,6 +402,18 @@ See: https://github.com/eddytruyen/kubernetes_on_openstack/wiki/Deploying-a-high
 
 We deploy the 1.1.7 version of the juju cluster for the test-setup
 
+# The Cassandra case
+
+## Deployment of one cassandra process
+
+#### Deployment in Docker-only machines 
+On instance `mongodb-docker-4`, execute the following docker command
+
+```
+sudo docker run -v /data/db/:/var/lib/cassandra -d -P --net=host decomads/cassandra:2.0
+```
+
+
 # The Mongodb case
 
 We distinguish between two experiments. In the first experiment we deploy a single mongodb process without replication  on a single node within each of the three different clusters. We also deploy a mongodb process on the `mongodb-docker` instance.  In the second experiment we deploy a replication set in the three cluster setups.
