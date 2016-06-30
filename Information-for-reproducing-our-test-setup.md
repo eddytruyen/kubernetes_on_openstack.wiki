@@ -412,7 +412,9 @@ On instance `mongodb-docker-4`, execute the following docker command
 ```
 sudo docker run -v /data/db/:/var/lib/cassandra -d -P --net=host cassandra:2.0
 ```
+## YCSB benchmark setup
 
+Setting up the YCSB database: see https://github.com/brianfrankcooper/YCSB/tree/master/cassandra2
 
 # The Mongodb case
 
