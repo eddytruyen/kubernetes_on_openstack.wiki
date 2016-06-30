@@ -410,7 +410,7 @@ We deploy the 1.1.7 version of the juju cluster for the test-setup
 On instance `mongodb-docker-4`, execute the following docker command
 
 ```
-sudo docker run -v /data/db/:/var/lib/cassandra -d -P --net=host decomads/cassandra:2.0
+sudo docker run -v /data/db/:/var/lib/cassandra -d -P --net=host cassandra:2.0
 ```
 
 
