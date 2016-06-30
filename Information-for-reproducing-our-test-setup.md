@@ -418,9 +418,7 @@ On instance `mongodb-docker-4`, execute the following docker command
 ```
 sudo docker run -v /data/db/:/var/lib/cassandra -d -P --net=host cassandra:2.0
 ```
-## YCSB benchmark setup
 
-Setting up the YCSB database: see https://github.com/brianfrankcooper/YCSB/tree/master/cassandra2
 
 # The Mongodb case
 
@@ -794,7 +792,6 @@ sudo apt-get install default-jre default-jdk
 sudo apt-get install maven
 cd YCSB
 mvn clean install
-./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
 ```
 
 You can also run a docker container of the YCSB benchmark
@@ -804,6 +801,22 @@ $docker run -it decomads/ycsb
 root464 # cd /root/YCSB
 root464 #  ./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
 ```
+
+#### Running a mongo-workload
+```
+./bin/ycsb load mongodb -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p mongodb.url=mongodb://192.168.104.109:31745/ycsb
+```
+
+#### Running a cassandra workload 
+
+First you have to manually set up the YCSB database: see https://github.com/brianfrankcooper/YCSB/tree/master/cassandra2
+
+Running a workload
+```
+./bin/ycsb load cassandra2-cql -P workloads/workloada -threads 1 -p recordcount=100000 -p operationcount=1000 -p hosts="docker-worker-4"
+```
+
+
 
 ## Troubleshooting
 
