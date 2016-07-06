@@ -42,6 +42,16 @@ So one way to solve this problem is to run cassandra on a server with enough ram
 
 I than came across this posts: https://coderwall.com/p/myodcq/setting-max-file-descriptors-and-other-limits-with-upstart-on-debian-ubuntu
 
+## Installing same open jdk version as Cassandra docker
+
+```
+ubuntu@cassandra-4:~$ dpkg --get-selections | grep -v deinstall | grep openjdk
+openjdk-7-jre-headless:amd64                    install
+ubuntu@cassandra-4:~$ apt-cache showpkg openjdk-7-jre-headless:amd64
+#jvm version of cassandra docker not listed in output
+ubuntu@cassandra-4:~$ wget http://launchpadlibrarian.net/220694273/openjdk-7-jre-headless_7u85-2.6.1-5_amd64.deb
+ubuntu@cassandra-4:~$ sudo dpkg -i openjdk-7-jre-headless_7u85-2.6.1-5_amd64.deb
+```
 
 ## Cassandra docker
 
