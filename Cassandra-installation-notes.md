@@ -1,10 +1,15 @@
+## General
+
+1) Cassandra docker uses openjdk vm while cassandra recommends installing oracle jvm.
+This is not a problem when only running cassandra. Only when developing and building cassandra, the Oracle jdk is needed
+
 ## Cassandra native
 
-### Connection refused
+1) Connection refused
 
 In cassandra.yaml you need to set the rpc address to 0.0.0.0
 
-### Resource errors reported: cassandra runs in degraded mode
+2)  Resource errors reported: cassandra runs in degraded mode
 
 Most helpful links: 
 http://docs.datastax.com/en/cassandra/2.0/cassandra/troubleshooting/trblshootInsufficientResources_r.html
@@ -42,7 +47,7 @@ So one way to solve this problem is to run cassandra on a server with enough ram
 
 I than came across this posts: https://coderwall.com/p/myodcq/setting-max-file-descriptors-and-other-limits-with-upstart-on-debian-ubuntu
 
-## Installing same open jdk version as Cassandra docker
+3) Installing same open jdk version as Cassandra docker
 
 ```
 ubuntu@cassandra-4:~$ dpkg --get-selections | grep -v deinstall | grep openjdk
@@ -55,9 +60,20 @@ ubuntu@cassandra-4:~$ sudo dpkg -i openjdk-7-jre-headless_7u85-2.6.1-5_amd64.deb
 
 ## Cassandra docker
 
-I ran into a number of warnings here:
+1) There was a reoccurring warning that the JVM could not lock enough memory:
 
-1) Apparently the official Cassandra docker image uses OpenJDK instead of Oracle JDK. I modified the Cassandra:3.5 image as follows: 
+`WARN 09:32:14 Unable to lock JVM memory (ENOMEM). This can result in part of e JVM being swapped out, especially with mmapped I/O enabled. Increase RLIMIT_MLOCK or run Cassandra as root.`
+
+The way to resolve this is to add the memorylock limit in the Upstart configuration of docker. Upstart is the system software used in Debian to start services automatically during bootstrap.
+
+So: add the following lines to /etc/init/docker.conf
+
+```
+limit memlock unlimited unlimited
+```
+
+
+2) Apparently the official Cassandra docker image uses OpenJDK instead of Oracle JDK.  You can create your own Oracle JDK docker image by modifying a running Cassandra docker container as follows:
 
 ```
 apt-get remove openjdk-8-jre-headless:amd64 -y 
@@ -71,23 +87,4 @@ apt-get install oracle-java8-set-default
 apt-get update
 apt-get install cassandra -y
 ```
-
-2) There was a reoccurring warning that the JVM could not lock enough memory:
-
-`WARN 09:32:14 Unable to lock JVM memory (ENOMEM). This can result in part of e JVM being swapped out, especially with mmapped I/O enabled. Increase RLIMIT_MLOCK or run Cassandra as root.`
-
-The way to resolve this is to add the memorylock limit in the Upstart configuration of docker. Upstart is the system software used in Debian to start services automatically during bootstrap.
-
-So: add the following lines to /etc/init/docker.conf
-
-```
-limit memlock unlimited unlimited
-```
-
-
-
-
-
-
-
-
+However, as noted above, Openjdk is fine when running cassandra. As such I preferred to use the official cassandra container image.
