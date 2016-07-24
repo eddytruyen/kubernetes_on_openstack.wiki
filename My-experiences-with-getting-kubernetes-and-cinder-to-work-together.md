@@ -69,3 +69,11 @@ It is the idea that you generate node certificates for each openstack instance t
 
 Secondly, also install the flockerctl command at the control-service node. https://docs.clusterhq.com/en/latest/flocker-features/flockerctl.html
 
+## Bug 
+
+There is a bug in version 1.13:
+
+See: https://github.com/ClusterHQ/flocker/issues/2841
+
+Quick fix: update file `cinder.py` in directory `/opt/flocker/lib/python2.7/site-packages/flocker/node/agents/` with new file in code repository `flocker/cinder.py`.
+
