@@ -77,3 +77,40 @@ See: https://github.com/ClusterHQ/flocker/issues/2841
 
 Quick fix: update file `cinder.py` in directory `/opt/flocker/lib/python2.7/site-packages/flocker/node/agents/` with new file in code repository `flocker/cinder.py`.
 
+This bug has been resolved in version 1.14
+
+## Integrating Kubernetes and Flocker
+
+I used the docker-multinode project at kubernetes/kube-deploy.
+I used version 1.2.6
+
+I followed the instructions at https://github.com/kubernetes/kubernetes/tree/master/examples/volumes/flocker
+
+I faced a number of errors:
+
+1) Setting the environment-variables
+The values of the `CONTROL_SERVICE_USER_KEY` AND `CONTROL_SERVICE_USER_CRT` should be an api user certificate. 
+How to generate such a user certificate is explained here: https://docs.clusterhq.com/en/latest/kubernetes-integration/generate-api-certificates.html
+
+2) Passing the certificates and environment variables to hyperkube.
+
+I had to modify the docker-multi-node scripts for starting up master and worker nodes by adding the following lines to the run-command
+
+```
+ -v /etc/flocker:/etc/flocker \
+    -e "FLOCKER_CONTROL_SERVICE_HOST=172.17.13.43" \
+    -e "FLOCKER_CONTROL_SERVICE_PORT=4523" \
+    -e "FLOCKER_CONTROL_SERVICE_CA_FILE=/etc/flocker/cluster.crt" \
+    -e "FLOCKER_CONTROL_SERVICE_CLIENT_KEY_FILE=/etc/flocker/api-user.key" \
+    -e "FLOCKER_CONTROL_SERVICE_CLIENT_CERT_FILE=/etc/flocker/api-user.crt" \
+```
+
+3) You have to specify a name when creating a dataset. Otherwise the kubernetes agent will not be able to find the dataset.
+
+To create a dataset with a name you have to specify the following command
+
+```
+flockerctl create -m name=my-volume -s 50G -n 265a0498
+```
+
+
