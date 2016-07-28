@@ -69,6 +69,14 @@ It is the idea that you generate node certificates for each openstack instance t
 
 Secondly, also install the flockerctl command at the control-service node. https://docs.clusterhq.com/en/latest/flocker-features/flockerctl.html
 
+To run flockerctl, you need an APIUser certificate. How to create one is specified here:https://docs.clusterhq.com/en/latest/kubernetes-integration/generate-api-certificates.html. You also need to set 3 environment variables:
+
+```
+export FLOCKER_CERTS_PATH=/etc/flocker
+export FLOCKER_USER=kubernetes
+export FLOCKER_CONTROL_SERVICE=172.17.13.43
+```
+
 ## Bug 
 
 There is a bug in version 1.13:
