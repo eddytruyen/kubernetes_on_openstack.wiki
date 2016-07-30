@@ -62,12 +62,18 @@ Unfortunately, the Cinder plugin of Kubernetes fails to mount the volume into th
 
 # Flocker to the rescue?
 
+## Installation of the Flocker cluster
 I followed instructions from https://docs.clusterhq.com/en/latest/kubernetes-integration/manual-install.html
 
 There was some ambgiuty in Section configuring authentication (https://docs.clusterhq.com/en/latest/kubernetes-integration/configuring-authentication.html)
-It is the idea that you generate node certificates for each openstack instance to which volumes should be attached. You have to generate these node certificates from the openstack instance where the flockercli package is installed, and in the directory where the cluster.crt certificate is stored. Then scp to each openstack instance a pair of certificate and private key to /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each openstack instance.  Also restart any running agent service.
+It is the idea that you generate node certificates for each openstack instance to which volumes should be attached. You have to generate these node certificates from the openstack instance where the flockercli package is installed, and in the directory where the cluster.crt certificate is stored. Then scp to each openstack instance a pair of certificate and private key to /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each openstack instance.  
 
-Secondly, also install the flockerctl command at the control-service node. https://docs.clusterhq.com/en/latest/flocker-features/flockerctl.html
+## Integration with Cinder
+Next you have to create an [`agent.yml`](../../tree/master/flocker/agent.yml) file in the /etc/flocker/ directory to let Flocker talk to Cinder.
+
+## Installing Flocker client
+
+Install the flockerctl command at the control-service node. https://docs.clusterhq.com/en/latest/flocker-features/flockerctl.html
 
 To run flockerctl, you need an APIUser certificate. How to create one is specified here:https://docs.clusterhq.com/en/latest/kubernetes-integration/generate-api-certificates.html. You also need to set 3 environment variables:
 
@@ -89,31 +95,12 @@ This bug has been resolved in version 1.14
 
 ## Integrating Kubernetes and Flocker
 
-I used the docker-multinode project at kubernetes/kube-deploy.
-I used version 1.2.6
+I used the docker-multinode project at kubernetes/kube-deploy to create a portable multi-node Kubernetes cluster
+I created a [small fork](https://github.com/eddytruyen/kube-deploy/tree/master/docker-multinode) of this project to integrate Kubernetes with Flocker. This modification entails that the necessary environment variables and security credentials for accessing Flocker are passed to the hyperkube containers of Kubernetes. 
 
-I followed the instructions at https://github.com/kubernetes/kubernetes/tree/master/examples/volumes/flocker
+## Final Tips
 
-I faced a number of errors:
-
-1) Setting the environment-variables
-The values of the `CONTROL_SERVICE_USER_KEY` AND `CONTROL_SERVICE_USER_CRT` should be an api user certificate. 
-How to generate such a user certificate is explained here: https://docs.clusterhq.com/en/latest/kubernetes-integration/generate-api-certificates.html
-
-2) Passing the certificates and environment variables to hyperkube.
-
-I had to modify the docker-multi-node scripts for starting up master and worker nodes by adding the following lines to the run-command
-
-```
- -v /etc/flocker:/etc/flocker \
-    -e "FLOCKER_CONTROL_SERVICE_HOST=172.17.13.43" \
-    -e "FLOCKER_CONTROL_SERVICE_PORT=4523" \
-    -e "FLOCKER_CONTROL_SERVICE_CA_FILE=/etc/flocker/cluster.crt" \
-    -e "FLOCKER_CONTROL_SERVICE_CLIENT_KEY_FILE=/etc/flocker/api-user.key" \
-    -e "FLOCKER_CONTROL_SERVICE_CLIENT_CERT_FILE=/etc/flocker/api-user.crt" \
-```
-
-3) You have to specify a name when creating a dataset. Otherwise the kubernetes agent will not be able to find the dataset.
+You have to specify a name when creating a dataset. Otherwise the kubernetes agent will not be able to find the dataset.
 
 To create a dataset with a name you have to specify the following command
 
@@ -121,4 +108,4 @@ To create a dataset with a name you have to specify the following command
 flockerctl create -m name=my-volume -s 50G -n 265a0498
 ```
 
-
+Flocker will then complain to Kubernetes that it can't find the dataset by its datasetID, but this warning is skipped by Kubernetes. Next the Pod will start its containers and the volume is linked with a subdirectory of `/flocker` directory.
