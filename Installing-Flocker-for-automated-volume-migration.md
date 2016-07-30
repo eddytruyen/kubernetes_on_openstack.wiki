@@ -1,8 +1,8 @@
 ## Installation of the Flocker cluster
 I followed instructions from https://docs.clusterhq.com/en/latest/kubernetes-integration/manual-install.html
 
-There was some ambiguity in the Section configuring authentication (https://docs.clusterhq.com/en/latest/kubernetes-integration/configuring-authentication.html)
-It is the idea that you generate node certificates for each openstack instance to which volumes should be attached. You have to generate these node certificates from the openstack instance where the flockercli package is installed, and in the directory where the cluster.crt certificate is stored. Then scp a pair of certificate and private key to each openstack instance under directory /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each openstack instance under the same directory.   
+There was some ambiguity in the Section [Configuring cluster authentication](https://docs.clusterhq.com/en/latest/kubernetes-integration/configuring-authentication.html).
+It is the idea that you generate node certificates for each openstack instance to which volumes should be attached. You have to generate these node certificates from the openstack instance where the flockercli package is installed (typically the control service node of Flocker), and in the directory where the cluster.crt certificate is stored. Then scp a pair of certificate and private key to each openstack instance under directory /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each openstack instance under the same directory.   
 
 ## Integration with Cinder
 Next you have to create on each openstack instane an [`agent.yml`](../../tree/master/flocker/agent.yml) file in the /etc/flocker/ directory to let Flocker talk to Cinder.
