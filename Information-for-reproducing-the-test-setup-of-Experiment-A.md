@@ -245,6 +245,9 @@ export FLANNEL_VERSION=0.5.5
 export FLANNEL_IFACE=eth0
 export FLANNEL_IPMASQ=false
 export MASTER_IP=IP of Master node.
+export REGISTRY=gcr.io/google_containers
+export ARCH=amd64
+export VERSION=v1.1.7
 ```
 
 Then clone the kube-deploy repository in your HOME DIR
@@ -253,7 +256,8 @@ Then clone the kube-deploy repository in your HOME DIR
 git clone https://github.com/kubernetes/kube-deploy/
 ```
 Copy the master.sh and worker.sh scripts from directory ~/kubernetes_on_openstack into directory ~/kube-deploy/docker-multinode/: `cp master.sh worker.sh ~/kube-deploy/docker-multinode`
-These scripts are basically the scripts from version 1.1.7, changed with all the improvements of the same scripts from the latest stable version 1.2.4.
+These scripts are basically the scripts from version 1.1.7, changed with all the improvements of the same scripts from the latest stable version at the time of writing, version 1.2.4. 
+These scripts are also changed with an additional environment variable that refers to the registry from where hyperkube should be pulled. 
 
 
 Then install the master as follows: execute `kubernetes_on_openstack/kubernetes-docker-multi-node-install-master.sh` as root
