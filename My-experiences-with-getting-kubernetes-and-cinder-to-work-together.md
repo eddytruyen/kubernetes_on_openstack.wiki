@@ -95,5 +95,7 @@ A mongodb pod mounts its data/db dir to the claimed directory.
 
 Unfortunately, the Cinder plugin of Kubernetes fails to mount the volume into the container. I have tried  get cinder to work in the latest hyperkube version, installing kubernetes native on ubuntu using openstack-heat as KUBERNETES_PROVIDER. Nope. it didn't work. 
 
-# Flocker to the rescue?
+## Other volume managers;
+
+I successfully used [Flocker](../Installing-Flocker-for-automated-volume-migration) for integrating Cinder and Kubernetes
 
