@@ -86,6 +86,7 @@ reboot
 ```
 
 After reboot you reinstall docker and kubernetes.
+
 IMPORTANT: If you want to reconnect to existing kubernetes workers that were running before the error occurred, you have to answer NO to the following question: `When the question `Do you want to clean /var/lib/kubelet? [Y/n]`.  
 
 ```
