@@ -73,15 +73,22 @@ cd kubernetes_on_openstack
 ./kubernetes-docker-multi-node-install-worker.sh
 ```
 
-### Clean reinstall on same vm
+### Clean reinstall
+A clean reinstall of a master of worker node is necessary in case of an insurmountable configuration error ((e.g. Docker daemon problem, flannel problem, etcd problem, kubernetes problem).
+
+First you purge the docker en kubernetes installation
 
 ```
 sudo su # execute the following as root
 cd kubernetes_on_openstack
 ./kubernetes-clean-install-pre-reboot.sh
 reboot
+``
 
-#after reboot
+after reboot you reinstall docker and kubernetes.
+IMPORTANT: If you want to reconnect to existing kubernetes workers that were running before the error occurred, you have to answer NO to the following question: `When the question `Do you want to clean /var/lib/kubelet? [Y/n]`.  
+
+```
 sudo su
 export K8S_VERSION=v1.2.6
 export MASTER_IP=172.17.x.y
