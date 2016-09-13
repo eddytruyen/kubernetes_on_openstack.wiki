@@ -53,7 +53,10 @@ export K8S_VERSION=v1.2.6
 export MASTER_IP=172.17.x.y
 cd kubernetes_on_openstack
 ./kubernetes-docker-multi-node-install-master.sh
-./getkubectl.sh 
+
+#execute the following only the first time
+export KUBECTL_VERSION=v1.2.6
+./getkubectl.sh
 kubectl get nodes
 ```
 
