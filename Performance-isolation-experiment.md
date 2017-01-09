@@ -15,3 +15,5 @@ tail -f /dev/null
 ```
 The last tail instruction is necessary to prevent the container from exiting, even when it runs in detached mode.
 More info over this issue: http://stackoverflow.com/questions/30209776/docker-container-will-automatically-stop-after-docker-run-d
+
+Running a container: run -d decomads/glassfish:debian start-glassfish.sh
