@@ -1,4 +1,4 @@
-Installing glassfish into a container
+### Installing glassfish into a container
 
 Baseimage: debian:jessie or ubuntu:trusty
 Install Java oracle 7 using these instructions: http://www.webupd8.org/2012/06/how-to-install-oracle-java-7-in-debian.html
