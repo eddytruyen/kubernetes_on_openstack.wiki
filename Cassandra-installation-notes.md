@@ -152,5 +152,30 @@ Use HELP for help.
 cqlsh>
 ```
 Summary: 
-A remarkable conclusion in general is that the command that is executed when starting docker containers  cannot connect to the container via its host IP address. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its host IP address.  
+Our onclusion in general is that the command that is executed when starting docker containers  cannot connect to the container via its host IP address. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its host IP address.  
+
+Specifically for Cassandra, you solve this problem by turning auto bootstrapping of cassandra nodes off. You do that by setting `auto_bootstrap` to `false` in `/etc/cassandra/cassandra.yaml` using an entrypoint command in Compose V3:
+
+```
+version: '3'
+services:
+  cassandra-1:
+    image: cassandra:2.0
+    entrypoint:
+    - "sh"
+    - "-c"
+    - "echo auto_bootstrap: false >> /etc/cassandra/cassandra.yaml; /docker-entrypoint.sh cassandra -f"
+    environment:
+      CASSANDRA_BROADCAST_ADDRESS: 172.17.13.151
+    volumes:
+    - volume1:/var/lib/cassandra
+    ports:
+    - "7000:7000"
+    - "7001"
+    - "7199"
+    - "9042:9042"
+    - "9160:9160"
+```
+
+and then manually start cassandra nodes by executing `docker exec -it <container id> nodetool rebuild`.
 
