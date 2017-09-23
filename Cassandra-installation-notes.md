@@ -91,7 +91,7 @@ However, as noted above, Openjdk is fine when running cassandra. As such I prefe
 
 ## Exposing cassandra clusters to external clients
 
-Exposing the endpoints of cassandra database cluster instances to clients outside the swarm cluster has not succeeded until now. These endpoints need to be configured with private or public IP addresses of the VM in order for the external client to reach them. Cassandra is however designed in such a way that when it starts it tries to immediately connect with the  @host IP address  (set as `CASSANDRA_LISTEN_ADDRESS` environment variable -- see below and therefore fails.  On the other hand, Mongodb replicasets  nodes are first all started  in a clean state, and then a separate initating command is executed such that the primary and secondary nodes can form a replicaset.
+Exposing the endpoints of cassandra database cluster instances to clients outside the swarm cluster has not succeeded until now. These endpoints need to be configured with private or public IP addresses of the VM in order for the external client to reach them. Cassandra is however designed in such a way that when it starts it tries to immediately connect with the  host IP address  (set as `CASSANDRA_LISTEN_ADDRESS` environment variable -- see below and therefore fails.  On the other hand, Mongodb replicasets  nodes are first all started  in a clean state, and then a separate initating command is executed such that the primary and secondary nodes can form a replicaset.
 
 Below you see a detailed account of this observation for cassandra (I create these with docker swarm but the same problem appears in `docker run -d`  (in NAT mode, thus without --net=host option)
 
