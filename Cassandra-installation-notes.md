@@ -88,3 +88,69 @@ apt-get update
 apt-get install cassandra -y
 ```
 However, as noted above, Openjdk is fine when running cassandra. As such I preferred to use the official cassandra container image.
+
+## Exposing cassandra clusters to external clients
+
+A remarkable observation for me is that the command that is executed when starting docker containers  cannot connect to the container via its host IP address. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its host IP address.  
+
+I made this observation when trying to expose the endpoints of a NoSql database cluster instances to clients outside the swarm cluster. After all, these endpoints need to be configured with private or public IP addresses of the VM in order for the external client to reach them. Cassandra is however designed in such a way that when it starts it tries to immediately connect with the  @host IP address  (set as `CASSANDRA_LISTEN_ADDRESS` environment variable -- see below and therefore fails.  On the other hand, Mongodb replicasets  nodes are first all started  in a clean state, and then a separate initating command is executed such that the primary and secondary nodes can form a replicaset.
+
+Below you see a detailed account of this observation for cassandra (I create these with docker swarm but the same problem appears in `docker run -d`  (in NAT mode, thus without --net=host option)
+
+1) On the one hand, a container created  by 
+
+```
+docker service create  --name cassandra-service
+--publish mode=host,target=7000,published=7000,protocol=tcp 
+-e CASSANDRA_SEEDS=host IP address  -e CASSANDRA_LISTEN_ADDRESS=host IP address
+```
+fails with the message that it cannot connect to the listen address: `<host IP address>:7000`
+
+2) On the other hand, a container attached to an overlay network, created by
+```
+docker service create  --network cassandra-net --name cassandra-service
+-e CASSANDRA_SEEDS=cassandra-service  -e CASSANDRA_BROADCAST_ADDRESS=cassandra-service
+```
+starts correctly and at the same time I can connect to the host ip address on any port that is exposed in the Dockerfile of the cassandra:2.0 image:
+
+```
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS              PORTS                                         NAMES
+07603a75a379        cassandra:2.0       "/docker-entrypoin..."   About a minute ago   Up About a minute   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp   cassandra-service-1.1.m243u97zku15w08m6puytdngs
+
+$ docker exec -it 1e61ec16f8d0 bash
+root@1e61ec16f8d0:/# cqlsh 172.17.13.151
+Connected to Test Cluster at 172.17.13.151:9160.
+[cqlsh 4.1.1 | Cassandra 2.0.17 | CQL spec 3.1.1 | Thrift protocol 19.39.0]
+```
+Similarly, the same can be observed during the creation of a second cassandra node
+
+1) If I create a second cassandra container on another node by
+
+```
+docker service create  --network cassandra-net --name cassandra-service-2
+-e CASSANDRA_SEEDS=cassandra-service  -e CASSANDRA_BROADCAST_ADDRESS=cassandra-service-2
+```
+the container fails with the runtime exception that it cannot gossip with the  seed:
+
+```
+java.lang.RuntimeException: Unable to gossip with any seeds
+        at org.apache.cassandra.gms.Gossiper.doShadowRound(Gossiper.java:1322)
+        at org.apache.cassandra.service.StorageService.checkForEndpointCollision(StorageService.java:457)
+```
+2) On the other hand, if I create a cassandra container via `docker run -d`,  I can reach the seed node via its host IP address:
+
+```
+$ docker run -d cassandra:2.0
+d87a79cc3de8cd7e4cf40284d1eca91ceb660581cc71082fe64a6b84a09fbd77
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                         NAMES
+d87a79cc3de8        cassandra:2.0       "/docker-entrypoin..."   3 seconds ago       Up 2 seconds        7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp   trusting_ardinghelli
+$ docker exec -it d87a79cc3de8 bash
+root@d87a79cc3de8:/# cqlsh 172.17.13.151
+Connected to Test Cluster at 172.17.13.151:9160.
+[cqlsh 4.1.1 | Cassandra 2.0.17 | CQL spec 3.1.1 | Thrift protocol 19.39.0]
+Use HELP for help.
+cqlsh>
+```
+
