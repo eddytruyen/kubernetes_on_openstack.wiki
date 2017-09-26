@@ -107,7 +107,7 @@ echo "auto_bootstrap: false" >> /etc/cassandra/cassandra.yaml
 ```
 
 According to the Cassandra documentation, you must then manually start the cassandra instances by executing
-`docker exec -it <container id> nodetool rebuild`.
+`docker exec -it <container id> nodetool rebuild`. But that doesn't change anything. What does work, is rebooting the VMs on which cassandra nodes are running
 
 
 ### Exposing cassandra clusters to external clients
