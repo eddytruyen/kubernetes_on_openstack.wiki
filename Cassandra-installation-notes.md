@@ -89,7 +89,28 @@ apt-get install cassandra -y
 ```
 However, as noted above, Openjdk is fine when running cassandra. As such I preferred to use the official cassandra container image.
 
-## Exposing cassandra clusters to external clients
+## Kubernetes
+I use the following project: 
+https://github.com/IBM/Scalable-Cassandra-deployment-on-Kubernetes => Replication Controller
+
+### Building the Dockerfile
+To build the Dockerfile under images/controller directory ensure that all files in the images directory have chmod +x permissions and to be sure I also changed owner and group of these files to root. Otherwise, the docker container fails to start with the error: Permission denied. 
+
+### Using Service IPs instead of DNSNames/PodIPs with HeadlessServices in Kubernetes
+
+When using separate RC for each node, there is a problem when bootstrapping Cassandra in Docker containers. Cassandra is designed in such a way that when it starts it tries to immediately connect with the ServiceIP. However a general problem with Docker containers is that the command that is executed when starting a cassandra container cannot connect to the container via its ServiceIP. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its ServiceIp address. 
+
+Specifically for Cassandra, you solve this problem by turning auto bootstrapping of cassandra nodes off. You do that by setting `auto_bootstrap` to `false` in `/etc/cassandra/cassandra.yaml`. The simplest way is to add the following command to the Dockerfile or custom-entrypoint.sh in folder images/controller:
+
+```
+echo "auto_bootstrap: false" >> /etc/cassandra/cassandra.yaml
+```
+
+According to the Cassandra documentation, you must then manually start the cassandra instances by executing
+`docker exec -it <container id> nodetool rebuild`.
+
+
+### Exposing cassandra clusters to external clients
 
 Exposing the endpoints of cassandra database cluster instances to clients outside the swarm cluster has not succeeded until now. These endpoints need to be configured with private or public IP addresses of the VM in order for the external client to reach them. Cassandra is however designed in such a way that when it starts it tries to immediately connect with the  host IP address  (set as `CASSANDRA_LISTEN_ADDRESS` environment variable -- see below and therefore fails.  On the other hand, Mongodb replicasets  nodes are first all started  in a clean state, and then a separate initating command is executed such that the primary and secondary nodes can form a replicaset.
 
@@ -152,7 +173,7 @@ Use HELP for help.
 cqlsh>
 ```
 Summary: 
-Our onclusion in general is that the command that is executed when starting docker containers  cannot connect to the container via its host IP address. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its host IP address.  
+Our conclusion in general is that the command that is executed when starting docker containers  cannot connect to the container via its host IP address. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its host IP address.  
 
 Specifically for Cassandra, you solve this problem by turning auto bootstrapping of cassandra nodes off. You do that by setting `auto_bootstrap` to `false` in `/etc/cassandra/cassandra.yaml` using an entrypoint command in Compose V3:
 
