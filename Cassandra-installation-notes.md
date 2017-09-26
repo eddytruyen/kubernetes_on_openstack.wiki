@@ -94,13 +94,13 @@ I use the following project:
 https://github.com/IBM/Scalable-Cassandra-deployment-on-Kubernetes => Replication Controller
 
 ### Building the Dockerfile
-To build the Dockerfile under images/controller directory ensure that all files in the images directory have chmod +x permissions and to be sure I also changed owner and group of these files to root. Otherwise, the docker container fails to start with the error: Permission denied. 
+To build the Dockerfile under images/controller-image directory ensure that all files in the images directory have chmod +x permissions and to be sure I also changed owner and group of these files to root. Otherwise, the docker container fails to start with the error: Permission denied. 
 
 ### Using Service IPs instead of DNSNames/PodIPs with HeadlessServices in Kubernetes
 
 When using separate RC for each node, there is a problem when bootstrapping Cassandra in Docker containers. Cassandra is designed in such a way that when it starts it tries to immediately connect with the ServiceIP. However a general problem with Docker containers is that the command that is executed when starting a cassandra container cannot connect to the container via its ServiceIP. However when that command does not perform such connection attempts and finishes executing successfully , the container is then able to reach itself via its ServiceIp address. 
 
-Specifically for Cassandra, you solve this problem by turning auto bootstrapping of cassandra nodes off. You do that by setting `auto_bootstrap` to `false` in `/etc/cassandra/cassandra.yaml`. The simplest way is to add the following command to the Dockerfile or custom-entrypoint.sh in folder images/controller:
+Specifically for Cassandra, you solve this problem by turning auto bootstrapping of cassandra nodes off. You do that by setting `auto_bootstrap` to `false` in `/etc/cassandra/cassandra.yaml`. The simplest way is to add the following command to the Dockerfile or custom-entrypoint.sh in folder images/controller-image:
 
 ```
 echo "auto_bootstrap: false" >> /etc/cassandra/cassandra.yaml
