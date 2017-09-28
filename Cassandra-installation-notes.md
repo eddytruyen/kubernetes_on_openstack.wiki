@@ -57,7 +57,13 @@ ubuntu@cassandra-4:~$ apt-cache showpkg openjdk-7-jre-headless:amd64
 ubuntu@cassandra-4:~$ wget http://launchpadlibrarian.net/220694273/openjdk-7-jre-headless_7u85-2.6.1-5_amd64.deb
 ubuntu@cassandra-4:~$ sudo dpkg -i openjdk-7-jre-headless_7u85-2.6.1-5_amd64.deb
 ```
-
+4) Errors during YCSB benchmark run
+Worker node1:
+```
+ERROR [ScheduledTasks:1] 2017-09-28 00:14:54,062 MessagingService.java (line 912
+) MUTATION messages were dropped in last 5000 ms: 5337 for internal timeout and
+0 for cross node timeout
+```
 ## Cassandra docker
 
 1) There was a reoccurring warning that the JVM could not lock enough memory:
